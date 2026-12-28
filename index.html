@@ -120,7 +120,12 @@ table.personal td.k{width:38%;font-weight:700;color:#475569}
 .lang-row{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
 .decl{white-space:pre-line;color:#374151}
 .ref-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}
-.sign-row{display:flex;justify-content:space-between;margin-top:13px;font-size:8.9pt}
+.sign-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:13px;font-size:8.9pt}
+.sign-box{text-align:center;min-width:42mm}
+.sign-img{display:block;height:16mm;max-width:46mm;object-fit:contain;margin:0 auto 1mm}
+.sign-line{border-top:1.5px solid currentColor;padding-top:1.5mm}
+#sigPad{width:100%;height:110px;border:1.5px dashed #94a3b8;border-radius:10px;background:#fff;touch-action:none;cursor:crosshair}
+#sigPreview{max-height:60px;max-width:100%}
 
 /* sidebar layout */
 .cv-flex{display:flex;min-height:297mm}
@@ -506,6 +511,63 @@ table.personal td.k{width:38%;font-weight:700;color:#475569}
 .tpl-pillheads h2.cv-name{color:#0f766e}
 .tpl-pillheads .cv-photo,.tpl-pillheads .cv-photo-empty{border-radius:6mm;background:#fff;color:#0f766e;border-color:#99f6e4}
 
+/* ===== modifier system for generated distinct templates ===== */
+.as-light .cv-aside{background:color-mix(in srgb,var(--accent) 14%,#fff);color:#1f2937}
+.as-light .cv-aside .cv-sec>h3{color:var(--accent);border-bottom-color:color-mix(in srgb,var(--accent) 45%,#fff)}
+.as-light .cv-aside .dots{color:var(--accent)}
+.as-light .cv-photo-empty{background:#fff;color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,#fff)}
+.as-dark .cv-aside{background:color-mix(in srgb,var(--accent) 55%,#0b1220)}
+.as-grad .cv-aside{background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 45%,#000))}
+.aw-narrow .cv-aside{width:52mm}
+.aw-wide .cv-aside{width:74mm}
+.hd-pill .cv-sec>h3{background:var(--accent);color:#fff!important;border-bottom:none;border-radius:999px;padding:1.6mm 4mm;display:inline-block}
+.hd-bar .cv-sec>h3{border-bottom:none;border-left:4px solid var(--accent);padding:1mm 0 1mm 3mm}
+.hd-bg .cv-sec>h3{background:color-mix(in srgb,var(--accent) 15%,#fff);border-bottom:none;padding:1.8mm 3mm;border-radius:2mm}
+.as-light.hd-bg .cv-aside .cv-sec>h3{background:color-mix(in srgb,var(--accent) 22%,#fff)}
+.hd-thin .cv-sec>h3{border-bottom:1px solid color-mix(in srgb,var(--accent) 55%,#fff);letter-spacing:2.6px;font-size:8.8pt}
+.hd-big .cv-sec>h3{font-size:12pt;letter-spacing:.4px;border-bottom:3.5px solid var(--accent)}
+.ph-circle .cv-photo,.ph-circle .cv-photo-empty{border-radius:50%;width:34mm;height:34mm}
+.ph-arch .cv-photo,.ph-arch .cv-photo-empty{border-radius:999px 999px 8px 8px;height:42mm}
+.ph-blob .cv-photo,.ph-blob .cv-photo-empty{border-radius:60% 40% 55% 45%/50% 60% 40% 50%;width:36mm;height:36mm}
+.ph-hex .cv-photo,.ph-hex .cv-photo-empty{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);border-radius:0;width:36mm;height:40mm}
+.ph-square .cv-photo,.ph-square .cv-photo-empty{border-radius:0}
+.ph-none .cv-photo,.ph-none .cv-photo-empty{display:none}
+.f-serif{font-family:Georgia,"Noto Sans Sinhala",serif}
+.f-serif h2.cv-name{text-transform:none}
+.f-mono .cv-sec>h3,.f-mono h2.cv-name{font-family:"Courier New",monospace}
+.tbl-striped table.cv-table tr:nth-child(even) td{background:color-mix(in srgb,var(--accent) 10%,#fff)}
+.tbl-outline table.cv-table th{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+.tbl-min table.cv-table th{background:none;color:var(--accent);border-bottom:2px solid var(--accent)}
+.tbl-min table.cv-table td{border:none;border-bottom:1px solid #e5e7eb}
+.sk-chips ul{list-style:none;padding:0;margin:0}
+.sk-chips ul li{display:inline-block;background:color-mix(in srgb,var(--accent) 16%,#fff);color:color-mix(in srgb,var(--accent) 75%,#000);border:1px solid color-mix(in srgb,var(--accent) 40%,#fff);border-radius:999px;padding:1mm 3mm;margin:0 1.5mm 2mm 0;font-size:8.5pt;font-weight:700}
+.as-dark.sk-chips .cv-aside ul li,.as-grad.sk-chips .cv-aside ul li{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.4)}
+.sk-bars ul{list-style:none;padding:0;margin:0}
+.sk-bars ul li{position:relative;padding-bottom:3.2mm;margin-bottom:2.6mm;font-weight:700}
+.sk-bars ul li::before{content:"";position:absolute;left:0;bottom:0;width:100%;height:1.8mm;border-radius:99px;background:color-mix(in srgb,var(--accent) 20%,#fff)}
+.sk-bars ul li::after{content:"";position:absolute;left:0;bottom:0;height:1.8mm;border-radius:99px;background:var(--accent);width:90%}
+.sk-bars ul li:nth-child(2)::after{width:82%}.sk-bars ul li:nth-child(3)::after{width:76%}
+.sk-bars ul li:nth-child(4)::after{width:86%}.sk-bars ul li:nth-child(5)::after{width:70%}
+.sk-bars ul li:nth-child(n+6)::after{width:80%}
+.nm-center .cv-header{flex-direction:column;align-items:center;text-align:center;gap:3mm}
+.nm-center h2.cv-name,.nm-center .cv-title{text-align:center}
+.nm-big h2.cv-name{font-size:26pt}
+.nm-right .cv-header{flex-direction:row-reverse}
+.bg-tint{background:color-mix(in srgb,var(--accent) 6%,#fff)}
+.deco-topbar{border-top:6mm solid var(--accent)}
+.deco-side{border-left:6mm solid var(--accent)}
+.deco-frame{box-shadow:inset 0 0 0 2.2mm #fff,inset 0 0 0 3mm var(--accent),0 10px 36px rgba(15,40,80,.22)}
+.gen h2.cv-name{color:var(--accent)}
+.as-dark.gen .cv-aside h2.cv-name,.as-grad.gen .cv-aside h2.cv-name,.gen .poster-name h2.cv-name{color:#fff}
+.gen .cv-title{color:color-mix(in srgb,var(--accent) 80%,#000);font-weight:700}
+.gen .banner{background:linear-gradient(100deg,var(--accent),color-mix(in srgb,var(--accent) 45%,#000))}
+.gen .banner h2.cv-name{color:#fff}
+.gen .cp-head{background:linear-gradient(180deg,var(--accent) 0 34mm,#fff 34mm)}
+.gen .eq-left{background:color-mix(in srgb,var(--accent) 10%,#fff)}
+.gen .cv-aside .cv-sec>h3{color:#fff}
+.as-light.gen .cv-aside .cv-sec>h3{color:var(--accent)}
+.hd-pill.gen .cv-aside .cv-sec>h3{color:#fff}
+
 footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 16px 30px;line-height:1.7}
 
 @media screen and (max-width:980px){
@@ -559,7 +621,7 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
 <main class="layout">
   <section class="panel" id="formPanel" aria-label="CV form">
     <details open>
-      <summary>1 · Template එක සහ Colour එක (Templates 60ක්)</summary>
+      <summary>1 · Template එක සහ Colour එක (Templates 110ක්)</summary>
       <div class="preset-row" id="tplFilters"></div>
       <div class="tpl-grid" id="tplGrid"></div>
       <label>Colour එක තෝරන්න</label>
@@ -664,8 +726,8 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
       <button class="add-btn" data-add="experience" type="button">+ රැකියාවක් එකතු කරන්න</button>
     </details>
 
-    <details>
-      <summary>9 · References සහ Declaration</summary>
+    <details open>
+      <summary>9 · References, Declaration සහ Signature</summary>
       <div id="refList"></div>
       <button class="add-btn" data-add="references" type="button">+ Reference එකක් එකතු කරන්න</button>
       <label>Declaration එක</label>
@@ -674,6 +736,16 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
         <div><label>දිනය</label><input data-field="declDate" placeholder="2026-12-28"></div>
         <div><label>අත්සනට නම</label><input data-field="signName" placeholder="ඔබේ නම"></div>
       </div>
+      <label>Signature එක (අත්සන) — හැම template එකකම පේනවා</label>
+      <input type="file" id="sigInput" accept="image/*">
+      <p class="hint">Signature එකේ photo එකක් upload කරන්න, නැත්නම් යට කොටුවේ ඇඟිල්ලෙන්/මවුස් එකෙන් අඳින්න.</p>
+      <canvas id="sigPad" width="640" height="220"></canvas>
+      <div class="preset-row">
+        <button class="mini" id="sigUse" type="button">✍️ ඇඳපු signature එක දාන්න</button>
+        <button class="mini" id="sigClearPad" type="button">කොටුව මකන්න</button>
+        <button class="mini danger" id="sigRemove" type="button">Signature එක අයින් කරන්න</button>
+      </div>
+      <div id="sigPreviewWrap" style="margin-top:8px"></div>
     </details>
 
     <details open>
@@ -782,11 +854,68 @@ const TEMPLATES = [
   {id:"centerphoto", name:"Center Photo Orange",       cat:"Distinct Designs",    layout:"centerphoto",color:"#ea580c"},
   {id:"pillheads",   name:"Pill Headings Teal",        cat:"Distinct Designs",    layout:"sidebar",  color:"#0f766e"},
 ];
+
+/* 50 generated distinct templates: unique layout + heading + photo + table + skills combos */
+const GEN_TEMPLATES = [
+["ukpro","UK Professional","Countries","top","#1e3a5f","hd-thin ph-none tbl-min deco-topbar"],
+["europass","EU Europass Style","Countries","sidebar","#003399","as-dark hd-bar ph-square tbl-outline aw-narrow"],
+["usaats","USA ATS Simple","Countries","top","#111827","hd-thin ph-none tbl-min f-mono"],
+["canada","Canada Red Professional","Countries","rightbar","#d80621","as-grad hd-pill ph-circle sk-chips"],
+["australia","Australia Teal Gold","Countries","sidebar","#00843d","as-light hd-bg ph-arch tbl-striped"],
+["newzealand","New Zealand Silver Fern","Countries","top","#374151","hd-bar ph-circle nm-right tbl-min"],
+["germany","Germany Structured","Countries","top","#4b5563","hd-bg ph-square tbl-outline deco-side"],
+["japan","Japan Formal Grid","Countries","top","#9d2235","hd-bar ph-square tbl-outline nm-right f-serif"],
+["korea","South Korea Corporate","Countries","sidebar","#0f2a5c","as-dark hd-thin ph-square aw-narrow"],
+["singapore","Singapore Smart City","Countries","equal","#e31837","hd-pill ph-circle sk-chips bg-tint"],
+["malaysia","Malaysia Modern","Countries","sidebar","#010066","as-grad hd-bg ph-blob tbl-striped"],
+["dubai","Dubai Executive Gold","Countries","poster","#b08d3e","hd-big tbl-outline"],
+["qatar","Qatar Maroon Formal","Countries","rightbar","#8a1538","as-dark hd-bar ph-arch f-serif"],
+["saudi","Saudi Green Professional","Countries","sidebar","#006c35","as-light hd-pill ph-circle sk-bars"],
+["italy","Italy Elegant Serif","Countries","centerphoto","#008c45","f-serif hd-thin tbl-min"],
+["france","France Chic Minimal","Countries","top","#002654","f-serif hd-thin ph-arch nm-center"],
+["netherlands","Netherlands Orange Fresh","Countries","sidebar","#ff6600","as-light hd-big ph-blob sk-chips"],
+["ireland","Ireland Green Classic","Countries","top","#169b62","hd-bar ph-circle tbl-striped deco-frame"],
+["student","Student / School Leaver","Education","sidebar","#7c3aed","as-light hd-pill ph-blob sk-chips bg-tint"],
+["scholarship","Scholarship Application","Education","top","#7c2d12","f-serif hd-bg ph-arch deco-frame"],
+["lecturer","University Lecturer","Education","top","#312e81","f-serif hd-bar ph-square tbl-min"],
+["research","Research Assistant","Education","equal","#0e7490","hd-thin ph-circle sk-bars tbl-striped"],
+["teachertrainee","Teacher Trainee","Education","sidebar","#db2777","as-light hd-bg ph-arch sk-chips"],
+["diploma","Diploma Student","Education","rightbar","#2563eb","as-grad hd-pill ph-hex tbl-outline"],
+["masters","Masters Applicant","Education","top","#134e4a","f-serif hd-pill ph-circle nm-center"],
+["phd","PhD Candidate","Education","top","#581c87","hd-thin ph-none tbl-min deco-side"],
+["internship","Internship / Trainee","Education","banner","#f59e0b","hd-pill sk-chips"],
+["academiccv","Academic CV Long","Education","top","#713f12","f-serif hd-big tbl-outline deco-topbar"],
+["schoolteacher","School Teacher Pro","Education","sidebar","#15803d","as-light hd-bar ph-circle sk-bars"],
+["vocational","Vocational / NVQ Plus","Education","poster","#c2410c","hd-pill tbl-striped"],
+["visaapp","Visa Application CV","Visa & Migration","top","#1d4ed8","hd-bg ph-square tbl-outline deco-topbar"],
+["embassy","Embassy Formal","Visa & Migration","sidebar","#0b2a4a","as-dark hd-thin ph-square f-serif aw-narrow"],
+["workpermit","Work Permit Ready","Visa & Migration","rightbar","#0f766e","as-light hd-bar ph-circle tbl-striped"],
+["skilledmig","Skilled Migration","Visa & Migration","equal","#065f46","hd-pill ph-arch sk-bars"],
+["studentvisa","Student Visa File","Visa & Migration","sidebar","#6d28d9","as-grad hd-bg ph-blob sk-chips"],
+["visitvisa","Visit Visa Profile","Visa & Migration","top","#0369a1","hd-pill ph-circle nm-center bg-tint"],
+["dependent","Dependent / Family Visa","Visa & Migration","centerphoto","#be185d","hd-bg f-serif tbl-min"],
+["prapp","PR Application Pro","Visa & Migration","top","#991b1b","hd-bar ph-square tbl-outline deco-frame"],
+["citizenship","Citizenship / Settlement","Visa & Migration","sidebar","#334155","as-light hd-thin ph-arch f-serif"],
+["immigration","Immigration Officer Style","Visa & Migration","poster","#164e63","hd-bar tbl-min"],
+["triangle","Triangle Accent","Distinct Designs","sidebar","#dc2626","as-dark hd-big ph-hex sk-chips"],
+["hexagon","Hexagon Photo Tech","Distinct Designs","top","#0891b2","hd-pill ph-hex f-mono tbl-striped"],
+["halfsplit","Half Split Screen","Distinct Designs","equal","#111827","hd-big ph-square bg-tint"],
+["newspaper","Newspaper Columns","Distinct Designs","top","#1f2937","f-serif hd-thin ph-none tbl-min nm-center"],
+["magazine","Magazine Cover","Distinct Designs","banner","#be123c","hd-big sk-chips"],
+["lineart","Minimal Line Art","Distinct Designs","top","#6b7280","hd-thin ph-circle tbl-min deco-frame"],
+["bottombar","Bottom Colour Block","Distinct Designs","centerphoto","#7c3aed","hd-pill sk-bars"],
+["doubleside","Wide Sidebar Studio","Distinct Designs","sidebar","#0f172a","as-dark aw-wide hd-bg ph-arch"],
+["monogram2","Monogram Blue","Distinct Designs","monogram","#1e40af","hd-bar tbl-striped"],
+["retro","Retro Sunset","Distinct Designs","sidebar","#ea580c","as-grad hd-big ph-blob f-serif sk-chips"],
+];
+GEN_TEMPLATES.forEach(([id,name,cat,layout,color,mods]) =>
+  TEMPLATES.push({id,name,cat,layout,color,mods}));
+
 const SWATCHES = ["#0099d8","#123a5f","#0f766e","#15803d","#7f1d2d","#c2410c","#6d28d9","#be185d","#6b4423","#111827"];
 
 function sampleState(){
   return {
-    template:"cyan", color:"#0099d8", density:"normal", photo:"",
+    template:"cyan", color:"#0099d8", density:"normal", photo:"", signature:"",
     name:"Nimal Perera", title:"Administrative & Accounts Executive",
     objective:"Dedicated and detail-oriented professional with 4+ years of experience in office administration, customer relations, and computerized accounting systems. Strong communication skills in Sinhala and English.",
     phone:"+94 7X XXX XXXX", email:"yourname@example.com", address:"Kadawatha, Sri Lanka",
@@ -822,7 +951,7 @@ function blankState(){
     education:[{place:"",qual:"",year:""}],olYear:"",olIndex:"",ol:[{subject:"",grade:""}],
     alYear:"",alStream:"",alIndex:"",al:[{subject:"",grade:""}],
     experience:[{role:"",company:"",period:"",desc:""}],references:[{name:"",role:"",phone:""}],
-    signName:""});
+    signName:"",signature:""});
   return s;
 }
 
@@ -952,11 +1081,12 @@ function referencesHtml(){
   return sec("Reference", `<div class="ref-grid">${items}</div>`);
 }
 function declarationHtml(){
-  if(!state.declaration && !state.declDate) return "";
+  if(!state.declaration && !state.declDate && !state.signature && !state.signName) return "";
+  const sign = `<span class="sign-box">${state.signature ? `<img class="sign-img" src="${state.signature}" alt="Signature">` : ""}
+    <span class="sign-line">${esc(state.signName || "Signature")}</span></span>`;
   return sec("Declaration", `
     ${state.declaration ? `<p class="decl">${esc(state.declaration)}</p>` : ""}
-    <div class="sign-row"><span>${state.declDate ? "Date: " + esc(state.declDate) : ""}</span>
-    <span>${state.signName ? "…………………………<br>" + esc(state.signName) : ""}</span></div>`);
+    <div class="sign-row"><span>${state.declDate ? "Date: " + esc(state.declDate) : ""}</span>${sign}</div>`);
 }
 function nameHtml(){
   return `<h2 class="cv-name">${esc(state.name || "Your Name")}</h2>` +
@@ -1026,7 +1156,7 @@ let miniTimer = null;
 function renderPreview(){
   const tpl = TEMPLATES.find(t => t.id === state.template) || TEMPLATES[0];
   const page = $("#cvPage");
-  page.className = "cv-page tpl-" + tpl.id + (state.density === "compact" ? " compact" : "");
+  page.className = "cv-page tpl-" + tpl.id + (tpl.mods ? " gen " + tpl.mods : "") + (state.density === "compact" ? " compact" : "");
   page.style.setProperty("--accent", state.color);
   page.innerHTML = buildCvHtml(tpl);
   $("#previewTitle").textContent = "A4 LIVE PREVIEW — " + tpl.name.toUpperCase();
@@ -1041,7 +1171,7 @@ function fitMinis(){
   });
 }
 function refreshMinis(){
-  document.querySelectorAll(".tpl-mini").forEach(mini => {
+  document.querySelectorAll(".tpl-mini[data-built]").forEach(mini => {
     const t = TEMPLATES.find(x => x.id === mini.dataset.mini);
     if(t) mini.innerHTML = buildCvHtml(t);
   });
@@ -1091,7 +1221,7 @@ function renderStaticFields(){
   $("#showPersonal").checked = !!state.showPersonal;
   $("#density").value = state.density;
   $("#customColor").value = state.color;
-  renderPhotoBox(); renderTplGrid(); renderSwatches();
+  renderPhotoBox(); renderSigPreview(); renderTplGrid(); renderSwatches();
 }
 function renderPhotoBox(){
   $("#photoBox").innerHTML = state.photo ? `<img src="${state.photo}" alt="Photo">` : "No Photo";
@@ -1103,10 +1233,26 @@ function renderTplGrid(){
     `<button type="button" class="tpl-filter ${c === tplFilter ? "active" : ""}" data-tpl-filter="${esc(c)}">${esc(c)}</button>`).join("");
   $("#tplGrid").innerHTML = TEMPLATES.filter(t => tplFilter === "All" || t.cat === tplFilter).map(t => `
     <button type="button" class="tpl-btn ${t.id === state.template ? "active" : ""}" data-tpl="${t.id}" title="${esc(t.name)}">
-      <span class="tpl-thumb"><span class="tpl-mini cv-page tpl-${t.id}" data-mini="${t.id}" style="--accent:${t.id === state.template ? state.color : t.color}">${buildCvHtml(t)}</span></span>
+      <span class="tpl-thumb"><span class="tpl-mini cv-page tpl-${t.id}${t.mods ? " gen " + t.mods : ""}" data-mini="${t.id}" style="--accent:${t.id === state.template ? state.color : t.color}"></span></span>
       <span class="tpl-name">${esc(t.name)}</span><br><span class="tpl-cat">${esc(t.cat)}</span>
     </button>`).join("");
-  requestAnimationFrame(fitMinis);
+  requestAnimationFrame(() => { fitMinis(); observeMinis(); });
+}
+let miniObserver = null;
+function observeMinis(){
+  if(miniObserver) miniObserver.disconnect();
+  miniObserver = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if(!en.isIntersecting) return;
+      const mini = en.target.querySelector(".tpl-mini");
+      if(mini && !mini.dataset.built){
+        const t = TEMPLATES.find(x => x.id === mini.dataset.mini);
+        if(t){ mini.innerHTML = buildCvHtml(t); mini.dataset.built = "1"; fitMinis(); }
+      }
+      miniObserver.unobserve(en.target);
+    });
+  }, {rootMargin: "600px"});
+  document.querySelectorAll(".tpl-btn").forEach(b => miniObserver.observe(b));
 }
 function renderSwatches(){
   $("#swatches").innerHTML = SWATCHES.map(c =>
@@ -1215,6 +1361,46 @@ $("#photoInput").addEventListener("change", e => {
 $("#photoRemove").addEventListener("click", () => {
   state.photo = ""; $("#photoInput").value = "";
   renderPhotoBox(); renderPreview(); autosave();
+});
+/* signature: upload or draw */
+function renderSigPreview(){
+  $("#sigPreviewWrap").innerHTML = state.signature
+    ? `<img id="sigPreview" src="${state.signature}" alt="Signature preview">` : "";
+}
+$("#sigInput").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if(!file) return;
+  const img = new Image();
+  img.onload = () => {
+    const max = 700, r = Math.min(1, max / Math.max(img.width, img.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(img.width * r); canvas.height = Math.round(img.height * r);
+    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+    state.signature = canvas.toDataURL("image/png");
+    URL.revokeObjectURL(img.src);
+    renderSigPreview(); renderPreview(); autosave();
+  };
+  img.src = URL.createObjectURL(file);
+});
+(function(){
+  const pad = $("#sigPad"), ctx = pad.getContext("2d");
+  ctx.lineWidth = 3.2; ctx.lineCap = "round"; ctx.strokeStyle = "#111827";
+  let drawing = false, last = null;
+  const pos = e => { const r = pad.getBoundingClientRect();
+    return {x:(e.clientX-r.left)*pad.width/r.width, y:(e.clientY-r.top)*pad.height/r.height}; };
+  pad.addEventListener("pointerdown", e => { drawing = true; last = pos(e); pad.setPointerCapture(e.pointerId); });
+  pad.addEventListener("pointermove", e => { if(!drawing) return; const p = pos(e);
+    ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke(); last = p; });
+  pad.addEventListener("pointerup", () => drawing = false);
+  $("#sigClearPad").addEventListener("click", () => ctx.clearRect(0,0,pad.width,pad.height));
+  $("#sigUse").addEventListener("click", () => {
+    state.signature = pad.toDataURL("image/png");
+    renderSigPreview(); renderPreview(); autosave();
+  });
+})();
+$("#sigRemove").addEventListener("click", () => {
+  state.signature = ""; $("#sigInput").value = "";
+  renderSigPreview(); renderPreview(); autosave();
 });
 
 /* ============ Sinhala on-screen keyboard ============ */
@@ -1335,7 +1521,7 @@ ${state.references.some(r => r.name) ? h("Reference") + state.references.filter(
   .map(r => `<p><b>${esc(r.name)}</b>${r.role ? "<br>" + esc(r.role) : ""}${r.phone ? "<br>" + esc(r.phone) : ""}</p>`).join("") : ""}
 ${state.declaration ? h("Declaration") + `<p>${esc(state.declaration)}</p>` : ""}
 <p style="margin-top:22px">${state.declDate ? "Date: " + esc(state.declDate) : ""}</p>
-${state.signName ? `<p style="text-align:right">…………………………<br>${esc(state.signName)}</p>` : ""}
+${state.signature ? `<p style="text-align:right"><img src="${state.signature}" style="height:60px"></p>` : ""}${state.signName ? `<p style="text-align:right">…………………………<br>${esc(state.signName)}</p>` : ""}
 </body></html>`;
   const blob = new Blob(["\ufeff" + html], {type:"application/msword"});
   const a = document.createElement("a");
