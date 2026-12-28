@@ -570,6 +570,19 @@ table.personal td.k{width:38%;font-weight:700;color:#475569}
 .as-light.gen .cv-aside .cv-sec>h3{color:var(--accent)}
 .hd-pill.gen .cv-aside .cv-sec>h3{color:#fff}
 
+/* floating preview (no scrolling to check the CV) */
+#floatPreview{position:fixed;right:16px;bottom:18px;z-index:60;background:var(--brand);color:#fff;border:none;
+  border-radius:999px;padding:14px 20px;font-size:15px;font-weight:900;box-shadow:0 8px 24px rgba(0,80,140,.45);cursor:pointer}
+#floatPreview:active{transform:scale(.96)}
+#previewOverlay{position:fixed;inset:0;z-index:70;background:#081424;overflow:auto;padding:14px 10px 40px}
+#previewOverlay[hidden]{display:none}
+#previewOverlay .ov-bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;
+  color:#fff;font-weight:900;padding:6px 4px 12px;z-index:2}
+#ovClose{background:#fff;color:#0b2a4a;border:none;border-radius:999px;padding:11px 18px;font-weight:900;cursor:pointer}
+#ovScale{margin:0 auto;position:relative}
+#ovPage{transform-origin:top left;box-shadow:0 10px 36px rgba(0,0,0,.5)}
+@media print{#floatPreview,#previewOverlay{display:none !important}}
+
 footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 16px 30px;line-height:1.7}
 
 @media screen and (max-width:980px){
@@ -794,6 +807,13 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
   </section>
 </main>
 
+
+<button id="floatPreview" type="button">👁 Preview බලන්න</button>
+<div id="previewOverlay" hidden role="dialog" aria-label="CV preview">
+  <div class="ov-bar"><span id="ovTitle">A4 PREVIEW</span>
+    <button id="ovClose" type="button">✕ වහලා form එකට යන්න</button></div>
+  <div id="ovScale"><div id="ovPage" class="cv-page"></div></div>
+</div>
 <footer class="appfoot">
   මේ CV builder එක GitHub Pages වල නොමිලේ host කරන්න පුළුවන් — server එකක් ඕනේ නැහැ.<br>
   ඔබ පුරවන විස්තර යන්නේ ඔබේ browser එකේ local storage එකට විතරයි.
@@ -1224,6 +1244,7 @@ function renderPreview(){
   page.innerHTML = buildCvHtml(tpl);
   $("#previewTitle").textContent = "A4 LIVE PREVIEW — " + tpl.name.toUpperCase();
   requestAnimationFrame(fitPreview);
+  refreshOverlay();
   clearTimeout(miniTimer);
   miniTimer = setTimeout(refreshMinis, 900);
 }
@@ -1255,6 +1276,39 @@ function fitPreview(){
   $("#overflowNote").classList.toggle("show", page.offsetHeight > a4px + 24);
 }
 window.addEventListener("resize", fitPreview);
+
+
+/* floating preview overlay: check the CV without losing your place in the form */
+function refreshOverlay(){
+  const ov = $("#previewOverlay");
+  if(ov.hidden) return;
+  const tpl = TEMPLATES.find(t => t.id === state.template) || TEMPLATES[0];
+  const page = $("#ovPage");
+  page.className = "cv-page tpl-" + tpl.id + (tpl.mods ? " gen " + tpl.mods : "") +
+    (state.density === "compact" ? " compact" : "");
+  page.style.setProperty("--accent", state.color);
+  page.innerHTML = buildCvHtml(tpl);
+  $("#ovTitle").textContent = "A4 PREVIEW — " + tpl.name.toUpperCase();
+  const pageW = 210 * 96 / 25.4;
+  const avail = Math.min(window.innerWidth - 20, pageW);
+  const scale = avail / pageW;
+  page.style.transform = "scale(" + scale + ")";
+  const box = $("#ovScale");
+  box.style.width = avail + "px";
+  box.style.height = (page.offsetHeight * scale) + "px";
+}
+$("#floatPreview").addEventListener("click", () => {
+  $("#previewOverlay").hidden = false;
+  document.body.style.overflow = "hidden";
+  refreshOverlay();
+});
+function closeOverlay(){
+  $("#previewOverlay").hidden = true;
+  document.body.style.overflow = "";
+}
+$("#ovClose").addEventListener("click", closeOverlay);
+$("#previewOverlay").addEventListener("click", e => { if(e.target.id === "previewOverlay") closeOverlay(); });
+window.addEventListener("resize", refreshOverlay);
 
 /* ============ form ============ */
 const LIST_DEFS = {
