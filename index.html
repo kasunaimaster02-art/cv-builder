@@ -597,6 +597,14 @@ table.personal td.k{width:38%;font-weight:700;color:#475569}
 @media screen and (max-width:980px){.appbar .sub{display:none}.appbar .actions{display:none}.appbar h1{font-size:19px}.toolbar button{min-width:0;font-size:12.5px;padding:10px 4px}}
 @media print{.toolbar,#toast{display:none !important}}
 
+.colourbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;font-weight:900;font-size:13px}
+#topSwatches{display:inline-flex;gap:6px;flex-wrap:wrap}
+#topSwatches .swatch{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.7);cursor:pointer;padding:0}
+#topSwatches .swatch.active{border-color:#facc15;box-shadow:0 0 0 2px #facc15}
+.custom-colour{display:inline-flex;align-items:center;gap:7px;background:#fff;color:#0b2a4a;border-radius:999px;padding:5px 6px 5px 13px;cursor:pointer}
+.custom-colour input[type=color]{width:34px;height:26px;border:none;padding:0;background:none;cursor:pointer}
+@media print{.colourbar{display:none !important}}
+
 footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 16px 30px;line-height:1.7}
 
 @media screen and (max-width:980px){
@@ -647,6 +655,10 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
     <button id="tbLang" type="button">සිංහලෙන් Print</button>
     <button id="tbPrint" type="button">🖨 Print / PDF</button>
   </div>
+  <div class="colourbar">
+    <span>🎨 පාට:</span><span id="topSwatches"></span>
+    <label class="custom-colour">Custom Colour <input type="color" id="topCustomColor" value="#0099d8"></label>
+  </div>
 </header>
 <div id="toast" hidden></div>
 
@@ -657,7 +669,7 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
 
 <main class="layout">
   <section class="panel" id="formPanel" aria-label="CV form">
-    <details open>
+    <details open id="secTemplates">
       <summary>1 · Template එක සහ Colour එක (Templates 152ක්)</summary>
       <div class="preset-row" id="tplFilters"></div>
       <div class="tpl-grid" id="tplGrid"></div>
@@ -671,7 +683,7 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
       </div>
     </details>
 
-    <details open>
+    <details open id="secDetails">
       <summary>2 · Photo එක සහ මූලික විස්තර</summary>
       <div class="photo-row">
         <div class="photo-box" id="photoBox">No Photo</div>
@@ -1287,7 +1299,8 @@ function fitMinis(){
 function refreshMinis(){
   document.querySelectorAll(".tpl-mini[data-built]").forEach(mini => {
     const t = TEMPLATES.find(x => x.id === mini.dataset.mini);
-    if(t) mini.innerHTML = buildCvHtml(t);
+    if(t){ mini.style.setProperty("--accent", t.id === state.template ? state.color : t.color);
+      mini.innerHTML = buildCvHtml(t); }
   });
   fitMinis();
 }
@@ -1346,19 +1359,26 @@ function toast(msg){
   const t = $("#toast"); t.textContent = msg; t.hidden = false;
   clearTimeout(toast._t); toast._t = setTimeout(() => t.hidden = true, 3400);
 }
+function scrollToEl(el){
+  if(!el) return;
+  const bar = document.querySelector(".appbar");
+  const y = el.getBoundingClientRect().top + window.scrollY - (bar ? bar.offsetHeight : 0) - 8;
+  const target = Math.max(0, y);
+  window.scrollTo({top: target, behavior: Math.abs(target - window.scrollY) > 1400 ? "auto" : "smooth"});
+}
 function goToForm(){
   document.body.classList.remove("show-preview");
   const tab = $("#tabForm"); if(tab) tab.classList.add("active");
   const tab2 = $("#tabPreview"); if(tab2) tab2.classList.remove("active");
-  const first = document.querySelectorAll("#formPanel details")[1];
-  if(first) first.open = true;
-  $("#formPanel").scrollIntoView({behavior:"smooth"});
+  const sec = $("#secDetails"); if(sec) sec.open = true;
+  scrollToEl(sec);
   setTimeout(() => { const f = document.querySelector('[data-field="name"]'); if(f) f.focus({preventScroll:true}); }, 650);
 }
 $("#tbDetails").addEventListener("click", goToForm);
 $("#tbTemplates").addEventListener("click", () => {
   document.body.classList.remove("show-preview");
-  window.scrollTo({top:0, behavior:"smooth"});
+  const sec = $("#secTemplates"); if(sec) sec.open = true;
+  scrollToEl(sec);
 });
 $("#tbPreview").addEventListener("click", () => $("#floatPreview").click());
 $("#tbPrint").addEventListener("click", () => window.print());
@@ -1462,9 +1482,17 @@ function observeMinis(){
   document.querySelectorAll(".tpl-btn").forEach(b => miniObserver.observe(b));
 }
 function renderSwatches(){
-  $("#swatches").innerHTML = SWATCHES.map(c =>
+  const html = SWATCHES.map(c =>
     `<button type="button" class="swatch ${c.toLowerCase() === String(state.color).toLowerCase() ? "active" : ""}"
        data-color="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join("");
+  $("#swatches").innerHTML = html;
+  const top = $("#topSwatches"); if(top) top.innerHTML = html;
+  const tc = $("#topCustomColor"); if(tc) tc.value = state.color;
+}
+function applyColor(c){
+  state.color = c;
+  $("#customColor").value = c;
+  renderSwatches(); renderPreview(); refreshMinis(); autosave();
 }
 function refreshAll(){ renderStaticFields(); renderLists(); renderPreview(); }
 function autosave(){
@@ -1498,8 +1526,8 @@ document.addEventListener("input", e => {
     maybeSinglish(el);
     const [key, i, f] = el.dataset.list.split(":");
     state[key][Number(i)][f] = el.value;
-  } else if(el.id === "customColor"){
-    state.color = el.value; renderSwatches();
+  } else if(el.id === "customColor" || el.id === "topCustomColor"){
+    applyColor(el.value); return;
   } else { return; }
   renderPreview(); autosave();
 });
@@ -1509,7 +1537,7 @@ document.addEventListener("change", e => {
 });
 document.addEventListener("click", e => {
   const tplFilterBtn = e.target.closest("[data-tpl-filter]");
-  if(tplFilterBtn){ tplFilter = tplFilterBtn.dataset.tplFilter; renderTplGrid(); return; }
+  if(tplFilterBtn){ tplFilter = tplFilterBtn.dataset.tplFilter; renderTplGrid(); scrollToEl($("#tplFilters")); return; }
   const tplBtn = e.target.closest("[data-tpl]");
   if(tplBtn){
     const tpl = TEMPLATES.find(t => t.id === tplBtn.dataset.tpl);
@@ -1519,7 +1547,7 @@ document.addEventListener("click", e => {
     renderPreview(); autosave(); return;
   }
   const sw = e.target.closest("[data-color]");
-  if(sw){ state.color = sw.dataset.color; $("#customColor").value = state.color; renderSwatches(); renderPreview(); autosave(); return; }
+  if(sw){ applyColor(sw.dataset.color); return; }
   const add = e.target.closest("[data-add]");
   if(add){
     const key = add.dataset.add;
