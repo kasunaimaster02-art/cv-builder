@@ -583,6 +583,20 @@ table.personal td.k{width:38%;font-weight:700;color:#475569}
 #ovPage{transform-origin:top left;box-shadow:0 10px 36px rgba(0,0,0,.5)}
 @media print{#floatPreview,#previewOverlay{display:none !important}}
 
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;width:100%;margin-top:4px}
+.toolbar button{flex:1;min-width:118px;border:none;border-radius:11px;padding:11px 8px;font-weight:900;font-size:14px;cursor:pointer;background:#fff;color:#0b2a4a}
+.toolbar button:active{transform:scale(.97)}
+.toolbar .tb-main{background:#facc15;color:#422006}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:80;background:#0b2a4a;color:#fff;
+  padding:11px 18px;border-radius:999px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:92vw;text-align:center}
+#toast[hidden]{display:none}
+.sign-pos-left .sign-row{justify-content:flex-start;gap:14mm}
+.sign-pos-center .sign-row{justify-content:center;gap:16mm}
+.sign-pos-top .cv-sec.decl-sec{display:flex;flex-direction:column}
+.sign-pos-top .sign-row{order:-1;margin:0 0 8px;justify-content:space-between}
+@media screen and (max-width:980px){.appbar .sub{display:none}.appbar .actions{display:none}.appbar h1{font-size:19px}.toolbar button{min-width:0;font-size:12.5px;padding:10px 4px}}
+@media print{.toolbar,#toast{display:none !important}}
+
 footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 16px 30px;line-height:1.7}
 
 @media screen and (max-width:980px){
@@ -626,7 +640,15 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
     <button class="btn pdf" id="btnPdf" type="button">⬇ A4 PDF</button>
     <button class="btn primary" id="btnPrint" type="button">🖨 Print</button>
   </nav>
+  <div class="toolbar">
+    <button class="tb-main" id="tbDetails" type="button">✏️ විස්තර ඇතුලත් කරන්න</button>
+    <button id="tbTemplates" type="button">🎨 Templates</button>
+    <button id="tbPreview" type="button">👁 Preview</button>
+    <button id="tbLang" type="button">සිංහලෙන් Print</button>
+    <button id="tbPrint" type="button">🖨 Print / PDF</button>
+  </div>
 </header>
+<div id="toast" hidden></div>
 
 <div class="mobile-tabs">
   <button id="tabForm" class="active" type="button">✏️ විස්තර පුරවන්න</button>
@@ -763,6 +785,13 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
         <div><label>දිනය</label><input data-field="declDate" placeholder="2026-12-28"></div>
         <div><label>අත්සනට නම</label><input data-field="signName" placeholder="ඔබේ නම"></div>
       </div>
+      <label>දිනය සහ අත්සන තියෙන තැන</label>
+      <select id="signPos">
+        <option value="right">පහළ දකුණේ (සාමාන්‍ය)</option>
+        <option value="left">පහළ වමේ</option>
+        <option value="center">පහළ මැද</option>
+        <option value="top">Declaration එකට උඩින්</option>
+      </select>
       <label>Signature එක (අත්සන) — හැම template එකකම පේනවා</label>
       <input type="file" id="sigInput" accept="image/*">
       <p class="hint">Signature එකේ photo එකක් upload කරන්න, නැත්නම් යට කොටුවේ ඇඟිල්ලෙන්/මවුස් එකෙන් අඳින්න.</p>
@@ -997,7 +1026,7 @@ const SWATCHES = ["#0099d8","#123a5f","#0f766e","#15803d","#7f1d2d","#c2410c","#
 
 function sampleState(){
   return {
-    template:"cyan", color:"#0099d8", density:"normal", photo:"", photoOriginal:"", showPhoto:true, signature:"",
+    template:"cyan", color:"#0099d8", density:"normal", photo:"", photoOriginal:"", showPhoto:true, signature:"", cvLang:"en", signPos:"right",
     name:"Nimal Perera", title:"Administrative & Accounts Executive",
     objective:"Dedicated and detail-oriented professional with 4+ years of experience in office administration, customer relations, and computerized accounting systems. Strong communication skills in Sinhala and English.",
     phone:"+94 7X XXX XXXX", email:"yourname@example.com", address:"Kadawatha, Sri Lanka",
@@ -1083,18 +1112,19 @@ function singlishToSinhala(word){
 window.singlishToSinhala = singlishToSinhala;
 
 /* ============ CV section builders ============ */
-function sec(title, inner){ return inner ? `<div class="cv-sec"><h3>${esc(title)}</h3>${inner}</div>` : ""; }
+function sec(title, inner, cls){ return inner ? `<div class="cv-sec ${cls||""}"><h3>${esc(title)}</h3>${inner}</div>` : ""; }
 function photoHtml(){
   if(state.showPhoto === false) return "";
   return state.photo
     ? `<img class="cv-photo" src="${state.photo}" alt="Photo">`
     : `<div class="cv-photo-empty">No Photo</div>`;
 }
-function objectiveHtml(){ return sec("Objective", state.objective ? `<p>${esc(state.objective)}</p>` : ""); }
+function L(en,si){ return state.cvLang === "si" ? si : en; }
+function objectiveHtml(){ return sec(L("Objective","අරමුණ"), state.objective ? `<p>${esc(state.objective)}</p>` : ""); }
 function contactHtml(){
   const rows = [["Phone",state.phone],["Address",state.address],["Email",state.email]]
     .filter(([,v]) => v).map(([k,v]) => `<div class="contact-line"><b>${k}</b>${esc(v)}</div>`).join("");
-  return sec("Contact", rows);
+  return sec(L("Contact","සම්බන්ධතා විස්තර"), rows);
 }
 function contactInline(){
   const parts = [state.phone, state.email, state.address].filter(Boolean).map(esc);
@@ -1102,31 +1132,31 @@ function contactInline(){
 }
 function skillsHtml(){
   const items = lines(state.skills);
-  return sec("Skills", items.length ? `<ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : "");
+  return sec(L("Skills","හැකියාවන්"), items.length ? `<ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : "");
 }
 function languagesHtml(){
   const rows = state.languages.filter(l => l.name).map(l => {
     const lvl = Math.max(0, Math.min(5, Number(l.level) || 0));
     return `<div class="lang-row"><span>${esc(l.name)}</span><span class="dots">${"●".repeat(lvl)}${"○".repeat(5-lvl)}</span></div>`;
   }).join("");
-  return sec("Languages", rows);
+  return sec(L("Languages","භාෂා"), rows);
 }
 function personalHtml(){
   if(!state.showPersonal) return "";
   const rows = [
-    ["Full Name", state.name], ["Date of Birth", state.dob], ["Gender", state.gender],
-    ["NIC Number", state.nic], ["Passport No", state.passport], ["Visa Status", state.visa],
-    ["Civil Status", state.civil], ["Nationality", state.nationality], ["Religion", state.religion],
+    [L("Full Name","සම්පූර්ණ නම"), state.name], [L("Date of Birth","උපන් දිනය"), state.dob], [L("Gender","ස්ත්‍රී/පුරුෂ භාවය"), state.gender],
+    [L("NIC Number","ජාතික හැඳුනුම්පත් අංකය"), state.nic], [L("Passport No","විදේශ ගමන් බලපත්‍ර අංකය"), state.passport], [L("Visa Status","වීසා තත්ත්වය"), state.visa],
+    [L("Civil Status","විවාහක අවිවාහක බව"), state.civil], [L("Nationality","ජාතිකත්වය"), state.nationality], [L("Religion","ආගම"), state.religion],
   ].filter(([,v]) => v);
   if(rows.length < 2) return "";
-  return sec("Personal Details",
+  return sec(L("Personal Details","පෞද්ගලික විස්තර"),
     `<table class="personal">${rows.map(([k,v])=>`<tr><td class="k">${esc(k)}</td><td>:&nbsp; ${esc(v)}</td></tr>`).join("")}</table>`);
 }
 function educationHtml(){
   const items = state.education.filter(e => e.place || e.qual).map(e => `
     <div class="cv-item"><div class="head"><span>${esc(e.place)}</span><span>${esc(e.year)}</span></div>
     ${e.qual ? `<div class="sub">${esc(e.qual)}</div>` : ""}</div>`).join("");
-  return sec("Education", items);
+  return sec(L("Education","අධ්‍යාපනය"), items);
 }
 function resultTable(title, year, extra, indexNo, rows){
   const clean = rows.filter(r => r.subject);
@@ -1155,21 +1185,21 @@ function experienceHtml(){
       <div class="head"><span>${esc(e.role)}${e.company ? " — " + esc(e.company) : ""}</span><span>${esc(e.period)}</span></div>
       ${e.desc ? `<div class="desc">${esc(e.desc)}</div>` : ""}
     </div>`).join("");
-  return sec("Working Experience", items);
+  return sec(L("Working Experience","රැකියා පළපුරුද්ද"), items);
 }
 function referencesHtml(){
   const items = state.references.filter(r => r.name).map(r => `
     <div class="cv-item"><div class="head"><span>${esc(r.name)}</span></div>
     ${r.role ? `<div class="sub">${esc(r.role)}</div>` : ""}${r.phone ? `<div>${esc(r.phone)}</div>` : ""}</div>`).join("");
-  return sec("Reference", `<div class="ref-grid">${items}</div>`);
+  return sec(L("Reference","නිර්දේශ"), `<div class="ref-grid">${items}</div>`);
 }
 function declarationHtml(){
   if(!state.declaration && !state.declDate && !state.signature && !state.signName) return "";
   const sign = `<span class="sign-box">${state.signature ? `<img class="sign-img" src="${state.signature}" alt="Signature">` : ""}
-    <span class="sign-line">${esc(state.signName || "Signature")}</span></span>`;
-  return sec("Declaration", `
+    <span class="sign-line">${esc(state.signName || L("Signature","අත්සන"))}</span></span>`;
+  return sec(L("Declaration","ප්‍රකාශය"), `
     ${state.declaration ? `<p class="decl">${esc(state.declaration)}</p>` : ""}
-    <div class="sign-row"><span>${state.declDate ? "Date: " + esc(state.declDate) : ""}</span>${sign}</div>`);
+    <div class="sign-row"><span>${state.declDate ? L("Date: ","දිනය: ") + esc(state.declDate) : ""}</span>${sign}</div>`, "decl-sec");
 }
 function nameHtml(){
   return `<h2 class="cv-name">${esc(state.name || "Your Name")}</h2>` +
@@ -1177,9 +1207,9 @@ function nameHtml(){
 }
 
 function buildCvHtml(tpl){
-  const ol = resultTable("G.C.E. Ordinary Level Examination", state.olYear, "", state.olIndex, state.ol);
-  const al = resultTable("G.C.E. Advanced Level Examination", state.alYear,
-                         state.alStream ? state.alStream + " Stream" : "", state.alIndex, state.al);
+  const ol = resultTable(L("G.C.E. Ordinary Level Examination","අ.පො.ස. සාමාන්‍ය පෙළ විභාගය"), state.olYear, "", state.olIndex, state.ol);
+  const al = resultTable(L("G.C.E. Advanced Level Examination","අ.පො.ස. උසස් පෙළ විභාගය"), state.alYear,
+                         state.alStream ? state.alStream + L(" Stream"," අංශය") : "", state.alIndex, state.al);
   if(tpl.layout === "sidebar" || tpl.layout === "rightbar"){
     return `
       ${(tpl.id === "cyan" || tpl.id === "tealgeo") ? '<div class="topband"></div>' : ""}
@@ -1239,7 +1269,7 @@ let miniTimer = null;
 function renderPreview(){
   const tpl = TEMPLATES.find(t => t.id === state.template) || TEMPLATES[0];
   const page = $("#cvPage");
-  page.className = "cv-page tpl-" + tpl.id + (tpl.mods ? " gen " + tpl.mods : "") + (state.density === "compact" ? " compact" : "");
+  page.className = "cv-page tpl-" + tpl.id + (tpl.mods ? " gen " + tpl.mods : "") + " sign-pos-" + (state.signPos||"right") + (state.density === "compact" ? " compact" : "");
   page.style.setProperty("--accent", state.color);
   page.innerHTML = buildCvHtml(tpl);
   $("#previewTitle").textContent = "A4 LIVE PREVIEW — " + tpl.name.toUpperCase();
@@ -1285,7 +1315,7 @@ function refreshOverlay(){
   const tpl = TEMPLATES.find(t => t.id === state.template) || TEMPLATES[0];
   const page = $("#ovPage");
   page.className = "cv-page tpl-" + tpl.id + (tpl.mods ? " gen " + tpl.mods : "") +
-    (state.density === "compact" ? " compact" : "");
+    " sign-pos-" + (state.signPos||"right") + (state.density === "compact" ? " compact" : "");
   page.style.setProperty("--accent", state.color);
   page.innerHTML = buildCvHtml(tpl);
   $("#ovTitle").textContent = "A4 PREVIEW — " + tpl.name.toUpperCase();
@@ -1309,6 +1339,66 @@ function closeOverlay(){
 $("#ovClose").addEventListener("click", closeOverlay);
 $("#previewOverlay").addEventListener("click", e => { if(e.target.id === "previewOverlay") closeOverlay(); });
 window.addEventListener("resize", refreshOverlay);
+
+
+/* ===== top toolbar, auto-fill, language, signature position ===== */
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.hidden = true, 3400);
+}
+function goToForm(){
+  document.body.classList.remove("show-preview");
+  const tab = $("#tabForm"); if(tab) tab.classList.add("active");
+  const tab2 = $("#tabPreview"); if(tab2) tab2.classList.remove("active");
+  const first = document.querySelectorAll("#formPanel details")[1];
+  if(first) first.open = true;
+  $("#formPanel").scrollIntoView({behavior:"smooth"});
+  setTimeout(() => { const f = document.querySelector('[data-field="name"]'); if(f) f.focus({preventScroll:true}); }, 650);
+}
+$("#tbDetails").addEventListener("click", goToForm);
+$("#tbTemplates").addEventListener("click", () => {
+  document.body.classList.remove("show-preview");
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+$("#tbPreview").addEventListener("click", () => $("#floatPreview").click());
+$("#tbPrint").addEventListener("click", () => window.print());
+function syncLangBtn(){ $("#tbLang").textContent = state.cvLang === "si" ? "English වලින් Print" : "සිංහලෙන් Print"; }
+$("#tbLang").addEventListener("click", () => {
+  state.cvLang = state.cvLang === "si" ? "en" : "si";
+  syncLangBtn(); renderPreview(); autosave();
+  toast(state.cvLang === "si" ? "CV එක සිංහල headings වලින් පේනවා — Print/PDF එකත් සිංහලෙන්ම එනවා" : "CV headings English වලට මාරු කළා");
+});
+$("#signPos").addEventListener("change", e => {
+  state.signPos = e.target.value; renderPreview(); autosave();
+});
+const AUTO_FILL = [
+ [/driver|chauffeur/i,"Driver","Safe and reliable driver with experience in passenger transport, route planning and basic vehicle maintenance.","Driving (Light/Heavy)\nRoute Planning\nVehicle Maintenance\nCustomer Service"],
+ [/nurse|health|caregiver|babysitter/i,"Nurse / Caregiver","Compassionate healthcare worker with experience in patient care, medication support and maintaining accurate care records.","Patient Care\nFirst Aid\nMedication Support\nRecord Keeping"],
+ [/chef|cook|waiter|hospitality|housekeeping/i,"Hospitality Professional","Hardworking hospitality professional with experience in food service, hygiene standards and guest satisfaction.","Food Preparation\nHygiene & Safety\nGuest Service\nTeamwork"],
+ [/engineer|technician|electrician|plumber|welder|mechanic|construction|vocational|nvq|mep/i,"Technical Professional","Skilled technical worker with hands-on experience, strong safety awareness and the ability to read drawings and complete work to standard.","Technical Skills\nSafety Procedures\nTools & Equipment\nProblem Solving"],
+ [/account|finance|cashier|retail/i,"Accounts / Finance Professional","Detail-oriented finance professional with experience in bookkeeping, invoicing, cash handling and computerized accounting systems.","Bookkeeping\nMS Excel\nQuickBooks\nCash Handling"],
+ [/sales/i,"Sales Executive","Results-driven sales professional with experience in customer relations, achieving targets and building long-term client relationships.","Sales & Negotiation\nCustomer Relations\nTarget Achievement\nMS Office"],
+ [/software|developer|it |it\/|tech/i,"Software / IT Professional","IT professional with experience in software support, systems and solving technical problems for users.","Programming\nTroubleshooting\nDatabases\nMS Office / Google Workspace"],
+ [/designer|photographer|media|creative/i,"Creative Professional","Creative professional with a strong eye for design, experience with digital tools and delivering work to deadline.","Graphic Design\nAdobe Tools\nCreativity\nTime Management"],
+ [/teacher|lecturer|academic|education|student|scholarship|masters|phd|research|internship|diploma|university|language/i,"Education Professional","Dedicated and motivated candidate with a strong academic background, good communication skills and a commitment to learning and teaching.","Communication\nSubject Knowledge\nComputer Literacy\nTeamwork"],
+ [/security/i,"Security Officer","Disciplined and alert security officer with experience in access control, patrolling and incident reporting.","Access Control\nPatrolling\nIncident Reporting\nFirst Aid"],
+ [/visa|embassy|migration|permit|pr |citizenship|immigration|sponsor|dependent/i,"Skilled Worker","Hardworking and reliable worker seeking overseas employment. Physically fit, quick to learn, with good English communication and a clean record.","Hardworking\nEnglish Communication\nTeamwork\nAdaptability"],
+ [/gulf|dubai|qatar|saudi|kuwait|oman|bahrain|maldives|seychelles|israel|cyprus|romania|poland|malta/i,"Overseas Worker","Experienced and hardworking worker ready for overseas employment, with good English communication and willingness to work shifts.","Hardworking\nEnglish Communication\nShift Work\nTeamwork"],
+];
+function autoFillForTemplate(tpl){
+  const hit = AUTO_FILL.find(([re]) => re.test(tpl.name + " " + tpl.cat));
+  if(!hit) return;
+  const [, title, objective, skills] = hit;
+  const sample = sampleState();
+  let changed = [];
+  if(!state.title || state.title === sample.title){ state.title = title; changed.push("තනතුර"); }
+  if(!state.objective || state.objective === sample.objective){ state.objective = objective; changed.push("objective එක"); }
+  if(!state.skills || state.skills === sample.skills){ state.skills = skills; changed.push("skills"); }
+  if(changed.length){
+    renderStaticFields();
+    toast("✨ " + tpl.name + " එකට ගැලපෙන " + changed.join(", ") + " auto පුරවලා තියෙනවා — ඕනි නම් වෙනස් කරන්න");
+  }
+}
 
 /* ============ form ============ */
 const LIST_DEFS = {
@@ -1338,7 +1428,7 @@ function renderStaticFields(){
   $("#showPersonal").checked = !!state.showPersonal;
   $("#density").value = state.density;
   $("#customColor").value = state.color;
-  renderPhotoBox(); renderSigPreview(); $("#showPhoto").checked = state.showPhoto !== false; renderTplGrid(); renderSwatches();
+  renderPhotoBox(); renderSigPreview(); $("#showPhoto").checked = state.showPhoto !== false; $("#signPos").value = state.signPos || "right"; syncLangBtn(); renderTplGrid(); renderSwatches();
 }
 function renderPhotoBox(){
   $("#photoBox").innerHTML = state.photo ? `<img src="${state.photo}" alt="Photo">` : "No Photo";
@@ -1424,6 +1514,7 @@ document.addEventListener("click", e => {
   if(tplBtn){
     const tpl = TEMPLATES.find(t => t.id === tplBtn.dataset.tpl);
     state.template = tpl.id; state.color = tpl.color;
+    autoFillForTemplate(tpl);
     renderTplGrid(); renderSwatches(); $("#customColor").value = tpl.color;
     renderPreview(); autosave(); return;
   }
@@ -1675,9 +1766,9 @@ $("#btnWord").addEventListener("click", () => {
       clean.map(r => `<tr><td>${esc(r.subject)}</td><td align="center"><b>${esc(r.grade)}</b></td></tr>`).join("") + `</table>`;
   };
   const personal = state.showPersonal ? [
-      ["Full Name",state.name],["Date of Birth",state.dob],["Gender",state.gender],["NIC Number",state.nic],
-      ["Passport No",state.passport],["Visa Status",state.visa],["Civil Status",state.civil],
-      ["Nationality",state.nationality],["Religion",state.religion]].filter(([,v]) => v) : [];
+      [L("Full Name","සම්පූර්ණ නම"),state.name],[L("Date of Birth","උපන් දිනය"),state.dob],[L("Gender","ස්ත්‍රී/පුරුෂ භාවය"),state.gender],[L("NIC Number","ජාතික හැඳුනුම්පත් අංකය"),state.nic],
+      [L("Passport No","විදේශ ගමන් බලපත්‍ර අංකය"),state.passport],[L("Visa Status","වීසා තත්ත්වය"),state.visa],[L("Civil Status","විවාහක අවිවාහක බව"),state.civil],
+      [L("Nationality","ජාතිකත්වය"),state.nationality],[L("Religion","ආගම"),state.religion]].filter(([,v]) => v) : [];
   const html = `<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
 <head><meta charset="UTF-8"><title>${esc(state.name || "CV")}</title>
 <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->
@@ -1693,7 +1784,7 @@ ${personal.length > 1 ? h("Personal Details") + `<table cellspacing="0" cellpadd
 ${state.education.some(e => e.place || e.qual) ? h("Education") + state.education.filter(e => e.place || e.qual)
   .map(e => `<p><b>${esc(e.place)}</b>${e.year ? " (" + esc(e.year) + ")" : ""}${e.qual ? "<br>" + esc(e.qual) : ""}</p>`).join("") : ""}
 ${tbl("G.C.E. Ordinary Level Examination", [state.olYear, state.olIndex ? "Index No: " + state.olIndex : ""].filter(Boolean).join(" · "), state.ol)}
-${tbl("G.C.E. Advanced Level Examination", [state.alYear, state.alStream ? state.alStream + " Stream" : "", state.alIndex ? "Index No: " + state.alIndex : ""].filter(Boolean).join(" · "), state.al)}
+${tbl("G.C.E. Advanced Level Examination", [state.alYear, state.alStream ? state.alStream + L(" Stream"," අංශය") : "", state.alIndex ? "Index No: " + state.alIndex : ""].filter(Boolean).join(" · "), state.al)}
 ${state.experience.some(e => e.role || e.company) ? h("Working Experience") + state.experience.filter(e => e.role || e.company)
   .map(e => `<p><b>${esc(e.role)}${e.company ? " — " + esc(e.company) : ""}</b>${e.period ? " (" + esc(e.period) + ")" : ""}${e.desc ? "<br>" + esc(e.desc).replace(/\n/g,"<br>") : ""}</p>`).join("") : ""}
 ${lines(state.skills).length ? h("Skills") + `<ul>${lines(state.skills).map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
@@ -1702,7 +1793,7 @@ ${state.languages.some(l => l.name) ? h("Languages") + `<p>${state.languages.fil
 ${state.references.some(r => r.name) ? h("Reference") + state.references.filter(r => r.name)
   .map(r => `<p><b>${esc(r.name)}</b>${r.role ? "<br>" + esc(r.role) : ""}${r.phone ? "<br>" + esc(r.phone) : ""}</p>`).join("") : ""}
 ${state.declaration ? h("Declaration") + `<p>${esc(state.declaration)}</p>` : ""}
-<p style="margin-top:22px">${state.declDate ? "Date: " + esc(state.declDate) : ""}</p>
+<p style="margin-top:22px">${state.declDate ? L("Date: ","දිනය: ") + esc(state.declDate) : ""}</p>
 ${state.signature ? `<p style="text-align:right"><img src="${state.signature}" style="height:60px"></p>` : ""}${state.signName ? `<p style="text-align:right">…………………………<br>${esc(state.signName)}</p>` : ""}
 </body></html>`;
   const blob = new Blob(["\ufeff" + html], {type:"application/msword"});
