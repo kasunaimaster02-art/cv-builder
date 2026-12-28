@@ -57,6 +57,8 @@ details:not([open]) summary::after{content:"▸"}
 .check input{width:auto;margin-top:3px;transform:scale(1.15)}
 
 /* templates + colours */
+.tpl-filter{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800}
+.tpl-filter.active{background:var(--brand);color:#fff;border-color:var(--brand)}
 .tpl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
 .tpl-btn{border:2px solid var(--line);background:#fff;border-radius:11px;padding:7px 6px 8px;text-align:center}
 .tpl-btn.active{border-color:var(--brand);box-shadow:0 0 0 2px #bfe3f8}
@@ -185,6 +187,166 @@ table.personal td.k{width:38%;font-weight:700;color:#475569}
 .tpl-swiss table.cv-table th{background:#111}
 .tpl-swiss .dots{color:#111}
 
+/* ===== extra templates ===== */
+.tpl-nvq .cv-aside{background:linear-gradient(180deg,var(--accent),#7c2d12)}
+.tpl-nvq .cv-photo,.tpl-nvq .cv-photo-empty{border-radius:2mm}
+.tpl-nvq h2.cv-name{color:var(--accent)}
+.tpl-colombo .cv-header{border-bottom:4px double var(--accent);padding-bottom:5mm}
+.tpl-colombo h2.cv-name{letter-spacing:1.5px;color:#292524}
+.tpl-colombo .cv-sec>h3{color:var(--accent);border-bottom-color:#d6c7a8}
+.tpl-hospitality .cv-aside{background:linear-gradient(180deg,var(--accent),#164e63)}
+.tpl-hospitality .cv-photo,.tpl-hospitality .cv-photo-empty{border-radius:50%;width:34mm;height:34mm;margin:0 auto;border:1.6mm solid rgba(255,255,255,.55)}
+.tpl-healthcare .cv-aside{background:#f0fdf7;color:#1f2937;border-right:3.5mm solid var(--accent)}
+.tpl-healthcare .cv-aside .cv-sec>h3{color:#065f46;border-bottom-color:var(--accent)}
+.tpl-healthcare .cv-aside .dots{color:var(--accent)}
+.tpl-healthcare .cv-photo-empty{background:#fff;color:#64748b;border-color:#a7d8c2}
+.tpl-healthcare .cv-main .cv-sec>h3::before{content:"+ ";color:var(--accent);font-weight:800}
+.tpl-mep .cv-top{padding:0 0 9mm}
+.tpl-mep .cv-header{background:var(--accent);color:#fff;padding:9mm 13mm 7mm}
+.tpl-mep .cv-header .cv-title{color:#bfdbfe}
+.tpl-mep .cv-header-contact{color:#dbeafe}
+.tpl-mep .cv-sec,.tpl-mep .two-col{margin-left:13mm;margin-right:13mm}
+.tpl-mep .two-col .cv-sec{margin-left:0;margin-right:0}
+.tpl-mep .cv-header .cv-photo-empty{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.7)}
+.tpl-charcoal{background:#eef0f3}
+.tpl-charcoal .cv-aside{background:var(--accent);margin:6mm 0 6mm 6mm;border-radius:9mm;padding:11mm 6mm 9mm}
+.tpl-charcoal .cv-photo,.tpl-charcoal .cv-photo-empty{border-radius:6mm}
+.tpl-charcoal h2.cv-name{color:var(--accent)}
+.tpl-tealgeo .topband{position:absolute;inset:0 0 auto 0;height:19mm;background:linear-gradient(80deg,var(--accent) 0 62%,var(--accent-dark) 62.2% 100%);clip-path:polygon(0 0,100% 0,100% 100%,0 55%)}
+.tpl-tealgeo .cv-aside{padding-top:22mm}
+.tpl-tealgeo .cv-main{padding-top:22mm}
+.tpl-tealgeo .cv-photo,.tpl-tealgeo .cv-photo-empty{border:2.2mm solid #fff;box-shadow:0 3px 12px rgba(0,0,0,.2);margin-top:-9mm;position:relative;z-index:2}
+.tpl-mocha .cv-top{padding:0 0 9mm}
+.tpl-mocha .cv-header{background:linear-gradient(100deg,var(--accent) 0 68%,#3f2a18 68.2% 100%);color:#fff;padding:10mm 13mm 8mm}
+.tpl-mocha .cv-header .cv-title{color:#fde68a}
+.tpl-mocha .cv-header-contact{color:#fef3c7}
+.tpl-mocha .cv-sec,.tpl-mocha .two-col{margin-left:13mm;margin-right:13mm}
+.tpl-mocha .two-col .cv-sec{margin-left:0;margin-right:0}
+.tpl-mocha .cv-header .cv-photo{border-radius:50%;width:32mm;height:32mm;border:1.6mm solid rgba(255,255,255,.6)}
+.tpl-mocha .cv-header .cv-photo-empty{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.7);border-radius:50%;width:32mm;height:32mm}
+.tpl-mocha{font-family:Georgia,"Noto Sans Sinhala",serif}
+.tpl-noir{background:#101318;color:#e5e7eb}
+.tpl-noir .cv-aside{background:#000;border-right:1.2mm solid var(--accent)}
+.tpl-noir .cv-main{background:#101318}
+.tpl-noir h2.cv-name{color:#fff}
+.tpl-noir .cv-title{color:var(--accent)}
+.tpl-noir .cv-sec>h3{color:#fff;border-bottom-color:var(--accent)}
+.tpl-noir .cv-item .sub,.tpl-noir .cv-item .desc,.tpl-noir .decl{color:#cbd5e1}
+.tpl-noir table.personal td.k{color:#9ca3af}
+.tpl-noir table.cv-table th{background:var(--accent)}
+.tpl-noir table.cv-table th,.tpl-noir table.cv-table td{border-color:#374151}
+.tpl-noir .dots{color:var(--accent)}
+.tpl-navycurve .cv-aside{border-radius:0 0 20mm 0;background:linear-gradient(180deg,var(--accent-dark),var(--accent))}
+.tpl-navycurve .cv-photo,.tpl-navycurve .cv-photo-empty{border-radius:50%;width:34mm;height:34mm;margin:0 auto;border:1.8mm solid rgba(255,255,255,.85);box-shadow:0 0 0 1.4mm var(--accent)}
+.tpl-navycurve h2.cv-name{color:var(--accent-dark)}
+.tpl-sage{font-family:Georgia,"Noto Sans Sinhala",serif;background:#fbfbf7}
+.tpl-sage .cv-header{flex-direction:column;text-align:center;gap:3mm}
+.tpl-sage .cv-header-contact{text-align:center}
+.tpl-sage h2.cv-name{text-transform:none;color:#3f4a3a}
+.tpl-sage .cv-sec>h3{color:var(--accent);border-bottom-color:#cbd5c0;text-align:center}
+.monogram{width:20mm;height:20mm;border:1.6px solid var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17pt;font-weight:700;color:var(--accent);background:#fff;letter-spacing:1px}
+.tpl-slate .cv-item{border-left:2.2px solid var(--accent);padding-left:5mm;position:relative;margin-left:1.5mm}
+.tpl-slate .cv-item::before{content:"";position:absolute;left:-4.6px;top:5px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.tpl-slate .cv-header{border-bottom:2.5mm solid var(--accent);padding-bottom:5mm}
+.tpl-slate h2.cv-name{color:var(--accent-dark)}
+.tpl-creative .cv-aside{background:linear-gradient(180deg,var(--accent),#7c3aed)}
+.tpl-creative h2.cv-name{font-size:23pt;color:var(--accent)}
+.tpl-creative .cv-aside ul{list-style:none;padding:0}
+.tpl-creative .cv-aside ul li{display:inline-block;background:rgba(255,255,255,.22);border-radius:999px;padding:2.5px 9px;margin:0 4px 6px 0;font-size:8.6pt}
+.tpl-creative .cv-photo,.tpl-creative .cv-photo-empty{border-radius:50%;width:34mm;height:34mm}
+.tpl-itpro .cv-header{border-bottom:2px dashed var(--accent);padding-bottom:5mm}
+.tpl-itpro h2.cv-name{font-family:"Courier New",monospace;text-transform:none;color:var(--accent-dark)}
+.tpl-itpro .cv-sec>h3{font-family:"Courier New",monospace;color:var(--accent)}
+.tpl-itpro .cv-sec ul{list-style:none;padding:0}
+.tpl-itpro .cv-sec ul li{display:inline-block;border:1.4px solid var(--accent);color:var(--accent-dark);border-radius:6px;padding:2.5px 9px;margin:0 5px 6px 0;font-size:8.8pt;font-weight:700}
+.tpl-academic{font-family:Georgia,"Noto Sans Sinhala",serif}
+.tpl-academic .cv-header{flex-direction:column;text-align:center;gap:3mm;border-bottom:1px solid #a8a29e;padding-bottom:5mm}
+.tpl-academic .cv-header-contact{text-align:center}
+.tpl-academic h2.cv-name{text-transform:none;font-variant:small-caps;letter-spacing:1px;color:#292524}
+.tpl-academic .cv-sec>h3{color:#44403c;border-bottom:1px solid #d6d3d1;letter-spacing:2px}
+
+/* ===== Canva-style inspired (original designs) ===== */
+.tpl-beige{background:#fdfaf3}
+.tpl-beige .cv-aside{background:#e9dcc3;color:#4a3f2c}
+.tpl-beige .cv-aside .cv-sec>h3{color:#8a6d3f;border-bottom-color:#c9ae7e}
+.tpl-beige .cv-aside .dots{color:#a98a5f}
+.tpl-beige .cv-photo,.tpl-beige .cv-photo-empty{border-radius:999px 999px 10px 10px;height:42mm;background:#fff;color:#8a6d3f;border-color:#c9ae7e}
+.tpl-beige h2.cv-name{color:#4a3f2c;letter-spacing:.5px}
+.tpl-beige .cv-sec>h3{color:#8a6d3f;border-bottom-color:#e3d3ae}
+.tpl-redbold .cv-top{padding:0 0 9mm}
+.tpl-redbold .cv-header{background:#111;color:#fff;padding:11mm 13mm 8mm;border-bottom:3mm solid var(--accent)}
+.tpl-redbold h2.cv-name{font-size:26pt;color:#fff}
+.tpl-redbold .cv-header .cv-title{color:var(--accent);text-transform:uppercase;letter-spacing:2.5px}
+.tpl-redbold .cv-header-contact{color:#d1d5db}
+.tpl-redbold .cv-sec,.tpl-redbold .two-col{margin-left:13mm;margin-right:13mm}
+.tpl-redbold .two-col .cv-sec{margin-left:0;margin-right:0}
+.tpl-redbold .cv-sec>h3{color:var(--accent);border-bottom:2.5px solid #111}
+.tpl-redbold .cv-header .cv-photo{border-radius:3mm;border:1.4mm solid var(--accent)}
+.tpl-redbold .cv-header .cv-photo-empty{background:#1f2937;color:#fff;border-color:var(--accent)}
+.tpl-browncream{background:#fffdf8}
+.tpl-browncream .cv-aside{background:#f3e9d7;color:#5b4632}
+.tpl-browncream .cv-aside .cv-sec>h3{color:#8b6f47;border-bottom-color:#d9c39a}
+.tpl-browncream .cv-aside .dots{color:#b08954}
+.tpl-browncream .cv-photo,.tpl-browncream .cv-photo-empty{border-radius:50%;width:34mm;height:34mm;margin:0 auto;background:#fff;color:#8b6f47;border-color:#d9c39a}
+.tpl-browncream h2.cv-name{color:#5b4632;font-family:Georgia,"Noto Sans Sinhala",serif;text-transform:none}
+.tpl-browncream .cv-sec>h3{color:#8b6f47;border-bottom-color:#e7d7b8}
+.tpl-blackyellow .cv-aside{background:#111;color:#fff}
+.tpl-blackyellow .cv-aside .cv-sec>h3{color:var(--accent);border-bottom-color:var(--accent)}
+.tpl-blackyellow .cv-aside .dots{color:var(--accent)}
+.tpl-blackyellow h2.cv-name{background:var(--accent);color:#111;display:inline-block;padding:2mm 4mm}
+.tpl-blackyellow .cv-title{color:#111;font-weight:800;text-transform:uppercase;letter-spacing:1.5px}
+.tpl-blackyellow .cv-sec>h3{color:#111;border-bottom:3px solid var(--accent)}
+.tpl-blackyellow table.cv-table th{background:#111;color:var(--accent)}
+.tpl-bluegradient .cv-aside{background:linear-gradient(180deg,#2563eb,#7c3aed)}
+.tpl-bluegradient h2.cv-name{color:#2563eb}
+.tpl-bluegradient .cv-sec>h3{border-bottom-image:linear-gradient(90deg,#2563eb,#7c3aed) 1}
+.tpl-bluegradient .cv-photo,.tpl-bluegradient .cv-photo-empty{border-radius:6mm;border:1.6mm solid rgba(255,255,255,.7)}
+.tpl-peachblush{background:#fff8f4}
+.tpl-peachblush .cv-aside{background:#f7d9c8;color:#6b4232;border-radius:0 10mm 10mm 0}
+.tpl-peachblush .cv-aside .cv-sec>h3{color:#b96a4b;border-bottom-color:#eda987}
+.tpl-peachblush .cv-aside .dots{color:#d97b54}
+.tpl-peachblush .cv-photo,.tpl-peachblush .cv-photo-empty{border-radius:999px 999px 10px 10px;height:42mm;background:#fff;color:#b96a4b;border-color:#eda987}
+.tpl-peachblush h2.cv-name{color:#6b4232;font-family:Georgia,"Noto Sans Sinhala",serif;text-transform:none}
+.tpl-peachblush .cv-sec>h3{color:#b96a4b;border-bottom-color:#f3cdb6}
+.tpl-greencream{background:#fbfdf6}
+.tpl-greencream .cv-aside{background:#e3ecd4;color:#3c4a2e}
+.tpl-greencream .cv-aside .cv-sec>h3{color:#5c7a3f;border-bottom-color:#b5c99a}
+.tpl-greencream .cv-aside .dots{color:#7ba05b}
+.tpl-greencream .cv-photo,.tpl-greencream .cv-photo-empty{border-radius:8mm;background:#fff;color:#5c7a3f;border-color:#b5c99a}
+.tpl-greencream h2.cv-name{color:#3c4a2e}
+.tpl-greencream .cv-sec>h3{color:#5c7a3f;border-bottom-color:#cfe0b8}
+.tpl-yellowabstract .cv-top{padding:0 0 9mm}
+.tpl-yellowabstract .cv-header{background:radial-gradient(circle at 88% 18%,#fde68a 0 26mm,transparent 26.5mm),radial-gradient(circle at 6% 92%,#fef3c7 0 18mm,transparent 18.5mm),linear-gradient(100deg,#fff7d6,#facc15);padding:11mm 13mm 8mm;color:#422006}
+.tpl-yellowabstract h2.cv-name{color:#422006;font-size:24pt}
+.tpl-yellowabstract .cv-header .cv-title{color:#92400e}
+.tpl-yellowabstract .cv-header-contact{color:#713f12}
+.tpl-yellowabstract .cv-sec,.tpl-yellowabstract .two-col{margin-left:13mm;margin-right:13mm}
+.tpl-yellowabstract .two-col .cv-sec{margin-left:0;margin-right:0}
+.tpl-yellowabstract .cv-sec>h3{color:#a16207;border-bottom:3px solid #facc15}
+.tpl-yellowabstract .cv-header .cv-photo{border-radius:50%;width:32mm;height:32mm;border:1.6mm solid #fff}
+.tpl-yellowabstract .cv-header .cv-photo-empty{background:rgba(255,255,255,.65);color:#92400e;border-color:#fff;border-radius:50%;width:32mm;height:32mm}
+.tpl-neon{background:#050807;color:#e7f5e9}
+.tpl-neon .cv-aside{background:#000;border-right:1.2mm solid var(--accent)}
+.tpl-neon .cv-main{background:#050807}
+.tpl-neon h2.cv-name{color:#fff;text-shadow:0 0 6px rgba(74,222,128,.65)}
+.tpl-neon .cv-title{color:var(--accent)}
+.tpl-neon .cv-sec>h3{color:var(--accent);border-bottom-color:var(--accent)}
+.tpl-neon .cv-aside .cv-sec>h3{color:var(--accent);border-bottom-color:var(--accent)}
+.tpl-neon .cv-item .sub,.tpl-neon .cv-item .desc,.tpl-neon .decl{color:#c9d8cc}
+.tpl-neon table.personal td.k{color:#8fae97}
+.tpl-neon table.cv-table th{background:var(--accent);color:#04150a}
+.tpl-neon table.cv-table th,.tpl-neon table.cv-table td{border-color:#1f3a28}
+.tpl-neon .dots{color:var(--accent)}
+.tpl-whitegrey .cv-top{padding:15mm 15mm 11mm}
+.tpl-whitegrey .cv-header{border-bottom:1px solid #d1d5db;padding-bottom:6mm}
+.tpl-whitegrey h2.cv-name{color:#374151;font-weight:600;letter-spacing:.4px}
+.tpl-whitegrey .cv-title{color:#6b7280;text-transform:uppercase;letter-spacing:2px;font-size:9.5pt}
+.tpl-whitegrey .cv-sec>h3{color:#4b5563;border-bottom:1px solid #e5e7eb}
+.tpl-whitegrey table.cv-table th{background:#6b7280}
+.tpl-whitegrey .dots{color:#6b7280}
+.tpl-whitegrey .cv-header .cv-photo{border-radius:50%;width:30mm;height:30mm;filter:grayscale(35%)}
+.tpl-whitegrey .cv-header .cv-photo-empty{border-radius:50%;width:30mm;height:30mm}
+
 footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 16px 30px;line-height:1.7}
 
 @media screen and (max-width:980px){
@@ -238,7 +400,8 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
 <main class="layout">
   <section class="panel" id="formPanel" aria-label="CV form">
     <details open>
-      <summary>1 · Template එක සහ Colour එක</summary>
+      <summary>1 · Template එක සහ Colour එක (Templates 33ක්)</summary>
+      <div class="preset-row" id="tplFilters"></div>
       <div class="tpl-grid" id="tplGrid"></div>
       <label>Colour එක තෝරන්න</label>
       <div class="swatches" id="swatches"></div>
@@ -399,14 +562,39 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const lines = s => String(s || "").split("\n").map(x => x.trim()).filter(Boolean);
 
 const TEMPLATES = [
-  {id:"cyan",     name:"Lanka Cyan Geometric", cat:"Local Sri Lankan", layout:"sidebar", color:"#0099d8"},
-  {id:"navy",     name:"Lanka Navy + O/L Table", cat:"Local Sri Lankan", layout:"sidebar", color:"#123a5f"},
-  {id:"classic",  name:"Lanka Classic Standard", cat:"Local Sri Lankan", layout:"top", color:"#334155"},
-  {id:"govt",     name:"Sri Lankan Govt / School", cat:"Local Sri Lankan", layout:"top", color:"#1e3a5f"},
-  {id:"gulf",     name:"Dubai / Gulf Standard", cat:"Foreign / Middle East", layout:"sidebar", color:"#0369a1"},
-  {id:"modern",   name:"Modern Two-Column", cat:"Modern Corporate", layout:"sidebar", color:"#2563eb"},
-  {id:"burgundy", name:"Burgundy Diagonal Executive", cat:"Modern Corporate", layout:"sidebar", color:"#7f1d2d"},
-  {id:"swiss",    name:"Minimalist Swiss Grid", cat:"Modern Corporate", layout:"top", color:"#111827"},
+  {id:"cyan",        name:"Lanka Cyan Geometric",      cat:"Local Sri Lankan",    layout:"sidebar",  color:"#0099d8"},
+  {id:"navy",        name:"Lanka Navy + O/L Table",    cat:"Local Sri Lankan",    layout:"sidebar",  color:"#123a5f"},
+  {id:"classic",     name:"Lanka Classic Standard",    cat:"Local Sri Lankan",    layout:"top",      color:"#334155"},
+  {id:"govt",        name:"Sri Lankan Govt / School",  cat:"Local Sri Lankan",    layout:"top",      color:"#1e3a5f"},
+  {id:"nvq",         name:"NVQ / Trade & Technical",   cat:"Local Sri Lankan",    layout:"sidebar",  color:"#c2410c"},
+  {id:"colombo",     name:"Colombo Executive",         cat:"Local Sri Lankan",    layout:"top",      color:"#b45309"},
+  {id:"gulf",        name:"Dubai / Gulf Standard",     cat:"Foreign / Middle East", layout:"sidebar", color:"#0369a1"},
+  {id:"hospitality", name:"Gulf Hospitality & Driver", cat:"Foreign / Middle East", layout:"sidebar", color:"#0e7490"},
+  {id:"healthcare",  name:"Healthcare / Caregiver Pro",cat:"Foreign / Middle East", layout:"sidebar", color:"#059669"},
+  {id:"mep",         name:"Overseas Technical / MEP",  cat:"Foreign / Middle East", layout:"top",     color:"#1d4ed8"},
+  {id:"modern",      name:"Modern Two-Column",         cat:"Modern Corporate",    layout:"sidebar",  color:"#2563eb"},
+  {id:"burgundy",    name:"Burgundy Diagonal Executive",cat:"Modern Corporate",   layout:"sidebar",  color:"#7f1d2d"},
+  {id:"swiss",       name:"Minimalist Swiss Grid",     cat:"Modern Corporate",    layout:"top",      color:"#111827"},
+  {id:"charcoal",    name:"Charcoal Capsule Modern",   cat:"Modern Corporate",    layout:"sidebar",  color:"#374151"},
+  {id:"tealgeo",     name:"Deep Teal Geometric",       cat:"Modern Corporate",    layout:"sidebar",  color:"#0f766e"},
+  {id:"mocha",       name:"Mocha Editorial Split",     cat:"Modern Corporate",    layout:"top",      color:"#6b4423"},
+  {id:"noir",        name:"Noir Dark Studio",          cat:"Modern Corporate",    layout:"sidebar",  color:"#d4a017"},
+  {id:"navycurve",   name:"Navy Curve & Ring",         cat:"Modern Corporate",    layout:"sidebar",  color:"#1e3a8a"},
+  {id:"sage",        name:"Sage Monogram Editorial",   cat:"Modern Corporate",    layout:"monogram", color:"#5b7553"},
+  {id:"slate",       name:"Slate Arch Timeline",       cat:"Modern Corporate",    layout:"top",      color:"#475569"},
+  {id:"creative",    name:"Creative Colour Pop",       cat:"Creative & IT",       layout:"sidebar",  color:"#db2777"},
+  {id:"itpro",       name:"IT / Software Pro",         cat:"Creative & IT",       layout:"top",      color:"#0891b2"},
+  {id:"academic",    name:"Academic / Teacher",        cat:"Creative & IT",       layout:"top",      color:"#713f12"},
+  {id:"beige",       name:"Beige Minimal Aesthetic",   cat:"Canva Style",         layout:"sidebar",  color:"#a98a5f"},
+  {id:"redbold",     name:"Red & Black Bold",          cat:"Canva Style",         layout:"top",      color:"#dc2626"},
+  {id:"browncream",  name:"Brown Cream Creative",      cat:"Canva Style",         layout:"sidebar",  color:"#b08954"},
+  {id:"blackyellow", name:"Black & Yellow Bold",       cat:"Canva Style",         layout:"sidebar",  color:"#facc15"},
+  {id:"bluegradient",name:"Blue Gradient Modern",      cat:"Canva Style",         layout:"sidebar",  color:"#2563eb"},
+  {id:"peachblush",  name:"Peach Blush Soft",          cat:"Canva Style",         layout:"sidebar",  color:"#d97b54"},
+  {id:"greencream",  name:"Green Cream Organic",       cat:"Canva Style",         layout:"sidebar",  color:"#7ba05b"},
+  {id:"yellowabstract",name:"Yellow Abstract Creative",cat:"Canva Style",         layout:"top",      color:"#eab308"},
+  {id:"neon",        name:"Black Green Neon",          cat:"Canva Style",         layout:"sidebar",  color:"#4ade80"},
+  {id:"whitegrey",   name:"White & Grey Minimal",      cat:"Canva Style",         layout:"top",      color:"#6b7280"},
 ];
 const SWATCHES = ["#0099d8","#123a5f","#0f766e","#15803d","#7f1d2d","#c2410c","#6d28d9","#be185d","#6b4423","#111827"];
 
@@ -599,10 +787,20 @@ function renderPreview(){
                          state.alStream ? state.alStream + " Stream" : "", state.alIndex, state.al);
   if(tpl.layout === "sidebar"){
     page.innerHTML = `
-      ${tpl.id === "cyan" ? '<div class="topband"></div>' : ""}
+      ${(tpl.id === "cyan" || tpl.id === "tealgeo") ? '<div class="topband"></div>' : ""}
       <div class="cv-flex">
         <aside class="cv-aside">${photoHtml()}${objectiveHtml()}${contactHtml()}${skillsHtml()}${languagesHtml()}</aside>
         <div class="cv-main">${nameHtml()}${personalHtml()}${educationHtml()}${ol}${al}${experienceHtml()}${referencesHtml()}${declarationHtml()}</div>
+      </div>`;
+  } else if(tpl.layout === "monogram"){
+    const parts = String(state.name || "Y N").trim().split(/\s+/);
+    const initials = ((parts[0]||"Y")[0] + (parts.length > 1 ? parts[parts.length-1][0] : "")).toUpperCase();
+    page.innerHTML = `
+      <div class="cv-top">
+        <div class="cv-header"><div class="monogram">${esc(initials)}</div><div>${nameHtml()}${contactInline()}</div></div>
+        ${objectiveHtml()}
+        <div class="two-col"><div>${personalHtml()}</div><div>${skillsHtml()}${languagesHtml()}</div></div>
+        ${educationHtml()}${ol}${al}${experienceHtml()}${referencesHtml()}${declarationHtml()}
       </div>`;
   } else {
     page.innerHTML = `
@@ -664,10 +862,14 @@ function renderStaticFields(){
 function renderPhotoBox(){
   $("#photoBox").innerHTML = state.photo ? `<img src="${state.photo}" alt="Photo">` : "No Photo";
 }
+let tplFilter = "All";
 function renderTplGrid(){
-  $("#tplGrid").innerHTML = TEMPLATES.map(t => `
+  const cats = ["All", ...new Set(TEMPLATES.map(t => t.cat))];
+  $("#tplFilters").innerHTML = cats.map(c =>
+    `<button type="button" class="tpl-filter ${c === tplFilter ? "active" : ""}" data-tpl-filter="${esc(c)}">${esc(c)}</button>`).join("");
+  $("#tplGrid").innerHTML = TEMPLATES.filter(t => tplFilter === "All" || t.cat === tplFilter).map(t => `
     <button type="button" class="tpl-btn ${t.id === state.template ? "active" : ""}" data-tpl="${t.id}">
-      <span class="tpl-thumb ${t.layout === "top" ? "top" : ""}">
+      <span class="tpl-thumb ${t.layout !== "sidebar" ? "top" : ""}">
         <span class="side" style="background:${t.color}"></span>
         <span class="lines"><i></i><i></i><i></i><i></i><i></i></span>
       </span>
@@ -721,6 +923,8 @@ document.addEventListener("change", e => {
   if(e.target.id === "density"){ state.density = e.target.value; renderPreview(); autosave(); }
 });
 document.addEventListener("click", e => {
+  const tplFilterBtn = e.target.closest("[data-tpl-filter]");
+  if(tplFilterBtn){ tplFilter = tplFilterBtn.dataset.tplFilter; renderTplGrid(); return; }
   const tplBtn = e.target.closest("[data-tpl]");
   if(tplBtn){
     const tpl = TEMPLATES.find(t => t.id === tplBtn.dataset.tpl);

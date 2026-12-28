@@ -8,9 +8,14 @@ GitHub Pages වල නොමිලේ host කරන්න පුළුවන�
 ## තියෙන features
 
 - CV form එකයි, ඒ එක්කම වෙනස් වෙන **live A4 preview** එකයි (210mm × 297mm)
-- **Templates 8ක්**: Lanka Cyan Geometric, Lanka Navy + O/L Table, Lanka Classic Standard,
-  Sri Lankan Govt / School, Dubai / Gulf Standard, Modern Two-Column,
-  Burgundy Diagonal Executive, Minimalist Swiss Grid
+- **Templates 33ක්** (category අනුව filter කරන්න පුළුවන්):
+  Local Sri Lankan (Cyan Geometric, Navy + O/L Table, Classic, Govt/School, NVQ/Trade, Colombo Executive),
+  Foreign / Middle East (Dubai/Gulf, Hospitality & Driver, Healthcare/Caregiver, Overseas Technical/MEP),
+  Modern Corporate (Two-Column, Burgundy Diagonal, Swiss Grid, Charcoal Capsule, Deep Teal Geometric,
+  Mocha Editorial, Noir Dark Studio, Navy Curve & Ring, Sage Monogram, Slate Timeline),
+  Creative & IT (Creative Colour Pop, IT/Software Pro, Academic/Teacher),
+  Canva Style ආකාරයේ original designs 10ක් (Beige Minimal, Red & Black Bold, Brown Cream,
+  Black & Yellow, Blue Gradient, Peach Blush, Green Cream, Yellow Abstract, Black Green Neon, White & Grey)
 - **Colour මාරු කිරීම**: ලෑස්ති colours + ඔබේම colour එක
 - **Photo** එක upload කිරීම (browser එක ඇතුළේ විතරයි)
 - **O/L සහ A/L result tables** — විෂයන් එකතු කරන්න / අයින් කරන්න, ලෑස්ති විෂය sets
