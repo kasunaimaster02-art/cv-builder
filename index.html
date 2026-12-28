@@ -838,7 +838,7 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
         <button class="mini" id="zoomFit" type="button">Fit View</button>
         <button class="mini" id="zoom100" type="button">100%</button>
       </div>
-      <div class="overflow-note" id="overflowNote">⚠️ විස්තර A4 පිටුවකට වඩා දිගයි — PDF එක පිටු 2ක් වෙන්න පුළුවන්. Compact අකුරු තෝරන්න, නැත්නම් විස්තර කෙටි කරන්න.</div>
+      <div class="overflow-note" id="overflowNote">ℹ️ විස්තර A4 පිටුවකට වඩා දිගයි — Print/PDF එකේ ඊළඟ A4 පිටුවට යනවා. එක පිටුවට ඕනි නම් විස්තර කෙටි කරන්න, නැත්නම් Compact තෝරන්න.</div>
     </div>
     <div class="preview-scroll" id="previewScroll">
       <div class="preview-scale" id="previewScale">
@@ -1306,8 +1306,10 @@ function refreshMinis(){
 }
 window.addEventListener("resize", fitMinis);
 
+const A4_H_PX = 297 * 96 / 25.4;
 function fitPreview(){
   const page = $("#cvPage"), scaleBox = $("#previewScale"), scroll = $("#previewScroll");
+  page.style.zoom = "1"; page.style.height = "";
   const pageW = 210 * 96 / 25.4;                       // 210mm in CSS px
   const avail = Math.max(280, scroll.clientWidth - 8);
   const scale = zoomMode === "fit" ? Math.min(1, avail / pageW) : 1;
@@ -1315,8 +1317,7 @@ function fitPreview(){
   page.style.transformOrigin = "top left";
   scaleBox.style.width = (pageW * scale) + "px";
   scaleBox.style.height = (page.offsetHeight * scale) + "px";
-  const a4px = 297 * 96 / 25.4;
-  $("#overflowNote").classList.toggle("show", page.offsetHeight > a4px + 24);
+  $("#overflowNote").classList.toggle("show", page.offsetHeight > A4_H_PX + 24);
 }
 window.addEventListener("resize", fitPreview);
 
