@@ -124,6 +124,8 @@ table.personal td.k{width:38%;font-weight:700;color:#475569}
 .sign-box{text-align:center;min-width:42mm}
 .sign-img{display:block;height:16mm;max-width:46mm;object-fit:contain;margin:0 auto 1mm}
 .sign-line{border-top:1.5px solid currentColor;padding-top:1.5mm}
+#photoEditor{margin-top:10px;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:#f8fafc}
+#cropCanvas{width:225px;height:300px;border-radius:10px;border:2px solid var(--brand);touch-action:none;cursor:move;display:block;margin:0 auto;background:#e2e8f0}
 #sigPad{width:100%;height:110px;border:1.5px dashed #94a3b8;border-radius:10px;background:#fff;touch-action:none;cursor:crosshair}
 #sigPreview{max-height:60px;max-width:100%}
 
@@ -621,7 +623,7 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
 <main class="layout">
   <section class="panel" id="formPanel" aria-label="CV form">
     <details open>
-      <summary>1 · Template එක සහ Colour එක (Templates 110ක්)</summary>
+      <summary>1 · Template එක සහ Colour එක (Templates 152ක්)</summary>
       <div class="preset-row" id="tplFilters"></div>
       <div class="tpl-grid" id="tplGrid"></div>
       <label>Colour එක තෝරන්න</label>
@@ -641,8 +643,20 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
         <div style="flex:1">
           <label for="photoInput">Photo එක upload කරන්න</label>
           <input type="file" id="photoInput" accept="image/*">
+          <button class="mini" id="photoEdit" type="button" style="margin-top:8px">✂️ Photo එක crop / zoom කරන්න</button>
           <button class="mini danger" id="photoRemove" type="button" style="margin-top:8px">Photo එක අයින් කරන්න</button>
+          <label class="check"><input type="checkbox" id="showPhoto" checked> Photo එක CV එකේ පෙන්වන්න (අවශ්‍ය නම් විතරක් ON කරන්න)</label>
           <p class="hint">Photo එක browser එක ඇතුළේ විතරයි තියෙන්නේ. Upload වෙන්නේ නැහැ.</p>
+        </div>
+      </div>
+      <div id="photoEditor" hidden>
+        <p class="hint" style="margin-top:0">Photo එක ඇඟිල්ලෙන්/මවුස් එකෙන් ඇදලා හරි තැනට ගන්න. Zoom slider එකෙන් ලොකු/කුඩා කරන්න.</p>
+        <canvas id="cropCanvas" width="600" height="800"></canvas>
+        <label>Zoom</label>
+        <input type="range" id="cropZoom" min="1" max="3" step="0.01" value="1">
+        <div class="preset-row">
+          <button class="mini" id="cropApply" type="button">✅ Crop එක දාන්න</button>
+          <button class="mini" id="cropCancel" type="button">අවලංගු කරන්න</button>
         </div>
       </div>
       <label>සම්පූර්ණ නම (Full Name)</label>
@@ -911,11 +925,59 @@ const GEN_TEMPLATES = [
 GEN_TEMPLATES.forEach(([id,name,cat,layout,color,mods]) =>
   TEMPLATES.push({id,name,cat,layout,color,mods}));
 
+
+const GEN2_TEMPLATES = [
+["driver","Driver / Chauffeur","Professions","sidebar","#b45309","as-dark hd-pill ph-square sk-chips"],
+["nurse","Nurse / Healthcare","Professions","top","#0891b2","hd-bg ph-circle tbl-striped nm-right"],
+["chef","Chef / Cook","Professions","poster","#991b1b","hd-big f-serif tbl-min"],
+["engineer","Engineer Technical","Professions","equal","#1e40af","hd-bar ph-square f-mono tbl-outline"],
+["accountant","Accountant / Finance","Professions","top","#14532d","hd-thin ph-none tbl-striped deco-side"],
+["sales","Sales Executive","Professions","banner","#dc2626","hd-pill sk-bars"],
+["itdev","Software Developer","Professions","sidebar","#111827","as-dark hd-bar ph-hex f-mono sk-chips"],
+["designer","Graphic Designer","Professions","centerphoto","#db2777","hd-big ph-blob sk-chips"],
+["electrician","Electrician","Professions","rightbar","#eab308","as-light hd-bg ph-square tbl-outline"],
+["plumber","Plumber / Technician","Professions","sidebar","#0369a1","as-grad hd-pill ph-circle sk-bars"],
+["welder","Welder / Fabricator","Professions","poster","#374151","hd-bar tbl-striped"],
+["security","Security Officer","Professions","top","#1f2937","hd-bg ph-square tbl-min deco-topbar"],
+["cashier","Cashier / Retail","Professions","sidebar","#15803d","as-light hd-pill ph-arch sk-chips"],
+["waiter","Waiter / Hospitality","Professions","top","#7c2d12","f-serif hd-pill ph-circle nm-center"],
+["housekeeping","Housekeeping / Cleaner","Professions","rightbar","#0d9488","as-light hd-bar ph-blob tbl-min"],
+["caregiver2","Caregiver / Babysitter","Professions","centerphoto","#f472b6","hd-bg f-serif sk-chips"],
+["construction","Construction Worker","Professions","sidebar","#ea580c","as-dark hd-big ph-square tbl-striped"],
+["mechanic","Mechanic / Auto Tech","Professions","equal","#334155","hd-pill ph-hex f-mono"],
+["tailor","Tailor / Garment","Professions","top","#86198f","f-serif hd-bg ph-arch tbl-min"],
+["photographer","Photographer / Media","Professions","banner","#000000","hd-thin sk-chips"],
+["israel","Israel Caregiver Route","Countries","sidebar","#0038b8","as-light hd-bar ph-circle tbl-outline"],
+["cyprus","Cyprus Work Route","Countries","top","#d57800","hd-pill ph-arch tbl-striped"],
+["romania","Romania Factory Route","Countries","rightbar","#002b7f","as-dark hd-bg ph-square sk-bars"],
+["poland","Poland Work Route","Countries","sidebar","#dc143c","as-light hd-thin ph-square tbl-min"],
+["malta","Malta Hospitality Route","Countries","centerphoto","#cf142b","hd-pill f-serif sk-chips"],
+["kuwait","Kuwait Gulf Formal","Countries","top","#007a3d","hd-bg ph-square tbl-outline deco-frame"],
+["oman","Oman Professional","Countries","sidebar","#ef3340","as-grad hd-bar ph-arch f-serif"],
+["bahrain","Bahrain Executive","Countries","equal","#ce1126","hd-thin ph-circle tbl-striped"],
+["maldives","Maldives Resort","Countries","banner","#0096c7","hd-pill sk-chips"],
+["seychelles","Seychelles Island Jobs","Countries","sidebar","#007a5e","as-light hd-bg ph-blob sk-bars bg-tint"],
+["olstudent","O/L Student First CV","Education","sidebar","#f59e0b","as-light hd-pill ph-circle sk-chips"],
+["alstudent","A/L Student CV","Education","top","#2563eb","hd-bg ph-arch tbl-striped"],
+["universityapp","University Application","Education","top","#312e81","f-serif hd-bar ph-square deco-frame"],
+["languagecourse","Language Course / IELTS","Education","rightbar","#be185d","as-light hd-pill ph-blob sk-bars"],
+["familyvisa","Family Reunion Visa","Visa & Migration","top","#9a3412","f-serif hd-bg ph-circle tbl-min"],
+["workvisa2","Work Visa Checklist CV","Visa & Migration","equal","#164e63","hd-bar ph-square tbl-outline"],
+["sponsor","Sponsor / Invitation CV","Visa & Migration","sidebar","#713f12","as-light hd-thin ph-arch f-serif"],
+["zigzag","Zigzag Energy","Distinct Designs","sidebar","#7c3aed","as-grad hd-big ph-hex sk-bars"],
+["sunset2","Sunset Gradient","Distinct Designs","banner","#f97316","hd-big f-serif sk-chips"],
+["forest","Forest Nature","Distinct Designs","sidebar","#166534","as-light hd-bg ph-blob f-serif bg-tint"],
+["ocean","Ocean Deep","Distinct Designs","poster","#0c4a6e","hd-pill tbl-min"],
+["royal","Royal Purple Gold","Distinct Designs","top","#581c87","f-serif hd-bg ph-circle deco-frame nm-center"],
+];
+GEN2_TEMPLATES.forEach(([id,name,cat,layout,color,mods]) =>
+  TEMPLATES.push({id,name,cat,layout,color,mods}));
+
 const SWATCHES = ["#0099d8","#123a5f","#0f766e","#15803d","#7f1d2d","#c2410c","#6d28d9","#be185d","#6b4423","#111827"];
 
 function sampleState(){
   return {
-    template:"cyan", color:"#0099d8", density:"normal", photo:"", signature:"",
+    template:"cyan", color:"#0099d8", density:"normal", photo:"", photoOriginal:"", showPhoto:true, signature:"",
     name:"Nimal Perera", title:"Administrative & Accounts Executive",
     objective:"Dedicated and detail-oriented professional with 4+ years of experience in office administration, customer relations, and computerized accounting systems. Strong communication skills in Sinhala and English.",
     phone:"+94 7X XXX XXXX", email:"yourname@example.com", address:"Kadawatha, Sri Lanka",
@@ -946,7 +1008,7 @@ function sampleState(){
 }
 function blankState(){
   const s = sampleState();
-  Object.assign(s,{photo:"",name:"",title:"",objective:"",phone:"",email:"",address:"",dob:"",gender:"",civil:"",
+  Object.assign(s,{photo:"",photoOriginal:"",name:"",title:"",objective:"",phone:"",email:"",address:"",dob:"",gender:"",civil:"",
     nationality:"",religion:"",visa:"",nic:"",passport:"",skills:"",languages:[{name:"Sinhala",level:5}],
     education:[{place:"",qual:"",year:""}],olYear:"",olIndex:"",ol:[{subject:"",grade:""}],
     alYear:"",alStream:"",alIndex:"",al:[{subject:"",grade:""}],
@@ -1003,6 +1065,7 @@ window.singlishToSinhala = singlishToSinhala;
 /* ============ CV section builders ============ */
 function sec(title, inner){ return inner ? `<div class="cv-sec"><h3>${esc(title)}</h3>${inner}</div>` : ""; }
 function photoHtml(){
+  if(state.showPhoto === false) return "";
   return state.photo
     ? `<img class="cv-photo" src="${state.photo}" alt="Photo">`
     : `<div class="cv-photo-empty">No Photo</div>`;
@@ -1113,7 +1176,7 @@ function buildCvHtml(tpl){
   } else if(tpl.layout === "banner"){
     return `
       <div class="cv-top">
-        <div class="banner">${state.photo ? `<img src="${state.photo}" alt="">` : ""}<div class="banner-text">${nameHtml()}${contactInline()}</div></div>
+        <div class="banner">${state.photo && state.showPhoto !== false ? `<img src="${state.photo}" alt="">` : ""}<div class="banner-text">${nameHtml()}${contactInline()}</div></div>
         ${objectiveHtml()}
         <div class="two-col"><div>${personalHtml()}</div><div>${skillsHtml()}${languagesHtml()}</div></div>
         ${educationHtml()}${ol}${al}${experienceHtml()}${referencesHtml()}${declarationHtml()}
@@ -1221,7 +1284,7 @@ function renderStaticFields(){
   $("#showPersonal").checked = !!state.showPersonal;
   $("#density").value = state.density;
   $("#customColor").value = state.color;
-  renderPhotoBox(); renderSigPreview(); renderTplGrid(); renderSwatches();
+  renderPhotoBox(); renderSigPreview(); $("#showPhoto").checked = state.showPhoto !== false; renderTplGrid(); renderSwatches();
 }
 function renderPhotoBox(){
   $("#photoBox").innerHTML = state.photo ? `<img src="${state.photo}" alt="Photo">` : "No Photo";
@@ -1342,26 +1405,91 @@ $("#olPreset").addEventListener("click", () => {
   renderLists(); renderPreview(); autosave();
 });
 
-/* photo: downscale so localStorage stays small */
+/* photo: upload, crop/move/zoom editor, optional display */
+const cropState = {img:null, zoom:1, ox:0, oy:0};
+function drawCrop(){
+  const c = $("#cropCanvas"), ctx = c.getContext("2d");
+  ctx.fillStyle = "#e2e8f0"; ctx.fillRect(0,0,c.width,c.height);
+  if(!cropState.img) return;
+  const img = cropState.img;
+  const base = Math.max(c.width/img.width, c.height/img.height);
+  const w = img.width*base*cropState.zoom, h = img.height*base*cropState.zoom;
+  cropState.ox = Math.min(0, Math.max(c.width-w, cropState.ox));
+  cropState.oy = Math.min(0, Math.max(c.height-h, cropState.oy));
+  ctx.drawImage(img, cropState.ox, cropState.oy, w, h);
+}
+function openPhotoEditor(){
+  const src = state.photoOriginal || state.photo;
+  if(!src){ alert("මුලින්ම photo එකක් upload කරන්න."); return; }
+  const img = new Image();
+  img.onload = () => {
+    cropState.img = img; cropState.zoom = 1;
+    const c = $("#cropCanvas");
+    const base = Math.max(c.width/img.width, c.height/img.height);
+    cropState.ox = (c.width - img.width*base)/2;
+    cropState.oy = (c.height - img.height*base)/2;
+    $("#cropZoom").value = 1;
+    $("#photoEditor").hidden = false;
+    drawCrop();
+    $("#photoEditor").scrollIntoView({behavior:"smooth", block:"center"});
+  };
+  img.src = src;
+}
 $("#photoInput").addEventListener("change", e => {
   const file = e.target.files[0];
   if(!file) return;
   const img = new Image();
   img.onload = () => {
-    const max = 600, r = Math.min(1, max / Math.max(img.width, img.height));
+    const max = 1200, r = Math.min(1, max / Math.max(img.width, img.height));
     const canvas = document.createElement("canvas");
     canvas.width = Math.round(img.width * r); canvas.height = Math.round(img.height * r);
     canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-    state.photo = canvas.toDataURL("image/jpeg", 0.88);
+    state.photoOriginal = canvas.toDataURL("image/jpeg", 0.9);
     URL.revokeObjectURL(img.src);
-    renderPhotoBox(); renderPreview(); autosave();
+    openPhotoEditor();
   };
   img.src = URL.createObjectURL(file);
 });
-$("#photoRemove").addEventListener("click", () => {
-  state.photo = ""; $("#photoInput").value = "";
+$("#photoEdit").addEventListener("click", openPhotoEditor);
+$("#cropZoom").addEventListener("input", e => {
+  const c = $("#cropCanvas"), old = cropState.zoom;
+  cropState.zoom = Number(e.target.value);
+  if(cropState.img){
+    const base = Math.max(c.width/cropState.img.width, c.height/cropState.img.height);
+    const cx = (c.width/2 - cropState.ox)/(base*old), cy = (c.height/2 - cropState.oy)/(base*old);
+    cropState.ox = c.width/2 - cx*base*cropState.zoom;
+    cropState.oy = c.height/2 - cy*base*cropState.zoom;
+  }
+  drawCrop();
+});
+(function(){
+  const c = $("#cropCanvas"); let drag = null;
+  c.addEventListener("pointerdown", e => { drag = {x:e.clientX, y:e.clientY, ox:cropState.ox, oy:cropState.oy};
+    c.setPointerCapture(e.pointerId); });
+  c.addEventListener("pointermove", e => { if(!drag) return;
+    const r = c.getBoundingClientRect();
+    cropState.ox = drag.ox + (e.clientX-drag.x)*c.width/r.width;
+    cropState.oy = drag.oy + (e.clientY-drag.y)*c.height/r.height;
+    drawCrop(); });
+  c.addEventListener("pointerup", () => drag = null);
+})();
+$("#cropApply").addEventListener("click", () => {
+  drawCrop();
+  state.photo = $("#cropCanvas").toDataURL("image/jpeg", 0.88);
+  state.showPhoto = true; $("#showPhoto").checked = true;
+  $("#photoEditor").hidden = true;
   renderPhotoBox(); renderPreview(); autosave();
 });
+$("#cropCancel").addEventListener("click", () => { $("#photoEditor").hidden = true; });
+$("#showPhoto").addEventListener("change", e => {
+  state.showPhoto = e.target.checked; renderPreview(); autosave();
+});
+$("#photoRemove").addEventListener("click", () => {
+  state.photo = ""; state.photoOriginal = ""; $("#photoInput").value = "";
+  $("#photoEditor").hidden = true;
+  renderPhotoBox(); renderPreview(); autosave();
+});
+
 /* signature: upload or draw */
 function renderSigPreview(){
   $("#sigPreviewWrap").innerHTML = state.signature
