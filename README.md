@@ -1,5 +1,7 @@
 # CV / Resume Maker — සිංහල CV සාදන්න
 
+**Live site: https://kasunaimaster02-art.github.io/cv-builder/**
+
 GitHub Pages වල නොමිලේ host කරන්න පුළුවන්, server එකක් නැති CV builder එකක්.
 එකම එක file එකයි: `index.html`
 
