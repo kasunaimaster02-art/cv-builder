@@ -8,7 +8,7 @@ GitHub Pages වල නොමිලේ host කරන්න පුළුවන�
 ## තියෙන features
 
 - CV form එකයි, ඒ එක්කම වෙනස් වෙන **live A4 preview** එකයි (210mm × 297mm)
-- **Templates 48ක්** (category අනුව filter කරන්න පුළුවන්):
+- **Templates 60ක්** (category අනුව filter කරන්න පුළුවන්):
   Local Sri Lankan (Cyan Geometric, Navy + O/L Table, Classic, Govt/School, NVQ/Trade, Colombo Executive),
   Foreign / Middle East (Dubai/Gulf, Hospitality & Driver, Healthcare/Caregiver, Overseas Technical/MEP),
   Modern Corporate (Two-Column, Burgundy Diagonal, Swiss Grid, Charcoal Capsule, Deep Teal Geometric,
