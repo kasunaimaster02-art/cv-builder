@@ -45,3 +45,6 @@ GitHub Pages වල නොමිලේ host කරන්න පුළුවන�
   Background graphics: ON** කරන්න. එතකොට template එකේ colours හරියට එනවා.
 - Word file එක `.doc` හැඩයෙන් download වෙනවා; Microsoft Word / LibreOffice /
   Google Docs වලින් open කරලා edit කරන්න පුළුවන්.
+
+## Install as an app (PWA)
+Open the live site in Chrome/Edge and tap **⬇ App එක Install කරන්න** (or browser menu → Install app / Add to Home screen). Works offline after the first visit. UI adapts to phone and desktop.

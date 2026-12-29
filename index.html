@@ -2,7 +2,15 @@
 <html lang="si">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0878c9">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CV Maker">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>CV / Resume Maker — සිංහල CV සාදන්න</title>
 <meta name="description" content="Free Sri Lankan CV builder with live A4 preview, templates, O/L and A/L result tables, Sinhala typing, PDF, Print and Word download. Works on GitHub Pages — your data stays in your browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -605,6 +613,43 @@ table.personal td.k{width:38%;font-weight:700;color:#475569}
 .custom-colour input[type=color]{width:34px;height:26px;border:none;padding:0;background:none;cursor:pointer}
 @media print{.colourbar{display:none !important}}
 
+/* ===== device-customized UI ===== */
+/* Desktop: wider form, 3-column gallery, roomier preview */
+@media screen and (min-width:1200px){
+  .layout{grid-template-columns:580px 1fr;gap:20px}
+  .tpl-grid{grid-template-columns:repeat(3,1fr)}
+  .panel{padding:8px 20px 20px}
+  .toolbar button{flex:0 1 auto;padding:11px 18px}
+}
+@media screen and (min-width:981px) and (max-width:1199px){
+  .layout{grid-template-columns:480px 1fr}
+  .tpl-grid{grid-template-columns:repeat(2,1fr)}
+}
+/* Phone: big touch targets, no input zoom, safe areas, bottom spacing */
+@media screen and (max-width:980px){
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  input,select,textarea{font-size:16px !important;padding:13px 12px;border-radius:11px}
+  summary{padding:15px 4px;font-size:16px}
+  .mini,.preset-row button,.tpl-filter{min-height:44px}
+  .toolbar button{min-height:52px}
+  #floatPreview{bottom:calc(16px + env(safe-area-inset-bottom));right:14px;padding:15px 20px;font-size:16px}
+  .colourbar{gap:7px}
+  #topSwatches .swatch{width:30px;height:30px}
+  .layout{padding:10px}
+  .panel{padding:4px 12px 14px;border-radius:16px}
+  .tpl-btn{border-radius:14px}
+  .appbar{padding-top:calc(10px + env(safe-area-inset-top))}
+}
+@media screen and (max-width:420px){
+  .toolbar{gap:6px}
+  .toolbar button{font-size:12px;padding:9px 3px}
+  .tpl-grid{gap:9px}
+}
+/* Installed app mode */
+@media (display-mode:standalone){
+  .appbar{padding-top:calc(12px + env(safe-area-inset-top))}
+}
+
 footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 16px 30px;line-height:1.7}
 
 @media screen and (max-width:980px){
@@ -654,6 +699,7 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
     <button id="tbPreview" type="button">👁 Preview</button>
     <button id="tbLang" type="button">සිංහලෙන් Print</button>
     <button id="tbPrint" type="button">🖨 Print / PDF</button>
+    <button id="tbInstall" type="button" hidden>⬇ App එක Install කරන්න</button>
   </div>
   <div class="colourbar">
     <span>🎨 පාට:</span><span id="topSwatches"></span>
@@ -1420,6 +1466,28 @@ function autoFillForTemplate(tpl){
     toast("✨ " + tpl.name + " එකට ගැලපෙන " + changed.join(", ") + " auto පුරවලා තියෙනවා — ඕනි නම් වෙනස් කරන්න");
   }
 }
+
+
+/* ===== PWA install + offline ===== */
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+let installPrompt = null;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault(); installPrompt = e;
+  const b = $("#tbInstall"); if(b) b.hidden = false;
+});
+$("#tbInstall").addEventListener("click", async () => {
+  if(!installPrompt){
+    toast("Browser menu එකෙන් 'Install app' / 'Add to Home screen' තෝරන්න");
+    return;
+  }
+  installPrompt.prompt();
+  const choice = await installPrompt.userChoice;
+  if(choice.outcome === "accepted"){ $("#tbInstall").hidden = true; toast("✅ App එක install වුණා!"); }
+  installPrompt = null;
+});
+window.addEventListener("appinstalled", () => { const b = $("#tbInstall"); if(b) b.hidden = true; });
 
 /* ============ form ============ */
 const LIST_DEFS = {
