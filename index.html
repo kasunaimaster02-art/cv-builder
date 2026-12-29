@@ -658,6 +658,16 @@ table.personal td.k{width:38%;font-weight:700;color:#475569}
 .font-pick{display:inline-flex;align-items:center;gap:7px;background:#fff;color:#0b2a4a;border-radius:999px;padding:4px 6px 4px 13px}
 .font-pick select{width:auto;border:none;font-weight:800;font-size:13px;padding:5px 2px;background:transparent}
 
+.sign-box{display:inline-block;text-align:center}
+.sign-line{display:block;border-top:2px dotted currentColor;padding-top:1.5mm;margin:0 auto}
+.sign-space{display:block;height:11mm}
+#cvPage .sign-row{cursor:grab;touch-action:none;border-radius:3mm}
+#cvPage .sign-row:hover{outline:1.5px dashed rgba(8,120,201,.55);outline-offset:2mm}
+#cvPage .sign-row:active{cursor:grabbing}
+.cv-page img.cv-photo,.cv-page .cv-photo-empty{zoom:var(--photo-zoom,1)}
+.cv-page img.cv-photo{border-width:var(--photo-border);border-style:solid;border-color:var(--accent)}
+@media print{#cvPage .sign-row:hover{outline:none}}
+
 footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 16px 30px;line-height:1.7}
 
 @media screen and (max-width:980px){
@@ -763,6 +773,10 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
           <button class="mini" id="photoEdit" type="button" style="margin-top:8px">✂️ Photo එක crop / zoom කරන්න</button>
           <button class="mini danger" id="photoRemove" type="button" style="margin-top:8px">Photo එක අයින් කරන්න</button>
           <label class="check"><input type="checkbox" id="showPhoto" checked> Photo එක CV එකේ පෙන්වන්න (අවශ්‍ය නම් විතරක් ON කරන්න)</label>
+          <label>Photo එකේ ප්‍රමාණය (size) <span id="photoSizeVal">100%</span></label>
+          <input type="range" id="photoSize" min="55" max="165" step="1" value="100">
+          <label>Photo border එකේ ඝනකම <span id="photoBorderVal">0px</span></label>
+          <input type="range" id="photoBorder" min="0" max="10" step="0.5" value="0">
           <p class="hint">Photo එක browser එක ඇතුළේ විතරයි තියෙන්නේ. Upload වෙන්නේ නැහැ.</p>
         </div>
       </div>
@@ -874,6 +888,8 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
         <option value="center">පහළ මැද</option>
         <option value="top">Declaration එකට උඩින්</option>
       </select>
+      <p class="hint">✍️ Preview එකේ අත්සනයි දිනයි ඇඟිල්ලෙන්/mouse එකෙන් ඇදලා ඕනි තැනට ගන්න පුළුවන්.</p>
+      <button class="mini" id="signReset" type="button">අත්සනේ තැන reset කරන්න</button>
       <label>Signature එක (අත්සන) — හැම template එකකම පේනවා</label>
       <input type="file" id="sigInput" accept="image/*">
       <p class="hint">Signature එකේ photo එකක් upload කරන්න, නැත්නම් යට කොටුවේ ඇඟිල්ලෙන්/මවුස් එකෙන් අඳින්න.</p>
@@ -1108,7 +1124,7 @@ const SWATCHES = ["#0099d8","#123a5f","#0f766e","#15803d","#7f1d2d","#c2410c","#
 
 function sampleState(){
   return {
-    template:"cyan", color:"#0099d8", density:"normal", photo:"", photoOriginal:"", showPhoto:true, signature:"", cvLang:"en", signPos:"right", font:"",
+    template:"cyan", color:"#0099d8", density:"normal", photo:"", photoOriginal:"", showPhoto:true, signature:"", cvLang:"en", signPos:"right", font:"", signX:0, signY:0, photoSize:100, photoBorder:0,
     name:"Nimal Perera", title:"Administrative & Accounts Executive",
     objective:"Dedicated and detail-oriented professional with 4+ years of experience in office administration, customer relations, and computerized accounting systems. Strong communication skills in Sinhala and English.",
     phone:"+94 7X XXX XXXX", email:"yourname@example.com", address:"Kadawatha, Sri Lanka",
@@ -1277,11 +1293,15 @@ function referencesHtml(){
 }
 function declarationHtml(){
   if(!state.declaration && !state.declDate && !state.signature && !state.signName) return "";
-  const sign = `<span class="sign-box">${state.signature ? `<img class="sign-img" src="${state.signature}" alt="Signature">` : ""}
-    <span class="sign-line">${esc(state.signName || L("Signature","අත්සන"))}</span></span>`;
+  const signName = state.signName || L("Signature","අත්සන");
+  const lineMm = Math.min(72, Math.max(40, signName.length * 2.6));
+  const sign = `<span class="sign-box" style="width:${lineMm}mm">${state.signature
+      ? `<img class="sign-img" src="${state.signature}" alt="Signature">`
+      : `<span class="sign-space"></span>`}
+    <span class="sign-line" style="width:${lineMm}mm">${esc(signName)}</span></span>`;
   return sec(L("Declaration","ප්‍රකාශය"), `
     ${state.declaration ? `<p class="decl">${esc(state.declaration)}</p>` : ""}
-    <div class="sign-row"><span>${state.declDate ? L("Date: ","දිනය: ") + esc(state.declDate) : ""}</span>${sign}</div>`, "decl-sec");
+    <div class="sign-row" title="ඇදලා තැන මාරු කරන්න" style="transform:translate(${state.signX||0}px,${state.signY||0}px)"><span>${state.declDate ? L("Date: ","දිනය: ") + esc(state.declDate) : ""}</span>${sign}</div>`, "decl-sec");
 }
 function nameHtml(){
   return `<h2 class="cv-name">${esc(state.name || "Your Name")}</h2>` +
@@ -1356,7 +1376,7 @@ function renderPreview(){
   page.innerHTML = buildCvHtml(tpl);
   $("#previewTitle").textContent = "A4 LIVE PREVIEW — " + tpl.name.toUpperCase();
   requestAnimationFrame(fitPreview);
-  refreshOverlay(); applyFont();
+  refreshOverlay(); applyFont(); applyPhotoStyle();
   clearTimeout(miniTimer);
   miniTimer = setTimeout(refreshMinis, 900);
 }
@@ -1529,6 +1549,52 @@ $("#fontSelect").addEventListener("change", e => {
   toast(state.font ? "Font එක මාරු කළා" : "Default font එක දැම්මා");
 });
 
+
+/* photo size/border + draggable signature/date */
+function applyPhotoStyle(){
+  const zoom = (state.photoSize || 100) / 100;
+  document.querySelectorAll(".cv-page").forEach(pg => {
+    pg.style.setProperty("--photo-zoom", zoom);
+    if(state.photoBorder > 0) pg.style.setProperty("--photo-border", state.photoBorder + "px");
+    else pg.style.removeProperty("--photo-border");
+  });
+  const sv = $("#photoSizeVal"); if(sv) sv.textContent = (state.photoSize||100) + "%";
+  const bv = $("#photoBorderVal"); if(bv) bv.textContent = (state.photoBorder||0) + "px";
+}
+$("#signReset").addEventListener("click", () => {
+  state.signX = 0; state.signY = 0; renderPreview(); autosave();
+});
+$("#photoSize").addEventListener("input", e => {
+  state.photoSize = Number(e.target.value); applyPhotoStyle(); autosave();
+});
+$("#photoBorder").addEventListener("input", e => {
+  state.photoBorder = Number(e.target.value); applyPhotoStyle(); autosave();
+});
+(function(){
+  let drag = null;
+  document.addEventListener("pointerdown", e => {
+    const row = e.target.closest("#cvPage .sign-row, #ovPage .sign-row");
+    if(!row) return;
+    drag = {x:e.clientX, y:e.clientY, sx:state.signX||0, sy:state.signY||0, row};
+    row.setPointerCapture && e.pointerId !== undefined && row.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  document.addEventListener("pointermove", e => {
+    if(!drag) return;
+    const page = drag.row.closest(".cv-page");
+    const rect = page.getBoundingClientRect();
+    const scale = rect.width / (210 * 96 / 25.4) || 1;
+    state.signX = Math.round(drag.sx + (e.clientX - drag.x) / scale);
+    state.signY = Math.round(drag.sy + (e.clientY - drag.y) / scale);
+    drag.row.style.transform = `translate(${state.signX}px,${state.signY}px)`;
+  });
+  document.addEventListener("pointerup", () => {
+    if(!drag) return;
+    drag = null; renderPreview(); autosave();
+    toast("✍️ අත්සනයි දිනයි තැන මාරු කළා");
+  });
+})();
+
 /* ============ form ============ */
 const LIST_DEFS = {
   languages:  {el:"#langList", title:"භාෂාව", fields:[["name","භාෂාව","Sinhala"],["level","Level (1–5)","5"]]},
@@ -1557,7 +1623,7 @@ function renderStaticFields(){
   $("#showPersonal").checked = !!state.showPersonal;
   $("#density").value = state.density;
   $("#customColor").value = state.color;
-  renderPhotoBox(); renderSigPreview(); $("#showPhoto").checked = state.showPhoto !== false; $("#signPos").value = state.signPos || "right"; $("#fontSelect").value = state.font || ""; syncLangBtn(); renderTplGrid(); renderSwatches();
+  renderPhotoBox(); renderSigPreview(); $("#showPhoto").checked = state.showPhoto !== false; $("#signPos").value = state.signPos || "right"; $("#fontSelect").value = state.font || ""; $("#photoSize").value = state.photoSize || 100; $("#photoBorder").value = state.photoBorder || 0; syncLangBtn(); renderTplGrid(); renderSwatches();
 }
 function renderPhotoBox(){
   $("#photoBox").innerHTML = state.photo ? `<img src="${state.photo}" alt="Photo">` : "No Photo";
