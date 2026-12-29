@@ -668,6 +668,15 @@ table.personal td.k{width:38%;font-weight:700;color:#475569}
 .cv-page img.cv-photo{border-width:var(--photo-border);border-style:solid;border-color:var(--accent)}
 @media print{#cvPage .sign-row:hover{outline:none}}
 
+.fmt-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#eef6fd;border:1px solid #cfe6f7;border-radius:12px;padding:8px 10px;margin:4px 0 12px}
+.fmt-hint{font-size:12.5px;color:#33506e;font-weight:600}
+.fmt-btn{min-width:38px;min-height:38px;border:1px solid #b9d6ee;background:#fff;border-radius:9px;font-size:15px;cursor:pointer;color:#123a5f}
+.fmt-btn:active{background:#dbeafe}
+.fmt-bar select{min-height:38px;border:1px solid #b9d6ee;border-radius:9px;background:#fff;font-size:13px;max-width:118px}
+.fmt-colour{display:inline-flex;align-items:center;gap:2px;background:#fff;border:1px solid #b9d6ee;border-radius:9px;padding:2px 6px;cursor:pointer}
+.fmt-colour input{width:30px;height:30px;border:none;padding:0;background:none;cursor:pointer}
+.fmt-reset{margin-left:auto;font-size:13px;font-weight:700;color:#b91c1c;border-color:#f3c2c2;padding:0 12px}
+
 footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 16px 30px;line-height:1.7}
 
 @media screen and (max-width:980px){
@@ -765,6 +774,20 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
 
     <details open id="secDetails">
       <summary>2 · Photo එක සහ මූලික විස්තර</summary>
+      <div class="fmt-bar" id="fmtBar">
+        <span class="fmt-hint">✏️ අකුරු select කරලා:</span>
+        <button class="fmt-btn" type="button" data-fmt="bold" title="Bold"><b>B</b></button>
+        <button class="fmt-btn" type="button" data-fmt="italic" title="Italic"><i>I</i></button>
+        <button class="fmt-btn" type="button" data-fmt="underline" title="Underline"><u>U</u></button>
+        <select id="fmtFont" title="Font එක">
+          <option value="">Font</option>
+          <option>Times New Roman</option><option>Georgia</option><option>Playfair Display</option>
+          <option>Merriweather</option><option>Lora</option><option>Poppins</option><option>Roboto</option>
+          <option>Open Sans</option><option>Montserrat</option><option>Oswald</option><option>Raleway</option>
+        </select>
+        <label class="fmt-colour" title="අකුරු පාට">🎨<input type="color" id="fmtColour" value="#c2410c"></label>
+        <button class="fmt-btn fmt-reset" type="button" id="btnReset" title="විස්තර ඔක්කොම මකලා මුල් ආකෘතියට">🔄 Reset</button>
+      </div>
       <div class="photo-row">
         <div class="photo-box" id="photoBox">No Photo</div>
         <div style="flex:1">
@@ -950,7 +973,12 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
 "use strict";
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
+  .replace(/\[c:(#[0-9a-fA-F]{3,8})\]([\s\S]*?)\[\/c\]/g, '<span style="color:$1">$2</span>')
+  .replace(/\[f:([A-Za-z ]+)\]([\s\S]*?)\[\/f\]/g, (m,f,t) => `<span style="font-family:'${f}','Noto Sans Sinhala',sans-serif">${t}</span>`)
+  .replace(/\*\*([\s\S]*?)\*\*/g, "<b>$1</b>")
+  .replace(/__([\s\S]*?)__/g, "<u>$1</u>")
+  .replace(/\*([^\*]+?)\*/g, "<i>$1</i>");
 const lines = s => String(s || "").split("\n").map(x => x.trim()).filter(Boolean);
 
 const TEMPLATES = [
@@ -1594,6 +1622,45 @@ $("#photoBorder").addEventListener("input", e => {
     toast("✍️ අත්සනයි දිනයි තැන මාරු කළා");
   });
 })();
+
+
+/* text formatting toolbar + reset */
+let fmtField = null;
+document.addEventListener("focusin", e => {
+  if(e.target.matches && e.target.matches("input[type=text],input:not([type]),textarea")) fmtField = e.target;
+});
+function wrapSelection(open, close){
+  const f = fmtField;
+  if(!f || !document.contains(f)){ toast("මුලින් අකුරු තියෙන field එකක් select කරන්න"); return; }
+  const a = f.selectionStart ?? f.value.length, b = f.selectionEnd ?? f.value.length;
+  const sel = f.value.slice(a,b) || "අකුරු";
+  f.value = f.value.slice(0,a) + open + sel + close + f.value.slice(b);
+  f.focus(); f.setSelectionRange(a+open.length, a+open.length+sel.length);
+  f.dispatchEvent(new Event("input", {bubbles:true}));
+}
+document.querySelectorAll(".fmt-btn[data-fmt]").forEach(btn => {
+  btn.addEventListener("mousedown", e => e.preventDefault());
+  btn.addEventListener("click", () => {
+    const k = btn.dataset.fmt;
+    if(k==="bold") wrapSelection("**","**");
+    else if(k==="italic") wrapSelection("*","*");
+    else if(k==="underline") wrapSelection("__","__");
+  });
+});
+$("#fmtFont").addEventListener("change", e => {
+  if(e.target.value) wrapSelection(`[f:${e.target.value}]`, "[/f]");
+  e.target.value = "";
+});
+$("#fmtColour").addEventListener("change", e => wrapSelection(`[c:${e.target.value}]`, "[/c]"));
+$("#btnReset").addEventListener("click", () => {
+  if(!confirm("විස්තර ඔක්කොම මකලා මුල් ආකෘතියට යන්නද? (Template එකයි පාටයි එහෙම්ම තියෙනවා)")) return;
+  const keep = {template:state.template, color:state.color, font:state.font, cvLang:state.cvLang};
+  state = Object.assign(blankState(), keep);
+  try{ localStorage.removeItem("cvBuilderDraftV1"); }catch(e){}
+  refreshAll(); autosave();
+  toast("🔄 අලුත් CV එකකට reset කළා");
+  window.scrollTo({top:0, behavior:"smooth"});
+});
 
 /* ============ form ============ */
 const LIST_DEFS = {
