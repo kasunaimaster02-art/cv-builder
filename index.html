@@ -699,7 +699,7 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
     <button id="tbPreview" type="button">👁 Preview</button>
     <button id="tbLang" type="button">සිංහලෙන් Print</button>
     <button id="tbPrint" type="button">🖨 Print / PDF</button>
-    <button id="tbInstall" type="button" hidden>⬇ App එක Install කරන්න</button>
+    <button id="tbInstall" type="button">⬇ App එක Install කරන්න</button>
   </div>
   <div class="colourbar">
     <span>🎨 පාට:</span><span id="topSwatches"></span>
@@ -1479,7 +1479,7 @@ window.addEventListener("beforeinstallprompt", e => {
 });
 $("#tbInstall").addEventListener("click", async () => {
   if(!installPrompt){
-    toast("Browser menu එකෙන් 'Install app' / 'Add to Home screen' තෝරන්න");
+    toast("Chrome menu (⋮) → 'Install app' / 'Add to Home screen' තෝරන්න. Desktop නම් address bar එකේ install icon එක ඔබන්න.");
     return;
   }
   installPrompt.prompt();
@@ -1488,6 +1488,9 @@ $("#tbInstall").addEventListener("click", async () => {
   installPrompt = null;
 });
 window.addEventListener("appinstalled", () => { const b = $("#tbInstall"); if(b) b.hidden = true; });
+if(window.matchMedia("(display-mode: standalone)").matches){
+  const b = $("#tbInstall"); if(b) b.hidden = true;
+}
 
 /* ============ form ============ */
 const LIST_DEFS = {
