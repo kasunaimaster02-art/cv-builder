@@ -15,7 +15,7 @@
 <meta name="description" content="Free Sri Lankan CV builder with live A4 preview, templates, O/L and A/L result tables, Sinhala typing, PDF, Print and Word download. Works on GitHub Pages — your data stays in your browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@500;700&family=Merriweather:wght@400;700&family=Lora:wght@400;700&family=Poppins:wght@400;600;700&family=Roboto:wght@400;700&family=Open+Sans:wght@400;700&family=Montserrat:wght@400;700&family=Oswald:wght@400;600&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#eef2f7; --panel:#fff; --ink:#17233b; --muted:#64748b; --line:#dbe3ee;
@@ -650,6 +650,14 @@ table.personal td.k{width:38%;font-weight:700;color:#475569}
   .appbar{padding-top:calc(12px + env(safe-area-inset-top))}
 }
 
+.toolbar button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+@media screen and (max-width:980px){
+  .toolbar{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .toolbar button{font-size:13.5px;padding:11px 2px;min-height:46px;width:100%}
+}
+.font-pick{display:inline-flex;align-items:center;gap:7px;background:#fff;color:#0b2a4a;border-radius:999px;padding:4px 6px 4px 13px}
+.font-pick select{width:auto;border:none;font-weight:800;font-size:13px;padding:5px 2px;background:transparent}
+
 footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 16px 30px;line-height:1.7}
 
 @media screen and (max-width:980px){
@@ -694,16 +702,32 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
     <button class="btn primary" id="btnPrint" type="button">🖨 Print</button>
   </nav>
   <div class="toolbar">
-    <button class="tb-main" id="tbDetails" type="button">✏️ විස්තර ඇතුලත් කරන්න</button>
+    <button class="tb-main" id="tbDetails" type="button">✏️ Details</button>
     <button id="tbTemplates" type="button">🎨 Templates</button>
     <button id="tbPreview" type="button">👁 Preview</button>
-    <button id="tbLang" type="button">සිංහලෙන් Print</button>
-    <button id="tbPrint" type="button">🖨 Print / PDF</button>
-    <button id="tbInstall" type="button">⬇ App එක Install කරන්න</button>
+    <button id="tbLang" type="button">සිංහල</button>
+    <button id="tbPrint" type="button">🖨 Print</button>
+    <button id="tbInstall" type="button">⬇ Install</button>
   </div>
   <div class="colourbar">
     <span>🎨 පාට:</span><span id="topSwatches"></span>
     <label class="custom-colour">Custom Colour <input type="color" id="topCustomColor" value="#0099d8"></label>
+    <label class="font-pick">Font
+      <select id="fontSelect">
+        <option value="">Default</option>
+        <option value="'Times New Roman',Times,serif">Times New Roman</option>
+        <option value="Georgia,serif">Georgia</option>
+        <option value="'Playfair Display',serif">Playfair Display</option>
+        <option value="Merriweather,serif">Merriweather</option>
+        <option value="Lora,serif">Lora</option>
+        <option value="Poppins,sans-serif">Poppins</option>
+        <option value="Roboto,sans-serif">Roboto</option>
+        <option value="'Open Sans',sans-serif">Open Sans</option>
+        <option value="Montserrat,sans-serif">Montserrat</option>
+        <option value="Oswald,sans-serif">Oswald</option>
+        <option value="Raleway,sans-serif">Raleway</option>
+      </select>
+    </label>
   </div>
 </header>
 <div id="toast" hidden></div>
@@ -1084,7 +1108,7 @@ const SWATCHES = ["#0099d8","#123a5f","#0f766e","#15803d","#7f1d2d","#c2410c","#
 
 function sampleState(){
   return {
-    template:"cyan", color:"#0099d8", density:"normal", photo:"", photoOriginal:"", showPhoto:true, signature:"", cvLang:"en", signPos:"right",
+    template:"cyan", color:"#0099d8", density:"normal", photo:"", photoOriginal:"", showPhoto:true, signature:"", cvLang:"en", signPos:"right", font:"",
     name:"Nimal Perera", title:"Administrative & Accounts Executive",
     objective:"Dedicated and detail-oriented professional with 4+ years of experience in office administration, customer relations, and computerized accounting systems. Strong communication skills in Sinhala and English.",
     phone:"+94 7X XXX XXXX", email:"yourname@example.com", address:"Kadawatha, Sri Lanka",
@@ -1332,7 +1356,7 @@ function renderPreview(){
   page.innerHTML = buildCvHtml(tpl);
   $("#previewTitle").textContent = "A4 LIVE PREVIEW — " + tpl.name.toUpperCase();
   requestAnimationFrame(fitPreview);
-  refreshOverlay();
+  refreshOverlay(); applyFont();
   clearTimeout(miniTimer);
   miniTimer = setTimeout(refreshMinis, 900);
 }
@@ -1429,7 +1453,7 @@ $("#tbTemplates").addEventListener("click", () => {
 });
 $("#tbPreview").addEventListener("click", () => $("#floatPreview").click());
 $("#tbPrint").addEventListener("click", () => window.print());
-function syncLangBtn(){ $("#tbLang").textContent = state.cvLang === "si" ? "English වලින් Print" : "සිංහලෙන් Print"; }
+function syncLangBtn(){ $("#tbLang").textContent = state.cvLang === "si" ? "English" : "සිංහල"; }
 $("#tbLang").addEventListener("click", () => {
   state.cvLang = state.cvLang === "si" ? "en" : "si";
   syncLangBtn(); renderPreview(); autosave();
@@ -1492,6 +1516,19 @@ if(window.matchMedia("(display-mode: standalone)").matches){
   const b = $("#tbInstall"); if(b) b.hidden = true;
 }
 
+
+function applyFont(){
+  const ff = state.font ? state.font + ',"Noto Sans Sinhala",sans-serif' : "";
+  const page = $("#cvPage"); if(page) page.style.fontFamily = ff;
+  const ov = $("#ovPage"); if(ov) ov.style.fontFamily = ff;
+  document.querySelectorAll(".tpl-mini").forEach(m => m.style.fontFamily = ff);
+}
+$("#fontSelect").addEventListener("change", e => {
+  state.font = e.target.value;
+  renderPreview(); refreshMinis(); applyFont(); autosave();
+  toast(state.font ? "Font එක මාරු කළා" : "Default font එක දැම්මා");
+});
+
 /* ============ form ============ */
 const LIST_DEFS = {
   languages:  {el:"#langList", title:"භාෂාව", fields:[["name","භාෂාව","Sinhala"],["level","Level (1–5)","5"]]},
@@ -1520,7 +1557,7 @@ function renderStaticFields(){
   $("#showPersonal").checked = !!state.showPersonal;
   $("#density").value = state.density;
   $("#customColor").value = state.color;
-  renderPhotoBox(); renderSigPreview(); $("#showPhoto").checked = state.showPhoto !== false; $("#signPos").value = state.signPos || "right"; syncLangBtn(); renderTplGrid(); renderSwatches();
+  renderPhotoBox(); renderSigPreview(); $("#showPhoto").checked = state.showPhoto !== false; $("#signPos").value = state.signPos || "right"; $("#fontSelect").value = state.font || ""; syncLangBtn(); renderTplGrid(); renderSwatches();
 }
 function renderPhotoBox(){
   $("#photoBox").innerHTML = state.photo ? `<img src="${state.photo}" alt="Photo">` : "No Photo";
