@@ -17,6 +17,9 @@ GitHub Pages වල නොමිලේ host කරන්න පුළුවන�
   Canva Style ආකාරයේ original designs 10ක් (Beige Minimal, Red & Black Bold, Brown Cream,
   Black & Yellow, Blue Gradient, Peach Blush, Green Cream, Yellow Abstract, Black Green Neon, White & Grey)
 - **Colour මාරු කිරීම**: ලෑස්ති colours + ඔබේම colour එක
+- Objective, Contact, Skills, Languages, Personal Details, Education, O/L,
+  A/L, Working Experience, Reference සහ Declaration headings එකිනෙකට
+  වෙන වෙනම **Font, පාට, Bold/Italic/Underline සහ size** මාරු කිරීම
 - **Photo** එක upload කිරීම (browser එක ඇතුළේ විතරයි)
 - **O/L සහ A/L result tables** — විෂයන් එකතු කරන්න / අයින් කරන්න, ලෑස්ති විෂය sets
 - **A4 PDF** (Save as PDF), **Print**, **Word (.docx) download**

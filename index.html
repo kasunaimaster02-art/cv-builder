@@ -817,7 +817,8 @@ table.personal.p-right{margin-left:auto;width:auto}
 .cv-page .cv-sec .cv-body-declaration{font-family:var(--el-body-declaration-font,inherit);color:var(--el-body-declaration-color,inherit);text-align:var(--el-body-declaration-align,inherit);font-weight:var(--el-body-declaration-weight,inherit);font-style:var(--el-body-declaration-style,inherit);text-decoration:var(--el-body-declaration-deco,none);zoom:var(--el-body-declaration-zoom,1)}
 .cv-page.el-body-declaration-hide .cv-body-declaration{display:none}
 
-.head-quick{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1.5px solid #cbd5e1;border-radius:999px;padding:3px 6px}
+.head-quick{display:inline-flex;align-items:center;flex-wrap:wrap;max-width:100%;gap:4px;background:#fff;border:1.5px solid #cbd5e1;border-radius:999px;padding:3px 6px}
+.head-quick select{width:108px;height:34px;padding:4px 6px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;font-size:12.5px;font-weight:700}
 .head-quick input[type=color]{width:30px;height:30px;border:none;padding:0;background:none;cursor:pointer}
 .head-quick button{border:1px solid #cbd5e1;background:#f8fafc;border-radius:8px;min-width:32px;height:32px;cursor:pointer;font-size:14px}
 .head-quick button.on{background:#0878c9;color:#fff;border-color:#0878c9}
@@ -939,7 +940,7 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
 
     <details open id="secDetails">
       <summary>2 · Photo එක සහ මූලික විස්තර</summary>
-      <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="objective" checked><span>Objective — CV එකේ පෙන්වන්න (on/off)</span></label><span class="head-quick" data-head-quick="objective"><input type="color" data-hq="color" value="#0878c9" title="Heading පාට"><button type="button" data-hq="b"><b>B</b></button><button type="button" data-hq="i"><i>I</i></button><button type="button" data-hq="u"><u>U</u></button><button type="button" data-hq="smaller">A-</button><button type="button" data-hq="bigger">A+</button></span></div>
+      <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="objective" checked><span>Objective — CV එකේ පෙන්වන්න (on/off)</span></label><span class="head-quick" data-head-quick="objective"><select data-hq="font" title="Heading font එක" aria-label="Heading font එක"><option value="">Font</option><option>Times New Roman</option><option>Georgia</option><option>Playfair Display</option><option>Merriweather</option><option>Lora</option><option>Poppins</option><option>Roboto</option><option>Open Sans</option><option>Montserrat</option><option>Oswald</option><option>Raleway</option></select><input type="color" data-hq="color" value="#0878c9" title="Heading පාට"><button type="button" data-hq="b"><b>B</b></button><button type="button" data-hq="i"><i>I</i></button><button type="button" data-hq="u"><u>U</u></button><button type="button" data-hq="smaller">A-</button><button type="button" data-hq="bigger">A+</button></span></div>
       <div class="fmt-bar" id="fmtBar">
         <span class="fmt-hint">✏️ අකුරු select කරලා:</span>
         <button class="fmt-btn" type="button" data-fmt="bold" title="Bold"><b>B</b></button>
@@ -999,7 +1000,7 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
 
     <details open>
       <summary>3 · Contact සහ Personal Details</summary>
-      <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="contact" checked><span>Contact — CV එකේ පෙන්වන්න (on/off)</span></label><span class="head-quick" data-head-quick="contact"><input type="color" data-hq="color" value="#0878c9" title="Heading පාට"><button type="button" data-hq="b"><b>B</b></button><button type="button" data-hq="i"><i>I</i></button><button type="button" data-hq="u"><u>U</u></button><button type="button" data-hq="smaller">A-</button><button type="button" data-hq="bigger">A+</button></span><label class="topic-toggle"><input type="checkbox" data-topic-toggle="personal" checked><span>Personal Details — CV එකේ පෙන්වන්න (on/off)</span></label><span class="head-quick" data-head-quick="personal"><input type="color" data-hq="color" value="#0878c9" title="Heading පාට"><button type="button" data-hq="b"><b>B</b></button><button type="button" data-hq="i"><i>I</i></button><button type="button" data-hq="u"><u>U</u></button><button type="button" data-hq="smaller">A-</button><button type="button" data-hq="bigger">A+</button></span></div>
+      <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="contact" checked><span>Contact — CV එකේ පෙන්වන්න (on/off)</span></label><span class="head-quick" data-head-quick="contact"><select data-hq="font" title="Heading font එක" aria-label="Heading font එක"><option value="">Font</option><option>Times New Roman</option><option>Georgia</option><option>Playfair Display</option><option>Merriweather</option><option>Lora</option><option>Poppins</option><option>Roboto</option><option>Open Sans</option><option>Montserrat</option><option>Oswald</option><option>Raleway</option></select><input type="color" data-hq="color" value="#0878c9" title="Heading පාට"><button type="button" data-hq="b"><b>B</b></button><button type="button" data-hq="i"><i>I</i></button><button type="button" data-hq="u"><u>U</u></button><button type="button" data-hq="smaller">A-</button><button type="button" data-hq="bigger">A+</button></span><label class="topic-toggle"><input type="checkbox" data-topic-toggle="personal" checked><span>Personal Details — CV එකේ පෙන්වන්න (on/off)</span></label><span class="head-quick" data-head-quick="personal"><select data-hq="font" title="Heading font එක" aria-label="Heading font එක"><option value="">Font</option><option>Times New Roman</option><option>Georgia</option><option>Playfair Display</option><option>Merriweather</option><option>Lora</option><option>Poppins</option><option>Roboto</option><option>Open Sans</option><option>Montserrat</option><option>Oswald</option><option>Raleway</option></select><input type="color" data-hq="color" value="#0878c9" title="Heading පාට"><button type="button" data-hq="b"><b>B</b></button><button type="button" data-hq="i"><i>I</i></button><button type="button" data-hq="u"><u>U</u></button><button type="button" data-hq="smaller">A-</button><button type="button" data-hq="bigger">A+</button></span></div>
       <div class="grid2">
         <div><label>දුරකථන අංකය</label><input data-field="phone" placeholder="+94 7X XXX XXXX"></div>
         <div><label>Email</label><input data-field="email" placeholder="yourname@example.com"></div>
@@ -1022,7 +1023,7 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
 
     <details>
       <summary>4 · Skills සහ Languages</summary>
-      <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="skills" checked><span>Skills — CV එකේ පෙන්වන්න (on/off)</span></label><span class="head-quick" data-head-quick="skills"><input type="color" data-hq="color" value="#0878c9" title="Heading පාට"><button type="button" data-hq="b"><b>B</b></button><button type="button" data-hq="i"><i>I</i></button><button type="button" data-hq="u"><u>U</u></button><button type="button" data-hq="smaller">A-</button><button type="button" data-hq="bigger">A+</button></span><label class="topic-toggle"><input type="checkbox" data-topic-toggle="languages" checked><span>Languages — CV එකේ පෙන්වන්න (on/off)</span></label><span class="head-quick" data-head-quick="languages"><input type="color" data-hq="color" value="#0878c9" title="Heading පාට"><button type="button" data-hq="b"><b>B</b></button><button type="button" data-hq="i"><i>I</i></button><button type="button" data-hq="u"><u>U</u></button><button type="button" data-hq="smaller">A-</button><button type="button" data-hq="bigger">A+</button></span></div>
+      <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="skills" checked><span>Skills — CV එකේ පෙන්වන්න (on/off)</span></label><span class="head-quick" data-head-quick="skills"><select data-hq="font" title="Heading font එක" aria-label="Heading font එක"><option value="">Font</option><option>Times New Roman</option><option>Georgia</option><option>Playfair Display</option><option>Merriweather</option><option>Lora</option><option>Poppins</option><option>Roboto</option><option>Open Sans</option><option>Montserrat</option><option>Oswald</option><option>Raleway</option></select><input type="color" data-hq="color" value="#0878c9" title="Heading පාට"><button type="button" data-hq="b"><b>B</b></button><button type="button" data-hq="i"><i>I</i></button><button type="button" data-hq="u"><u>U</u></button><button type="button" data-hq="smaller">A-</button><button type="button" data-hq="bigger">A+</button></span><label class="topic-toggle"><input type="checkbox" data-topic-toggle="languages" checked><span>Languages — CV එකේ පෙන්වන්න (on/off)</span></label><span class="head-quick" data-head-quick="languages"><select data-hq="font" title="Heading font එක" aria-label="Heading font එක"><option value="">Font</option><option>Times New Roman</option><option>Georgia</option><option>Playfair Display</option><option>Merriweather</option><option>Lora</option><option>Poppins</option><option>Roboto</option><option>Open Sans</option><option>Montserrat</option><option>Oswald</option><option>Raleway</option></select><input type="color" data-hq="color" value="#0878c9" title="Heading පාට"><button type="button" data-hq="b"><b>B</b></button><button type="button" data-hq="i"><i>I</i></button><button type="button" data-hq="u"><u>U</u></button><button type="button" data-hq="smaller">A-</button><button type="button" data-hq="bigger">A+</button></span></div>
       <label>Skills (එක පේළියට එකක්)</label>
       <textarea data-field="skills" placeholder="MS Office Suite&#10;QuickBooks&#10;Customer Service"></textarea>
       <label>Languages</label>
@@ -1032,14 +1033,14 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
 
     <details>
       <summary>5 · Education</summary>
-      <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="education" checked><span>Education — CV එකේ පෙන්වන්න (on/off)</span></label><span class="head-quick" data-head-quick="education"><input type="color" data-hq="color" value="#0878c9" title="Heading පාට"><button type="button" data-hq="b"><b>B</b></button><button type="button" data-hq="i"><i>I</i></button><button type="button" data-hq="u"><u>U</u></button><button type="button" data-hq="smaller">A-</button><button type="button" data-hq="bigger">A+</button></span></div>
+      <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="education" checked><span>Education — CV එකේ පෙන්වන්න (on/off)</span></label><span class="head-quick" data-head-quick="education"><select data-hq="font" title="Heading font එක" aria-label="Heading font එක"><option value="">Font</option><option>Times New Roman</option><option>Georgia</option><option>Playfair Display</option><option>Merriweather</option><option>Lora</option><option>Poppins</option><option>Roboto</option><option>Open Sans</option><option>Montserrat</option><option>Oswald</option><option>Raleway</option></select><input type="color" data-hq="color" value="#0878c9" title="Heading පාට"><button type="button" data-hq="b"><b>B</b></button><button type="button" data-hq="i"><i>I</i></button><button type="button" data-hq="u"><u>U</u></button><button type="button" data-hq="smaller">A-</button><button type="button" data-hq="bigger">A+</button></span></div>
       <div id="eduList"></div>
       <button class="add-btn" data-add="education" type="button">+ අධ්‍යාපන සුදුසුකමක් එකතු කරන්න</button>
     </details>
 
     <details open>
       <summary>6 · G.C.E. Ordinary Level (O/L) Result Table</summary>
-      <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="ol" checked><span>O/L Table — CV එකේ පෙන්වන්න (on/off)</span></label><span class="head-quick" data-head-quick="ol"><input type="color" data-hq="color" value="#0878c9" title="Heading පාට"><button type="button" data-hq="b"><b>B</b></button><button type="button" data-hq="i"><i>I</i></button><button type="button" data-hq="u"><u>U</u></button><button type="button" data-hq="smaller">A-</button><button type="button" data-hq="bigger">A+</button></span></div>
+      <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="ol" checked><span>O/L Table — CV එකේ පෙන්වන්න (on/off)</span></label><span class="head-quick" data-head-quick="ol"><select data-hq="font" title="Heading font එක" aria-label="Heading font එක"><option value="">Font</option><option>Times New Roman</option><option>Georgia</option><option>Playfair Display</option><option>Merriweather</option><option>Lora</option><option>Poppins</option><option>Roboto</option><option>Open Sans</option><option>Montserrat</option><option>Oswald</option><option>Raleway</option></select><input type="color" data-hq="color" value="#0878c9" title="Heading පාට"><button type="button" data-hq="b"><b>B</b></button><button type="button" data-hq="i"><i>I</i></button><button type="button" data-hq="u"><u>U</u></button><button type="button" data-hq="smaller">A-</button><button type="button" data-hq="bigger">A+</button></span></div>
       <div class="grid2">
         <div><label>වර්ෂය</label><input data-field="olYear" placeholder="2013"></div>
         <div><label>Index No</label><input data-field="olIndex" placeholder="Index අංකය"></div>
@@ -1053,7 +1054,7 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
 
     <details open>
       <summary>7 · G.C.E. Advanced Level (A/L) Result Table</summary>
-      <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="al" checked><span>A/L Table — CV එකේ පෙන්වන්න (on/off)</span></label><span class="head-quick" data-head-quick="al"><input type="color" data-hq="color" value="#0878c9" title="Heading පාට"><button type="button" data-hq="b"><b>B</b></button><button type="button" data-hq="i"><i>I</i></button><button type="button" data-hq="u"><u>U</u></button><button type="button" data-hq="smaller">A-</button><button type="button" data-hq="bigger">A+</button></span></div>
+      <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="al" checked><span>A/L Table — CV එකේ පෙන්වන්න (on/off)</span></label><span class="head-quick" data-head-quick="al"><select data-hq="font" title="Heading font එක" aria-label="Heading font එක"><option value="">Font</option><option>Times New Roman</option><option>Georgia</option><option>Playfair Display</option><option>Merriweather</option><option>Lora</option><option>Poppins</option><option>Roboto</option><option>Open Sans</option><option>Montserrat</option><option>Oswald</option><option>Raleway</option></select><input type="color" data-hq="color" value="#0878c9" title="Heading පාට"><button type="button" data-hq="b"><b>B</b></button><button type="button" data-hq="i"><i>I</i></button><button type="button" data-hq="u"><u>U</u></button><button type="button" data-hq="smaller">A-</button><button type="button" data-hq="bigger">A+</button></span></div>
       <div class="grid3">
         <div><label>වර්ෂය</label><input data-field="alYear" placeholder="2016"></div>
         <div><label>Stream එක</label><input data-field="alStream" placeholder="Commerce"></div>
@@ -1071,14 +1072,14 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
 
     <details>
       <summary>8 · Working Experience</summary>
-      <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="experience" checked><span>Working Experience — CV එකේ පෙන්වන්න (on/off)</span></label><span class="head-quick" data-head-quick="experience"><input type="color" data-hq="color" value="#0878c9" title="Heading පාට"><button type="button" data-hq="b"><b>B</b></button><button type="button" data-hq="i"><i>I</i></button><button type="button" data-hq="u"><u>U</u></button><button type="button" data-hq="smaller">A-</button><button type="button" data-hq="bigger">A+</button></span></div>
+      <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="experience" checked><span>Working Experience — CV එකේ පෙන්වන්න (on/off)</span></label><span class="head-quick" data-head-quick="experience"><select data-hq="font" title="Heading font එක" aria-label="Heading font එක"><option value="">Font</option><option>Times New Roman</option><option>Georgia</option><option>Playfair Display</option><option>Merriweather</option><option>Lora</option><option>Poppins</option><option>Roboto</option><option>Open Sans</option><option>Montserrat</option><option>Oswald</option><option>Raleway</option></select><input type="color" data-hq="color" value="#0878c9" title="Heading පාට"><button type="button" data-hq="b"><b>B</b></button><button type="button" data-hq="i"><i>I</i></button><button type="button" data-hq="u"><u>U</u></button><button type="button" data-hq="smaller">A-</button><button type="button" data-hq="bigger">A+</button></span></div>
       <div id="expList"></div>
       <button class="add-btn" data-add="experience" type="button">+ රැකියාවක් එකතු කරන්න</button>
     </details>
 
     <details open>
       <summary>9 · References, Declaration, දිනය සහ Signature</summary>
-      <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="references" checked><span>References — CV එකේ පෙන්වන්න (on/off)</span></label><span class="head-quick" data-head-quick="references"><input type="color" data-hq="color" value="#0878c9" title="Heading පාට"><button type="button" data-hq="b"><b>B</b></button><button type="button" data-hq="i"><i>I</i></button><button type="button" data-hq="u"><u>U</u></button><button type="button" data-hq="smaller">A-</button><button type="button" data-hq="bigger">A+</button></span><label class="topic-toggle"><input type="checkbox" data-topic-toggle="declaration" checked><span>Declaration වාක්‍යය — CV එකේ පෙන්වන්න (on/off)</span></label><span class="head-quick" data-head-quick="declaration"><input type="color" data-hq="color" value="#0878c9" title="Heading පාට"><button type="button" data-hq="b"><b>B</b></button><button type="button" data-hq="i"><i>I</i></button><button type="button" data-hq="u"><u>U</u></button><button type="button" data-hq="smaller">A-</button><button type="button" data-hq="bigger">A+</button></span></div>
+      <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="references" checked><span>References — CV එකේ පෙන්වන්න (on/off)</span></label><span class="head-quick" data-head-quick="references"><select data-hq="font" title="Heading font එක" aria-label="Heading font එක"><option value="">Font</option><option>Times New Roman</option><option>Georgia</option><option>Playfair Display</option><option>Merriweather</option><option>Lora</option><option>Poppins</option><option>Roboto</option><option>Open Sans</option><option>Montserrat</option><option>Oswald</option><option>Raleway</option></select><input type="color" data-hq="color" value="#0878c9" title="Heading පාට"><button type="button" data-hq="b"><b>B</b></button><button type="button" data-hq="i"><i>I</i></button><button type="button" data-hq="u"><u>U</u></button><button type="button" data-hq="smaller">A-</button><button type="button" data-hq="bigger">A+</button></span><label class="topic-toggle"><input type="checkbox" data-topic-toggle="declaration" checked><span>Declaration වාක්‍යය — CV එකේ පෙන්වන්න (on/off)</span></label><span class="head-quick" data-head-quick="declaration"><select data-hq="font" title="Heading font එක" aria-label="Heading font එක"><option value="">Font</option><option>Times New Roman</option><option>Georgia</option><option>Playfair Display</option><option>Merriweather</option><option>Lora</option><option>Poppins</option><option>Roboto</option><option>Open Sans</option><option>Montserrat</option><option>Oswald</option><option>Raleway</option></select><input type="color" data-hq="color" value="#0878c9" title="Heading පාට"><button type="button" data-hq="b"><b>B</b></button><button type="button" data-hq="i"><i>I</i></button><button type="button" data-hq="u"><u>U</u></button><button type="button" data-hq="smaller">A-</button><button type="button" data-hq="bigger">A+</button></span></div>
       <div id="refList"></div>
       <button class="add-btn" data-add="references" type="button">+ Reference එකක් එකතු කරන්න</button>
       <label>Declaration එක</label>
@@ -1814,6 +1815,7 @@ $("#floatPreview").addEventListener("click", () => {
 function closeOverlay(){
   $("#previewOverlay").hidden = true;
   document.body.style.overflow = "";
+  const bar = $("#selToolbar"); if(bar) bar.hidden = true;
 }
 $("#ovClose").addEventListener("click", closeOverlay);
 $("#previewOverlay").addEventListener("click", e => { if(e.target.id === "previewOverlay") closeOverlay(); });
@@ -2372,7 +2374,7 @@ function applyColor(c){
   $("#customColor").value = c;
   renderSwatches(); renderPreview(); refreshMinis(); autosave();
 }
-function refreshAll(){ renderStaticFields(); renderLists(); renderPreview(); if(typeof syncSettings==="function") syncSettings(); if(typeof renderHeadNames==="function") renderHeadNames(); if(typeof renderHistory==="function") renderHistory(); if(typeof syncTopicToggles==="function") syncTopicToggles(); }
+function refreshAll(){ renderStaticFields(); renderLists(); renderPreview(); if(typeof syncSettings==="function") syncSettings(); if(typeof renderHeadNames==="function") renderHeadNames(); if(typeof renderHistory==="function") renderHistory(); if(typeof syncTopicToggles==="function") syncTopicToggles(); if(typeof syncHeadQuickControls==="function") syncHeadQuickControls(); }
 function autosave(){
   try{ localStorage.setItem("cvBuilderDraftV1", JSON.stringify(state)); }catch(e){/* photo too big etc. */}
   if(typeof pushUndo === "function") pushUndo();
@@ -2992,6 +2994,7 @@ function applyElStyles(){
     if(id === "elUnderline") st.u = node.checked;
     if(id === "elSize"){ st.size = Number(node.value); $("#elSizeVal").textContent = node.value + "%"; }
     applyElStyles(); autosave();
+    if(typeof syncHeadQuickControls === "function") syncHeadQuickControls();
   });
 });
 
@@ -3118,9 +3121,27 @@ document.addEventListener("click", e => {
 
 
 /* quick heading style controls beside each topic */
+function syncHeadQuickControls(){
+  $$("[data-head-quick]").forEach(wrap => {
+    const st = (state.elStyles || {})["head-" + wrap.dataset.headQuick] || {};
+    const font = wrap.querySelector('[data-hq="font"]');
+    if(font) font.value = st.font || "";
+    const color = wrap.querySelector('[data-hq="color"]');
+    if(color && st.color) color.value = st.color;
+    ["b","i","u"].forEach(f => {
+      const btn = wrap.querySelector(`[data-hq="${f}"]`);
+      if(btn) btn.classList.toggle("on", !!st[f]);
+    });
+  });
+}
 $$("[data-head-quick]").forEach(wrap => {
   const key = "head-" + wrap.dataset.headQuick;
   const get = () => { state.elStyles = state.elStyles || {}; return state.elStyles[key] = state.elStyles[key] || {}; };
+  wrap.querySelector('[data-hq="font"]').addEventListener("change", e => {
+    get().font = e.target.value;
+    applyElStyles(); autosave();
+    if(typeof syncElControls === "function" && $("#elPick").value === key) syncElControls();
+  });
   wrap.querySelector('[data-hq="color"]').addEventListener("input", e => { get().color = e.target.value; applyElStyles(); autosave(); });
   ["b","i","u"].forEach(f => wrap.querySelector(`[data-hq="${f}"]`).addEventListener("click", e => {
     const st = get(); st[f] = !st[f]; e.currentTarget.classList.toggle("on", !!st[f]);
@@ -3135,44 +3156,80 @@ $$("[data-head-quick]").forEach(wrap => {
 (function(){
   const bar = $("#selToolbar");
   let currentHead = null;
+  let savedRange = null;
   function saveHead(){
     if(!currentHead) return;
     state.headHtml = state.headHtml || {};
     state.headHtml[currentHead.dataset.headEdit] = currentHead.innerHTML;
     autosave();
   }
+  function rememberSelection(){
+    const sel = window.getSelection();
+    if(sel && !sel.isCollapsed && sel.rangeCount) savedRange = sel.getRangeAt(0).cloneRange();
+  }
+  function restoreSelection(){
+    if(!savedRange || !currentHead) return false;
+    currentHead.focus({preventScroll:true});
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(savedRange.cloneRange());
+    return !sel.isCollapsed;
+  }
   document.addEventListener("selectionchange", () => {
     const sel = window.getSelection();
-    if(!sel || sel.isCollapsed || !sel.rangeCount){ bar.hidden = true; return; }
+    if(!sel || sel.isCollapsed || !sel.rangeCount){
+      if(!bar.contains(document.activeElement)) bar.hidden = true;
+      return;
+    }
     const node = sel.anchorNode;
     const head = node && (node.nodeType === 1 ? node : node.parentElement)?.closest?.("[data-head-edit]");
-    if(!head){ bar.hidden = true; return; }
+    if(!head){
+      if(!bar.contains(document.activeElement)) bar.hidden = true;
+      return;
+    }
     currentHead = head;
+    savedRange = sel.getRangeAt(0).cloneRange();
     const rect = sel.getRangeAt(0).getBoundingClientRect();
     bar.hidden = false;
-    bar.style.left = Math.max(8, Math.min(window.innerWidth - 260, rect.left)) + "px";
+    bar.style.left = Math.max(8, Math.min(window.innerWidth - 320, rect.left)) + "px";
     bar.style.top = Math.max(8, rect.top - 56) + "px";
   });
-  bar.addEventListener("mousedown", e => e.preventDefault());
+  bar.addEventListener("mousedown", e => {
+    if(!e.target.closest("select,input")) e.preventDefault();
+  });
   $("#selFont").addEventListener("change", e => {
-    if(e.target.value) document.execCommand("fontName", false, e.target.value);
+    if(e.target.value && restoreSelection()){
+      document.execCommand("fontName", false, e.target.value);
+      rememberSelection();
+    }
     saveHead();
   });
   $("#selColor").addEventListener("input", e => {
-    document.execCommand("foreColor", false, e.target.value); saveHead();
+    if(restoreSelection()){
+      document.execCommand("foreColor", false, e.target.value);
+      rememberSelection();
+    }
+    saveHead();
   });
   bar.querySelectorAll("[data-sel]").forEach(btn => btn.addEventListener("click", () => {
     const cmd = btn.dataset.sel;
+    if(!restoreSelection()) return;
     if(cmd === "bigger" || cmd === "smaller"){
       const sel = window.getSelection();
       if(sel.rangeCount){
         const span = document.createElement("span");
         span.style.fontSize = cmd === "bigger" ? "1.25em" : "0.8em";
-        try{ sel.getRangeAt(0).surroundContents(span); }catch(e){ document.execCommand("fontSize", false, cmd === "bigger" ? "5" : "2"); }
+        try{
+          sel.getRangeAt(0).surroundContents(span);
+          const range = document.createRange();
+          range.selectNodeContents(span);
+          sel.removeAllRanges(); sel.addRange(range);
+        }catch(e){ document.execCommand("fontSize", false, cmd === "bigger" ? "5" : "2"); }
       }
     } else {
       document.execCommand(cmd, false, null);
     }
+    rememberSelection();
     saveHead();
   }));
   document.addEventListener("input", e => {
