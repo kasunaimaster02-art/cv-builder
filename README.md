@@ -26,6 +26,9 @@ GitHub Pages වල නොමිලේ host කරන්න පුළුවන�
 - Download කරපු Word (.docx) එක පස්සේ ආපහු upload කළාම, file එක ඇතුළේ
   mark කරලා තියෙන **template එක auto select වෙලා** විස්තරයි design
   settings ටිකයි load වෙනවා; ඊට පස්සේ Details විතරක් update කරන්න පුළුවන්
+- **Word / computer keyboard shortcuts**: Ctrl+B/I/U, align, caps, font/size,
+  Ctrl+S/O/P, Ctrl+F/H, Ctrl+Z/Y, zoom සහ තවත් බොහොමයක්; සම්පූර්ණ list එක
+  **Ctrl+/** හෝ **⌨ Shortcuts** button එකෙන් බලන්න පුළුවන්
 - **සිංහල typing support**
   - Singlish mode: `kohomada` ගහලා space ගැහුවම → කොහොමද
   - සිංහල අකුරු පුවරුව (on-screen keyboard)

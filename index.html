@@ -831,6 +831,21 @@ table.personal td.k{width:38%;font-weight:700;color:#475569}
 .cv-h[contenteditable],.cv-name[contenteditable]{outline:none;cursor:text}
 .cv-h[contenteditable]:focus,.cv-name[contenteditable]:focus{outline:2px dashed #0878c9;outline-offset:2px}
 @media print{#selToolbar{display:none!important}.cv-h[contenteditable],.cv-name[contenteditable]{outline:none!important}}
+#findBar{position:fixed;z-index:220;top:76px;right:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:min(680px,calc(100vw - 24px));background:#fff;border:1.5px solid #b9d6ee;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:8px}
+#findBar[hidden],#shortcutHelp[hidden]{display:none}
+#findBar input{min-height:38px;border:1px solid #cbd5e1;border-radius:9px;padding:0 10px;font-size:14px;min-width:130px}
+#findBar button{min-height:38px;border:1px solid #b9d6ee;background:#eef6fd;border-radius:9px;padding:0 10px;font-weight:700;cursor:pointer;color:#123a5f}
+#findCount{font-size:12.5px;font-weight:700;color:#475569;min-width:54px;text-align:center}
+#shortcutHelp{position:fixed;z-index:230;inset:0;background:rgba(2,20,40,.62);display:flex;align-items:center;justify-content:center;padding:14px}
+.shortcut-card{background:#fff;color:#123a5f;border-radius:18px;max-width:820px;width:100%;max-height:88vh;overflow:auto;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.shortcut-card h2{margin:0 44px 6px 0;font-size:20px}
+.shortcut-card p{margin:6px 0 12px;color:#475569}
+.shortcut-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+.shortcut-grid div{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid #eef2f7;padding:6px 0;font-size:13.5px}
+.shortcut-grid kbd{font-family:inherit;font-weight:800;color:#075985;white-space:nowrap}
+#shortcutClose{float:right;border:none;background:#e8f4fd;color:#075985;border-radius:999px;width:38px;height:38px;font-size:18px;cursor:pointer}
+@media(max-width:700px){.shortcut-grid{grid-template-columns:1fr}#findBar{top:64px;left:12px;right:12px}#findBar input{flex:1;min-width:105px}}
+@media print{#findBar,#shortcutHelp{display:none!important}}
 
 .cv-page{contain:layout style}
 .tpl-mini{content-visibility:auto}
@@ -877,6 +892,7 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
     <button class="btn word" id="btnWord" type="button">⬇ Word (.docx)</button>
     <button class="btn pdf" id="btnPdf" type="button">⬇ A4 PDF</button>
     <button class="btn primary" id="btnPrint" type="button">🖨 Print</button>
+    <button class="btn" id="btnShortcuts" type="button" title="Keyboard shortcuts (Ctrl+/)">⌨ Shortcuts</button>
   </nav>
   <div class="toolbar">
     <button class="tb-main" id="tbDetails" type="button">✏️ Details</button>
@@ -908,6 +924,42 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
   </div>
 </header>
 <div id="toast" hidden></div>
+<div id="findBar" hidden role="search" aria-label="Find and replace">
+  <input id="findText" placeholder="Find" aria-label="Find">
+  <input id="replaceText" placeholder="Replace" aria-label="Replace">
+  <span id="findCount"></span>
+  <button id="findPrev" type="button" title="Previous (Shift+F3)">↑</button>
+  <button id="findNext" type="button" title="Next (F3)">↓</button>
+  <button id="replaceOne" type="button">Replace</button>
+  <button id="replaceAll" type="button">Replace all</button>
+  <button id="findClose" type="button" title="Close (Esc)">✕</button>
+</div>
+<div id="shortcutHelp" hidden role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+  <div class="shortcut-card">
+    <button id="shortcutClose" type="button" aria-label="Close">✕</button>
+    <h2>⌨ Keyboard Shortcuts</h2>
+    <p>Windows/Linux වල <b>Ctrl</b>, Mac වල <b>Cmd</b> පාවිච්චි කරන්න. අකුරු select කරලා formatting shortcuts ගහන්න.</p>
+    <div class="shortcut-grid">
+      <div><span>Bold</span><kbd>Ctrl+B</kbd></div><div><span>Italic</span><kbd>Ctrl+I</kbd></div>
+      <div><span>Underline</span><kbd>Ctrl+U</kbd></div><div><span>Strikethrough</span><kbd>Ctrl+Shift+X</kbd></div>
+      <div><span>Subscript</span><kbd>Ctrl+=</kbd></div><div><span>Superscript</span><kbd>Ctrl+Shift+=</kbd></div>
+      <div><span>Align left / centre / right / justify</span><kbd>Ctrl+L / E / R / J</kbd></div><div><span>ALL CAPS</span><kbd>Ctrl+Shift+A</kbd></div>
+      <div><span>Change case</span><kbd>Shift+F3</kbd></div><div><span>Clear formatting</span><kbd>Ctrl+Space</kbd></div>
+      <div><span>Font එක තෝරන්න</span><kbd>Ctrl+Shift+F</kbd></div><div><span>Font size එක</span><kbd>Ctrl+Shift+P</kbd></div>
+      <div><span>Font size ලොකු / පොඩි</span><kbd>Ctrl+] / Ctrl+[</kbd></div><div><span>Bullet දාන්න</span><kbd>Ctrl+Shift+L</kbd></div>
+      <div><span>Indent / outdent</span><kbd>Ctrl+M / Ctrl+Shift+M</kbd></div><div><span>අද දිනය දාන්න</span><kbd>Alt+Shift+D</kbd></div>
+      <div><span>Select all / Copy / Cut / Paste</span><kbd>Ctrl+A / C / X / V</kbd></div><div><span>Undo / Redo</span><kbd>Ctrl+Z / Ctrl+Y</kbd></div>
+      <div><span>Save draft</span><kbd>Ctrl+S</kbd></div><div><span>Word file එක open කරන්න</span><kbd>Ctrl+O</kbd></div>
+      <div><span>Word download (Save As)</span><kbd>Ctrl+Shift+S / F12</kbd></div><div><span>Print / PDF</span><kbd>Ctrl+P</kbd></div>
+      <div><span>Find</span><kbd>Ctrl+F</kbd></div><div><span>Replace</span><kbd>Ctrl+H</kbd></div>
+      <div><span>Next / previous find</span><kbd>F3 / Shift+F3</kbd></div><div><span>Spelling check</span><kbd>F7</kbd></div>
+      <div><span>Preview zoom ලොකු / පොඩි / fit</span><kbd>Ctrl++ / Ctrl+- / Ctrl+0</kbd></div><div><span>Details / Templates / Preview</span><kbd>Alt+1 / Alt+2 / Alt+3</kbd></div>
+      <div><span>අලුත් CV එකක්</span><kbd>Ctrl+Alt+N</kbd></div><div><span>වහන්න / cancel</span><kbd>Esc</kbd></div>
+      <div><span>මේ shortcut list එක</span><kbd>Ctrl+/ හෝ F1</kbd></div><div><span>වචනයෙන් වචනයට යන්න / select</span><kbd>Ctrl+←→ / Ctrl+Shift+←→</kbd></div>
+    </div>
+    <p>Ctrl+T, Ctrl+W, Alt+Tab වගේ browser/computer එකටම අයිති shortcuts web page එකකින් වෙනස් කරන්න බැහැ; ඒවා computer එකේ සාමාන්‍ය විදිහටම වැඩ කරනවා.</p>
+  </div>
+</div>
 
 <div class="mobile-tabs">
   <button id="tabForm" class="active" type="button">✏️ විස්තර පුරවන්න</button>
@@ -962,6 +1014,7 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
         <button class="fmt-btn" type="button" id="fmtCaps" title="ALL CAPS">AA</button>
         <button class="fmt-btn" type="button" id="btnUndo" title="Undo">↩</button>
         <button class="fmt-btn" type="button" id="btnRedo" title="Redo">↪</button>
+        <button class="fmt-btn" type="button" id="btnShortcuts2" title="Keyboard shortcuts (Ctrl+/)">⌨</button>
         <button class="fmt-btn fmt-reset" type="button" id="btnReset" title="විස්තර ඔක්කොම මකලා මුල් ආකෘතියට">🔄 Reset</button>
       </div>
       <div class="photo-row">
@@ -1998,13 +2051,16 @@ function stripMarkup(t){
   return String(t ?? "")
     .replace(/\*\*([\s\S]*?)\*\*/g,"$1").replace(/__([\s\S]*?)__/g,"$1")
     .replace(/\*([^\*]+?)\*/g,"$1")
-    .replace(/\[(?:c:#[0-9a-fA-F]+|f:[A-Za-z ]+|s:\d+|a:[a-z]+|caps)\]([\s\S]*?)\[\/(?:c|f|s|a|caps)\]/g,"$1");
+    .replace(/\[(?:c:#[0-9a-fA-F]+|f:[A-Za-z ]+|s:\d+|a:[a-z]+|caps|strike|sub|sup)\]([\s\S]*?)\[\/(?:c|f|s|a|caps|strike|sub|sup)\]/g,"$1");
 }
 function styleFromOpen(open){
   if(open === "**") return {b:1};
   if(open === "*") return {i:1};
   if(open === "__") return {u:1};
   if(open === "[caps]") return {caps:1};
+  if(open === "[strike]") return {strike:1};
+  if(open === "[sub]") return {sub:1};
+  if(open === "[sup]") return {sup:1};
   let m = open.match(/^\[c:(#[0-9a-fA-F]+)\]$/); if(m) return {color:m[1]};
   m = open.match(/^\[f:([A-Za-z ]+)\]$/); if(m) return {font:m[1]};
   m = open.match(/^\[s:(\d+)\]$/); if(m) return {size:+m[1]};
@@ -2034,6 +2090,9 @@ function escF(key, text){
     if(st.b) html = `<b>${html}</b>`;
     if(st.i) html = `<i>${html}</i>`;
     if(st.u) html = `<u>${html}</u>`;
+    if(st.strike) html = `<s>${html}</s>`;
+    if(st.sub) html = `<sub>${html}</sub>`;
+    if(st.sup) html = `<sup>${html}</sup>`;
     out += html;
   }
   return out;
@@ -2131,17 +2190,20 @@ document.querySelectorAll("[data-align]").forEach(btn => {
 $("#fmtCaps").addEventListener("mousedown", e => e.preventDefault());
 $("#fmtCaps").addEventListener("click", () => wrapSelection("[caps]", "[/caps]"));
 let undoStack = [], redoStack = [], undoTimer = null, undoLock = false;
+function pushUndoNow(){
+  if(undoLock) return;
+  clearTimeout(undoTimer);
+  const snap = JSON.stringify(state);
+  if(undoStack[undoStack.length-1] !== snap){
+    undoStack.push(snap);
+    if(undoStack.length > 40) undoStack.shift();
+    redoStack = [];
+  }
+}
 function pushUndo(){
   if(undoLock) return;
   clearTimeout(undoTimer);
-  undoTimer = setTimeout(() => {
-    const snap = JSON.stringify(state);
-    if(undoStack[undoStack.length-1] !== snap){
-      undoStack.push(snap);
-      if(undoStack.length > 40) undoStack.shift();
-      redoStack = [];
-    }
-  }, 700);
+  undoTimer = setTimeout(pushUndoNow, 700);
 }
 function applySnap(snap){
   undoLock = true;
@@ -2149,19 +2211,22 @@ function applySnap(snap){
   refreshAll(); autosave();
   setTimeout(() => undoLock = false, 50);
 }
-$("#btnUndo").addEventListener("click", () => {
+function doUndo(){
+  pushUndoNow();
   if(undoStack.length < 2){ toast("Undo කරන්න දෙයක් නෑ"); return; }
   redoStack.push(undoStack.pop());
   applySnap(undoStack[undoStack.length-1]);
   toast("↩ Undo කළා");
-});
-$("#btnRedo").addEventListener("click", () => {
+}
+function doRedo(){
   if(!redoStack.length){ toast("Redo කරන්න දෙයක් නෑ"); return; }
   const snap = redoStack.pop();
   undoStack.push(snap);
   applySnap(snap);
   toast("↪ Redo කළා");
-});
+}
+$("#btnUndo").addEventListener("click", doUndo);
+$("#btnRedo").addEventListener("click", doRedo);
 
 /* settings section wiring */
 const SET_BIND = [
@@ -3337,6 +3402,443 @@ $("#objectiveHeadAlign").addEventListener("change", e => {
   }));
   document.addEventListener("input", e => {
     if(e.target.matches && e.target.matches("[data-head-edit],[data-name-edit]")){ currentHead = e.target; saveHead(); }
+  });
+})();
+
+/* ===== Word + computer keyboard shortcuts ===== */
+(function(){
+  const help = $("#shortcutHelp"), findBar = $("#findBar");
+  const findInput = $("#findText"), replaceInput = $("#replaceText"), findCount = $("#findCount");
+  let findMatches = [], findIndex = -1, copiedFormat = null, lastShortcutSize = 12;
+
+  function openHelp(){ help.hidden = false; $("#shortcutClose").focus(); }
+  function closeHelp(){ help.hidden = true; }
+  $("#btnShortcuts").addEventListener("click", openHelp);
+  const shortcuts2 = $("#btnShortcuts2"); if(shortcuts2) shortcuts2.addEventListener("click", openHelp);
+  $("#shortcutClose").addEventListener("click", closeHelp);
+  help.addEventListener("click", e => { if(e.target === help) closeHelp(); });
+
+  function activeField(){
+    const el = document.activeElement;
+    if(el && el.matches && el.matches("textarea,input[type=text],input:not([type]),input[type=search],input[type=email],input[type=tel],input[type=url]")) return el;
+    return null;
+  }
+  function activeEditable(){
+    const el = document.activeElement;
+    return el && el.closest ? el.closest("[contenteditable='true']") : null;
+  }
+  function selectedText(){
+    const f = activeField();
+    if(f && f.selectionEnd > f.selectionStart) return f.value.slice(f.selectionStart, f.selectionEnd);
+    const sel = window.getSelection();
+    return sel && !sel.isCollapsed ? sel.toString() : "";
+  }
+  function dispatchInput(el){ el.dispatchEvent(new Event("input", {bubbles:true})); }
+  function insertIntoField(f, text){
+    const a = f.selectionStart ?? f.value.length, b = f.selectionEnd ?? f.value.length;
+    f.value = f.value.slice(0,a) + text + f.value.slice(b);
+    f.focus(); f.setSelectionRange(a + text.length, a + text.length);
+    dispatchInput(f);
+  }
+  function insertText(text){
+    const f = activeField();
+    if(f){ insertIntoField(f, text); return true; }
+    if(activeEditable()){ document.execCommand("insertText", false, text); return true; }
+    return false;
+  }
+  function formatField(open, close){
+    const f = activeField();
+    if(!f) return false;
+    fmtField = f;
+    wrapSelection(open, close);
+    return true;
+  }
+  function formatEditable(command){
+    const ed = activeEditable();
+    if(!ed) return false;
+    document.execCommand(command, false, null);
+    dispatchInput(ed);
+    return true;
+  }
+  function applyFormat(kind){
+    const fieldTokens = {
+      bold:["**","**"], italic:["*","*"], underline:["__","__"],
+      strike:["[strike]","[/strike]"], sub:["[sub]","[/sub]"], sup:["[sup]","[/sup]"],
+      caps:["[caps]","[/caps]"]
+    };
+    const editableCommands = {
+      bold:"bold", italic:"italic", underline:"underline", strike:"strikeThrough",
+      sub:"subscript", sup:"superscript"
+    };
+    if(kind === "caps" && activeEditable()){
+      const sel = window.getSelection();
+      if(sel && sel.rangeCount && !sel.isCollapsed){
+        const span = document.createElement("span");
+        span.style.textTransform = "uppercase";
+        try{ sel.getRangeAt(0).surroundContents(span); dispatchInput(activeEditable()); return true; }catch(e){}
+      }
+      return false;
+    }
+    return formatField(...fieldTokens[kind]) || formatEditable(editableCommands[kind]);
+  }
+  function applyAlign(align){
+    if(formatField(`[a:${align}]`, "[/a]")) return true;
+    const ed = activeEditable();
+    if(!ed) return false;
+    ed.style.textAlign = align;
+    const key = ed.dataset.nameEdit ? "name" : (ed.dataset.headEdit ? "head-" + ed.dataset.headEdit : "");
+    if(key){
+      state.elStyles = state.elStyles || {};
+      const st = state.elStyles[key] = state.elStyles[key] || {};
+      st.align = align;
+      applyElStyles();
+      if(typeof syncHeadQuickControls === "function") syncHeadQuickControls();
+    }
+    dispatchInput(ed); autosave();
+    return true;
+  }
+  function clearFormatting(){
+    const f = activeField();
+    if(f && f.dataset.field){
+      const a = f.selectionStart ?? 0, b = f.selectionEnd ?? f.value.length;
+      const key = f.dataset.field;
+      if(state.fmt && state.fmt[key]){
+        state.fmt[key] = (b > a)
+          ? state.fmt[key].filter(r => r.b <= a || r.a >= b)
+          : [];
+      }
+      renderPreview(); autosave(); toast("Formatting අයින් කළා");
+      return true;
+    }
+    const ed = activeEditable();
+    if(ed){
+      document.execCommand("removeFormat", false, null);
+      document.execCommand("unlink", false, null);
+      dispatchInput(ed); toast("Formatting අයින් කළා");
+      return true;
+    }
+    return false;
+  }
+  function changeSize(delta){
+    const f = activeField();
+    if(f){
+      lastShortcutSize = Math.min(72, Math.max(6, lastShortcutSize + delta));
+      $("#fmtSize").value = lastShortcutSize;
+      return formatField(`[s:${lastShortcutSize}]`, "[/s]");
+    }
+    const ed = activeEditable();
+    if(ed){
+      const sel = window.getSelection();
+      if(sel && sel.rangeCount && !sel.isCollapsed){
+        const span = document.createElement("span");
+        span.style.fontSize = delta === 0 ? lastShortcutSize + "pt" : (delta > 0 ? "1.15em" : "0.87em");
+        try{
+          sel.getRangeAt(0).surroundContents(span);
+          const range = document.createRange(); range.selectNodeContents(span);
+          sel.removeAllRanges(); sel.addRange(range);
+          dispatchInput(ed); return true;
+        }catch(e){}
+      }
+    }
+    return false;
+  }
+  function transformSelection(fn){
+    const f = activeField();
+    if(f && f.selectionEnd > f.selectionStart){
+      const a = f.selectionStart, b = f.selectionEnd;
+      const next = fn(f.value.slice(a,b));
+      f.value = f.value.slice(0,a) + next + f.value.slice(b);
+      f.focus(); f.setSelectionRange(a, a + next.length);
+      dispatchInput(f); return true;
+    }
+    const ed = activeEditable();
+    const sel = window.getSelection();
+    if(ed && sel && !sel.isCollapsed){
+      document.execCommand("insertText", false, fn(sel.toString()));
+      dispatchInput(ed); return true;
+    }
+    return false;
+  }
+  function changeCase(){
+    return transformSelection(text => {
+      if(text === text.toLowerCase()) return text.toUpperCase();
+      if(text === text.toUpperCase()) return text.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+      return text.toLowerCase();
+    });
+  }
+  function lineTransform(fn){
+    const f = activeField();
+    if(!f) return false;
+    const a = f.selectionStart ?? 0, b = f.selectionEnd ?? a;
+    const start = f.value.lastIndexOf("\n", Math.max(0,a-1)) + 1;
+    let end = f.value.indexOf("\n", b); if(end < 0) end = f.value.length;
+    const block = f.value.slice(start,end);
+    const next = block.split("\n").map(fn).join("\n");
+    f.value = f.value.slice(0,start) + next + f.value.slice(end);
+    f.focus(); f.setSelectionRange(start, start + next.length);
+    dispatchInput(f); return true;
+  }
+  function focusFont(){
+    const ed = activeEditable();
+    if(ed){
+      const bar = $("#selToolbar");
+      const rect = ed.getBoundingClientRect();
+      bar.hidden = false;
+      bar.style.left = Math.max(8, Math.min(window.innerWidth - 460, rect.left)) + "px";
+      bar.style.top = Math.max(8, rect.top - 56) + "px";
+      $("#selFont").focus();
+    } else {
+      const f = activeField(); if(f) fmtField = f;
+      $("#fmtFont").focus();
+    }
+  }
+  function focusSize(){
+    const f = activeField(); if(f) fmtField = f;
+    $("#fmtSize").focus(); $("#fmtSize").select();
+  }
+  function copyFormat(){
+    const f = activeField();
+    if(f && f.dataset.field){
+      const a = f.selectionStart ?? 0, b = f.selectionEnd ?? a;
+      copiedFormat = ((state.fmt || {})[f.dataset.field] || [])
+        .filter(r => r.b > a && r.a < b).map(r => Object.assign({}, r.st));
+      toast(copiedFormat.length ? "Formatting copy කළා" : "Copy කරන්න formatting එකක් නෑ");
+      return true;
+    }
+    const ed = activeEditable();
+    if(ed){
+      const cs = getComputedStyle(ed);
+      copiedFormat = [{b:Number(cs.fontWeight)>=700?1:0,i:cs.fontStyle==="italic"?1:0,u:cs.textDecorationLine.includes("underline")?1:0,color:cs.color}];
+      toast("Formatting copy කළා"); return true;
+    }
+    return false;
+  }
+  function pasteFormat(){
+    if(!copiedFormat || !copiedFormat.length){ toast("මුලින් Ctrl+Shift+C වලින් formatting copy කරන්න"); return true; }
+    const f = activeField();
+    if(f && f.dataset.field && f.selectionEnd > f.selectionStart){
+      state.fmt = state.fmt || {};
+      const a=f.selectionStart, b=f.selectionEnd;
+      copiedFormat.forEach(st => {
+        state.fmt[f.dataset.field] = (state.fmt[f.dataset.field] || []).concat([{a,b,st:Object.assign({},st)}]);
+      });
+      renderPreview(); autosave(); toast("Formatting paste කළා"); return true;
+    }
+    const ed = activeEditable();
+    if(ed){
+      copiedFormat.forEach(st => {
+        if(st.b) document.execCommand("bold",false,null);
+        if(st.i) document.execCommand("italic",false,null);
+        if(st.u) document.execCommand("underline",false,null);
+        if(st.color) document.execCommand("foreColor",false,st.color);
+        if(st.font) document.execCommand("fontName",false,st.font);
+      });
+      dispatchInput(ed); toast("Formatting paste කළා"); return true;
+    }
+    return false;
+  }
+
+  function searchableFields(){
+    return [...document.querySelectorAll("#formPanel input, #formPanel textarea")]
+      .filter(el => !["hidden","file","color","checkbox","radio","range"].includes(el.type || ""));
+  }
+  function buildFindMatches(){
+    const q = findInput.value.trim().toLowerCase();
+    findMatches = []; findIndex = -1;
+    if(!q){ findCount.textContent = ""; return; }
+    searchableFields().forEach(el => {
+      const hay = el.value.toLowerCase(); let pos = 0;
+      while(true){
+        const at = hay.indexOf(q, pos); if(at < 0) break;
+        findMatches.push({el, at, len:q.length}); pos = at + Math.max(1,q.length);
+      }
+    });
+    document.querySelectorAll("#cvPage [contenteditable='true']").forEach(el => {
+      const hay = el.innerText.toLowerCase(); let pos = 0;
+      while(true){
+        const at = hay.indexOf(q, pos); if(at < 0) break;
+        findMatches.push({el, at, len:q.length, editable:true}); pos = at + Math.max(1,q.length);
+      }
+    });
+    findCount.textContent = findMatches.length ? `0 / ${findMatches.length}` : "නැහැ";
+  }
+  function selectFindMatch(match){
+    if(!match) return;
+    let node = match.el;
+    while(node){
+      if(node.tagName === "DETAILS") node.open = true;
+      node = node.parentElement;
+    }
+    match.el.scrollIntoView({block:"center", behavior:"smooth"});
+    match.el.focus({preventScroll:true});
+    if(match.editable){
+      const walker = document.createTreeWalker(match.el, NodeFilter.SHOW_TEXT);
+      let seen = 0, textNode;
+      while((textNode = walker.nextNode())){
+        const len = textNode.nodeValue.length;
+        if(match.at < seen + len){
+          const range = document.createRange();
+          range.setStart(textNode, match.at - seen);
+          range.setEnd(textNode, Math.min(len, match.at - seen + match.len));
+          const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+          break;
+        }
+        seen += len;
+      }
+    } else if(match.el.setSelectionRange){
+      try{ match.el.setSelectionRange(match.at, match.at + match.len); }catch(e){}
+    }
+  }
+  function goFind(delta){
+    if(!findMatches.length) buildFindMatches();
+    if(!findMatches.length){ findCount.textContent = "නැහැ"; return; }
+    findIndex = (findIndex + delta + findMatches.length) % findMatches.length;
+    findCount.textContent = `${findIndex+1} / ${findMatches.length}`;
+    selectFindMatch(findMatches[findIndex]);
+  }
+  function openFind(replace){
+    const sel = selectedText();
+    if(sel && !sel.includes("\n")) findInput.value = sel;
+    findBar.hidden = false;
+    buildFindMatches();
+    (replace ? replaceInput : findInput).focus();
+    (replace ? replaceInput : findInput).select();
+  }
+  function closeFind(){ findBar.hidden = true; }
+  findInput.addEventListener("input", buildFindMatches);
+  $("#findNext").addEventListener("click", () => goFind(1));
+  $("#findPrev").addEventListener("click", () => goFind(-1));
+  $("#findClose").addEventListener("click", closeFind);
+  [findInput, replaceInput].forEach(el => el.addEventListener("keydown", e => {
+    if(e.key === "Enter"){ e.preventDefault(); goFind(e.shiftKey ? -1 : 1); }
+    if(e.key === "Escape"){ e.preventDefault(); closeFind(); }
+  }));
+  $("#replaceOne").addEventListener("click", () => {
+    const match = findMatches[findIndex];
+    if(!match || match.editable){ goFind(1); return; }
+    const el = match.el;
+    el.value = el.value.slice(0,match.at) + replaceInput.value + el.value.slice(match.at+match.len);
+    dispatchInput(el); buildFindMatches(); goFind(1);
+  });
+  $("#replaceAll").addEventListener("click", () => {
+    const q = findInput.value; if(!q) return;
+    let count = 0;
+    const pattern = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+    searchableFields().forEach(el => {
+      const matches = el.value.match(pattern);
+      if(matches){ count += matches.length; el.value = el.value.replace(pattern, replaceInput.value); dispatchInput(el); }
+    });
+    buildFindMatches();
+    toast(count ? `${count} තැනක් replace කළා` : "Replace කරන්න දෙයක් නැහැ");
+  });
+
+  document.addEventListener("keydown", e => {
+    const key = (e.key || "").toLowerCase();
+    const mod = e.ctrlKey || e.metaKey;
+    const inFind = e.target === findInput || e.target === replaceInput;
+
+    if(key === "escape"){
+      if(!help.hidden){ e.preventDefault(); closeHelp(); return; }
+      if(!findBar.hidden){ e.preventDefault(); closeFind(); return; }
+      const overlay = $("#previewOverlay");
+      if(overlay && !overlay.hidden){ e.preventDefault(); closeOverlay(); return; }
+      const bar = $("#selToolbar"); if(bar && !bar.hidden){ e.preventDefault(); bar.hidden = true; return; }
+      return;
+    }
+    if(key === "f1" || (mod && key === "/")){
+      e.preventDefault(); help.hidden ? openHelp() : closeHelp(); return;
+    }
+    if(e.shiftKey && key === "f3" && !findBar.hidden && document.activeElement !== findInput && document.activeElement !== replaceInput){
+      e.preventDefault(); goFind(-1); return;
+    }
+    if(e.shiftKey && key === "f3" && (activeField() || activeEditable())){
+      e.preventDefault(); changeCase(); return;
+    }
+    if(key === "f3"){ e.preventDefault(); if(findBar.hidden) openFind(false); goFind(e.shiftKey ? -1 : 1); return; }
+    if(key === "f7"){ e.preventDefault(); $("#btnSpell").click(); return; }
+    if(key === "f12"){ e.preventDefault(); downloadWordDocx(); return; }
+    if(inFind && !mod) return;
+
+    if(e.altKey && !mod){
+      if(key === "1"){ e.preventDefault(); goToForm(); return; }
+      if(key === "2"){ e.preventDefault(); $("#tbTemplates").click(); return; }
+      if(key === "3"){ e.preventDefault(); $("#floatPreview").click(); return; }
+      if(e.shiftKey && key === "d"){
+        e.preventDefault();
+        insertText(new Date().toLocaleDateString("en-GB").replace(/\//g,"."));
+        return;
+      }
+    }
+    if(!mod) return;
+
+    const stop = fn => { e.preventDefault(); fn(); };
+    if(e.altKey && key === "n"){ stop(() => $("#btnReset").click()); return; }
+    if(e.altKey && ["1","2","3"].includes(key)){
+      stop(() => {
+        applyFormat("bold");
+        lastShortcutSize = key === "1" ? 18 : key === "2" ? 14 : 12;
+        changeSize(0);
+      });
+      return;
+    }
+    if(key === "s" && e.shiftKey){ stop(downloadWordDocx); return; }
+    if(key === "s"){ stop(() => { autosave(); toast("💾 Draft එක save වුණා"); }); return; }
+    if(key === "o"){ stop(() => $("#docxImportTop").click()); return; }
+    if(key === "p" && !e.shiftKey){ stop(() => printCv(false)); return; }
+    if(key === "f" && e.shiftKey){ stop(focusFont); return; }
+    if(key === "p" && e.shiftKey){ stop(focusSize); return; }
+    if(key === "f"){ stop(() => openFind(false)); return; }
+    if(key === "h"){ stop(() => openFind(true)); return; }
+    if(key === "g"){ stop(() => { if(findBar.hidden) openFind(false); goFind(e.shiftKey ? -1 : 1); }); return; }
+    if(key === "z" && e.shiftKey){ stop(doRedo); return; }
+    if(key === "z"){ stop(doUndo); return; }
+    if(key === "y"){ stop(doRedo); return; }
+    if(key === "b"){ stop(() => applyFormat("bold")); return; }
+    if(key === "i"){ stop(() => applyFormat("italic")); return; }
+    if(key === "u"){ stop(() => applyFormat("underline")); return; }
+    if(key === "x" && e.shiftKey){ stop(() => applyFormat("strike")); return; }
+    if(key === "w" && e.shiftKey){ stop(() => applyFormat("underline")); return; }
+    if((key === "=" || key === "+" || e.code === "Equal") && e.shiftKey && selectedText()){ stop(() => applyFormat("sup")); return; }
+    if((key === "=" || e.code === "Equal") && selectedText()){ stop(() => applyFormat("sub")); return; }
+    if(key === "l" && e.shiftKey){ stop(() => lineTransform(line => line.startsWith("• ") ? line : "• " + line)); return; }
+    if(key === "l"){ stop(() => applyAlign("left")); return; }
+    if(key === "e"){ stop(() => applyAlign("center")); return; }
+    if(key === "r"){ stop(() => applyAlign("right")); return; }
+    if(key === "j"){ stop(() => applyAlign("justify")); return; }
+    if(key === "a" && e.shiftKey){ stop(() => applyFormat("caps")); return; }
+    if(key === "c" && e.shiftKey){ stop(copyFormat); return; }
+    if(key === "v" && e.shiftKey){ stop(pasteFormat); return; }
+    if(key === "m" && e.shiftKey){ stop(() => lineTransform(line => line.replace(/^(\t| {1,4})/,""))); return; }
+    if(key === "m"){ stop(() => lineTransform(line => "    " + line)); return; }
+    if(key === "d"){ stop(focusFont); return; }
+    if(key === "k"){
+      stop(() => {
+        const url = prompt("Link එකේ URL එක දාන්න:", "https://");
+        if(url) insertText(url);
+      });
+      return;
+    }
+    if(key === "q"){ stop(() => { applyAlign("left"); clearFormatting(); }); return; }
+    if(key === " " && e.shiftKey){ stop(() => insertText("\u00a0")); return; }
+    if(key === " "){ stop(clearFormatting); return; }
+    if(key === "enter"){ stop(() => insertText("\n")); return; }
+    if(e.code === "BracketRight" || key === "]"){ stop(() => changeSize(1)); return; }
+    if(e.code === "BracketLeft" || key === "["){ stop(() => changeSize(-1)); return; }
+    if(e.shiftKey && (key === ">" || e.code === "Period")){ stop(() => changeSize(1)); return; }
+    if(e.shiftKey && (key === "<" || e.code === "Comma")){ stop(() => changeSize(-1)); return; }
+    if(key === "+" || key === "=" || e.code === "NumpadAdd"){
+      stop(() => { state.globalSize = Math.min(130,(state.globalSize||100)+5); renderPreview(); autosave(); if(typeof syncSettings==="function") syncSettings(); });
+      return;
+    }
+    if(key === "-" || e.code === "Minus" || e.code === "NumpadSubtract"){
+      stop(() => { state.globalSize = Math.max(70,(state.globalSize||100)-5); renderPreview(); autosave(); if(typeof syncSettings==="function") syncSettings(); });
+      return;
+    }
+    if(key === "0"){ stop(() => { state.globalSize = 100; renderPreview(); autosave(); if(typeof syncSettings==="function") syncSettings(); fitPreview(); }); return; }
+    if(key === "home" && !activeField() && !activeEditable()){ stop(() => window.scrollTo({top:0,behavior:"smooth"})); return; }
+    if(key === "end" && !activeField() && !activeEditable()){ stop(() => window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"})); return; }
+    /* Ctrl+A/C/X/V, Ctrl+arrows, Ctrl+Backspace/Delete, Tab and Shift+Tab stay native,
+       exactly as in Word and the computer. */
   });
 })();
 
