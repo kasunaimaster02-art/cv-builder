@@ -812,6 +812,15 @@ table.personal.p-right{margin-left:auto;width:auto}
 .head-quick button{border:1px solid #cbd5e1;background:#f8fafc;border-radius:8px;min-width:32px;height:32px;cursor:pointer;font-size:14px}
 .head-quick button.on{background:#0878c9;color:#fff;border-color:#0878c9}
 
+#selToolbar{position:fixed;z-index:200;display:flex;gap:4px;align-items:center;background:#0b2a4a;padding:6px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+#selToolbar[hidden]{display:none}
+#selToolbar input[type=color]{width:36px;height:36px;border:none;background:none;padding:0;cursor:pointer}
+#selToolbar select{height:38px;border:none;border-radius:9px;font-size:14px;max-width:110px}
+#selToolbar button{min-width:38px;height:38px;border:none;border-radius:9px;background:#fff;font-size:15px;cursor:pointer}
+.cv-h[contenteditable]{outline:none;cursor:text}
+.cv-h[contenteditable]:focus{outline:2px dashed #0878c9;outline-offset:2px}
+@media print{#selToolbar{display:none!important}.cv-h[contenteditable]{outline:none!important}}
+
 footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 16px 30px;line-height:1.7}
 
 @media screen and (max-width:980px){
@@ -1226,6 +1235,15 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
   ඔබ පුරවන විස්තර යන්නේ ඔබේ browser එකේ local storage එකට විතරයි.
 </footer>
 
+<div id="selToolbar" hidden>
+  <select id="selFont" title="Font එක"><option value="">Font</option><option>Times New Roman</option><option>Georgia</option><option>Playfair Display</option><option>Merriweather</option><option>Lora</option><option>Poppins</option><option>Roboto</option><option>Open Sans</option><option>Montserrat</option><option>Oswald</option><option>Raleway</option></select>
+  <input type="color" id="selColor" value="#ff0000" title="පාට">
+  <button type="button" data-sel="bold"><b>B</b></button>
+  <button type="button" data-sel="italic"><i>I</i></button>
+  <button type="button" data-sel="underline"><u>U</u></button>
+  <button type="button" data-sel="bigger">A+</button>
+  <button type="button" data-sel="smaller">A-</button>
+</div>
 <script>
 "use strict";
 const $ = (s, r=document) => r.querySelector(s);
@@ -1416,7 +1434,7 @@ function sampleState(){
     lineHeight:1.45, letterSpacing:0, globalSize:100, pageMargin:13, secGap:11, headSize:100, headColor:"",
     hiddenSecs:{}, secOrder:["personal","education","ol","al","experience","references","declaration","custom"],
     customSecs:[{title:"",body:""}], bullet:"disc", sidebarW:62, photoShape:"", bgColor:"", bgPattern:"none",
-    qrText:"", asideHeadColor:"", asideTextColor:"", personalAlign:"left", fmt:{}, elStyles:{}, headerBg:"", headerGrad:false, sidebarBg:"", pageBorderColor:"", pageBorderWidth:0, pageBorderRadius:0, headLineStyle:"", headLineWidth:2, headLineColor:"", photoShadow:false, nameLine:false, nameShadow:false, headNames:{}, tableHeadColor:"", dateLabel:"", signLabel:"", sidebarSide:"left", photoAlign:"", divider:false, footerText:"", favs:[], coverTo:"", coverRole:"", coverBody:"", dateFmt:"iso", tableStyle:"", rowPad:4,
+    qrText:"", asideHeadColor:"", asideTextColor:"", personalAlign:"left", fmt:{}, elStyles:{}, headerBg:"", headerGrad:false, sidebarBg:"", pageBorderColor:"", pageBorderWidth:0, pageBorderRadius:0, headLineStyle:"", headLineWidth:2, headLineColor:"", photoShadow:false, nameLine:false, nameShadow:false, headNames:{}, headHtml:{}, tableHeadColor:"", dateLabel:"", signLabel:"", sidebarSide:"left", photoAlign:"", divider:false, footerText:"", favs:[], coverTo:"", coverRole:"", coverBody:"", dateFmt:"iso", tableStyle:"", rowPad:4,
     name:"Nimal Perera", title:"Administrative & Accounts Executive",
     objective:"Dedicated and detail-oriented professional with 4+ years of experience in office administration, customer relations, and computerized accounting systems. Strong communication skills in Sinhala and English.",
     phone:"+94 7X XXX XXXX", email:"yourname@example.com", address:"Kadawatha, Sri Lanka",
@@ -1504,7 +1522,7 @@ window.singlishToSinhala = singlishToSinhala;
 /* ============ CV section builders ============ */
 function sec(title, inner, cls, key){
   if(key && state.hiddenSecs && state.hiddenSecs[key]) return "";
-  return inner ? `<div class="cv-sec ${cls||""}"><h3 class="cv-h${key?" cv-h-"+key:""}">${esc(title)}</h3><div class="cv-sec-body${key?" cv-body-"+key:""}">${inner}</div></div>` : "";
+  return inner ? `<div class="cv-sec ${cls||""}"><h3 class="cv-h${key?" cv-h-"+key:""}" ${key?`contenteditable="true" data-head-edit="${key}" title="අකුරු select කරලා පාට/Bold හදන්න"`:""}>${(key && state.headHtml && state.headHtml[key]) || esc(title)}</h3><div class="cv-sec-body${key?" cv-body-"+key:""}">${inner}</div></div>` : "";
 }
 function customSecsHtml(){
   return (state.customSecs||[]).filter(c=>c.title||c.body).map(c =>
@@ -2233,7 +2251,8 @@ $("#coverDownload").addEventListener("click", () => {
     <p>${esc(body)}</p>
     <p>Yours faithfully,</p>
     ${state.signature ? `<p><img src="${state.signature}" style="height:16mm"></p>` : "<p><br></p>"}
-    <p>${esc(state.signName || state.name)}</p></body></html>`;
+    <p>${esc(state.signName || state.name)}</p>
+</body></html>`;
   const blob = new Blob(["\ufeff" + html], {type:"application/msword"});
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob); a.download = "cover-letter.doc"; a.click();
@@ -2949,7 +2968,58 @@ $$("[data-head-quick]").forEach(wrap => {
   wrap.querySelector('[data-hq="smaller"]').addEventListener("click", () => { const st=get(); st.size=Math.max(70,(st.size||100)-10); applyElStyles(); autosave(); });
 });
 
+
+/* select heading text in preview -> format only the selection */
+(function(){
+  const bar = $("#selToolbar");
+  let currentHead = null;
+  function saveHead(){
+    if(!currentHead) return;
+    state.headHtml = state.headHtml || {};
+    state.headHtml[currentHead.dataset.headEdit] = currentHead.innerHTML;
+    autosave();
+  }
+  document.addEventListener("selectionchange", () => {
+    const sel = window.getSelection();
+    if(!sel || sel.isCollapsed || !sel.rangeCount){ bar.hidden = true; return; }
+    const node = sel.anchorNode;
+    const head = node && (node.nodeType === 1 ? node : node.parentElement)?.closest?.("[data-head-edit]");
+    if(!head){ bar.hidden = true; return; }
+    currentHead = head;
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    bar.hidden = false;
+    bar.style.left = Math.max(8, Math.min(window.innerWidth - 260, rect.left)) + "px";
+    bar.style.top = Math.max(8, rect.top - 56) + "px";
+  });
+  bar.addEventListener("mousedown", e => e.preventDefault());
+  $("#selFont").addEventListener("change", e => {
+    if(e.target.value) document.execCommand("fontName", false, e.target.value);
+    saveHead();
+  });
+  $("#selColor").addEventListener("input", e => {
+    document.execCommand("foreColor", false, e.target.value); saveHead();
+  });
+  bar.querySelectorAll("[data-sel]").forEach(btn => btn.addEventListener("click", () => {
+    const cmd = btn.dataset.sel;
+    if(cmd === "bigger" || cmd === "smaller"){
+      const sel = window.getSelection();
+      if(sel.rangeCount){
+        const span = document.createElement("span");
+        span.style.fontSize = cmd === "bigger" ? "1.25em" : "0.8em";
+        try{ sel.getRangeAt(0).surroundContents(span); }catch(e){ document.execCommand("fontSize", false, cmd === "bigger" ? "5" : "2"); }
+      }
+    } else {
+      document.execCommand(cmd, false, null);
+    }
+    saveHead();
+  }));
+  document.addEventListener("input", e => {
+    if(e.target.matches && e.target.matches("[data-head-edit]")){ currentHead = e.target; saveHead(); }
+  });
+})();
+
 refreshAll();
 </script>
+
 </body>
 </html>
