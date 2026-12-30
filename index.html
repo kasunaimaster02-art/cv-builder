@@ -712,7 +712,9 @@ table.personal td.k{width:38%;font-weight:700;color:#475569}
 
 .cv-page.aside-head-colour .cv-aside .cv-sec h3{color:var(--aside-head)}
 .cv-page.aside-text-colour .cv-aside{color:var(--aside-text)}
-table.personal td.k{width:1%;white-space:nowrap;padding-right:2mm}
+table.personal{width:auto;table-layout:auto}
+table.personal td.k{width:1%;white-space:nowrap;padding-right:1.2mm}
+table.personal.p-left{margin-right:auto}
 table.personal td.v{padding-left:0}
 table.personal.p-center{margin:0 auto;width:auto}
 table.personal.p-right{margin-left:auto;width:auto}
@@ -1435,7 +1437,7 @@ function personalHtml(){
   ].filter(([,v]) => v);
   if(rows.length < 2) return "";
   return sec(L("Personal Details","පෞද්ගලික විස්තර","தனிப்பட்ட விவரங்கள்"),
-    `<table class="personal p-${state.personalAlign||"left"}">${rows.map(([k,v])=>`<tr><td class="k">${esc(k)} :</td><td class="v">${esc(v)}</td></tr>`).join("")}</table>`, "", "personal");
+    `<table class="personal p-${state.personalAlign||"left"}">${rows.map(([k,v])=>`<tr><td class="k">${esc(k)}:</td><td class="v">${esc(v)}</td></tr>`).join("")}</table>`, "", "personal");
 }
 function educationHtml(){
   const items = state.education.filter(e => e.place || e.qual).map(e => `
