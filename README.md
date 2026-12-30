@@ -60,3 +60,5 @@ GitHub Pages වල නොමිලේ host කරන්න පුළුවන�
 
 ## Install as an app (PWA)
 Open the live site in Chrome/Edge and tap **⬇ App එක Install කරන්න** (or browser menu → Install app / Add to Home screen). Works offline after the first visit. UI adapts to phone and desktop.
+
+- Mobile app style on phones: bottom navigation (Details, Templates, Design, Preview, Download), template search, design/download sheets and preview zoom. Desktop layout is unchanged.
