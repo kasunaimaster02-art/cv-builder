@@ -741,6 +741,27 @@ table.personal.p-right{margin-left:auto;width:auto}
 .topic-toggle input{width:20px;height:20px;accent-color:#0878c9;margin:0}
 .topic-toggle:has(input:not(:checked)){background:#f1f5f9;border-color:#94a3b8;color:#64748b}
 
+/* super-system extras */
+.cv-page.has-header-bg .cv-header{background:var(--header-bg);padding:8mm 10mm;border-radius:3mm}
+.cv-page.has-header-grad .cv-header{background:linear-gradient(100deg,var(--header-bg),var(--accent));padding:8mm 10mm;border-radius:3mm}
+.cv-page.has-sidebar-bg .cv-aside{background:var(--sidebar-bg)}
+.cv-page.has-page-border{border:var(--page-border-w) solid var(--page-border-c);border-radius:var(--page-border-r)}
+.cv-page.has-head-line .cv-sec h3{border-bottom:var(--head-line-w) var(--head-line-style) var(--head-line-c);padding-bottom:1.2mm}
+.cv-page.photo-shadow .cv-photo{box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.cv-page.name-shadow .cv-name{text-shadow:2px 2px 4px rgba(0,0,0,.25)}
+.cv-page.name-line .cv-name{border-bottom:3px solid var(--accent);padding-bottom:2mm;display:inline-block}
+.cv-page.has-table-head .cv-table th{background:var(--table-head-c);color:#fff}
+.cv-page.sidebar-right .cv-cols{flex-direction:row-reverse}
+.cv-page.photo-align-center .cv-photo-wrap,.cv-page.photo-align-center .cv-aside .cv-photo{margin-left:auto;margin-right:auto;display:block}
+.cv-page.photo-align-right .cv-photo-wrap{margin-left:auto}
+.cv-page.sec-divider .cv-sec{border-bottom:1px solid #cbd5e1;padding-bottom:3mm}
+.cv-footer{margin-top:8mm;text-align:center;font-size:8pt;color:#94a3b8;border-top:1px solid #e2e8f0;padding-top:2mm}
+.tpl-fav{position:absolute;top:4px;right:4px;z-index:2;background:rgba(255,255,255,.9);border:none;border-radius:50%;width:30px;height:30px;font-size:16px;cursor:pointer}
+.tpl-btn{position:relative}
+
+.cv-page.photo-hexagon .cv-photo{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);border:none}
+.cv-page.photo-diamond .cv-photo{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border:none}
+
 footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 16px 30px;line-height:1.7}
 
 @media screen and (max-width:980px){
@@ -1087,6 +1108,37 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
         <label class="mini" style="cursor:pointer">⬆ Backup upload<input type="file" id="backupImport" accept=".json" hidden></label>
         <label class="mini" style="cursor:pointer">⬆ Word (.docx) upload<input type="file" id="docxImport" accept=".docx" hidden></label>
       </div>
+      <h4 style="margin:16px 0 6px">✨ තවත් design options</h4>
+      <div class="grid2">
+        <div><label>Header පසුබිම් පාට</label><input type="color" id="setHeaderBg" value="#0878c9"></div>
+        <div><label>Header gradient</label><select id="setHeaderGrad"><option value="">නෑ</option><option value="1">ඔව්</option></select></div>
+        <div><label>Sidebar පසුබිම් පාට</label><input type="color" id="setSidebarBg" value="#0878c9"></div>
+        <div><label>Sidebar පැත්ත</label><select id="setSidebarSide"><option value="left">වම</option><option value="right">දකුණ</option></select></div>
+        <div><label>පිටුව border පාට</label><input type="color" id="setPageBorderColor" value="#0878c9"></div>
+        <div><label>Border ඝනකම (px) <span id="pbwVal">0</span></label><input type="range" id="setPageBorderWidth" min="0" max="8" step="1" value="0"></div>
+        <div><label>Border rounded (px) <span id="pbrVal">0</span></label><input type="range" id="setPageBorderRadius" min="0" max="24" step="2" value="0"></div>
+        <div><label>Heading ඉර style</label><select id="setHeadLineStyle"><option value="">Default</option><option value="solid">Solid</option><option value="dotted">Dotted</option><option value="dashed">Dashed</option><option value="double">Double</option></select></div>
+        <div><label>Heading ඉර පාට</label><input type="color" id="setHeadLineColor" value="#0878c9"></div>
+        <div><label>Heading ඉර ඝනකම (px) <span id="hlwVal">2</span></label><input type="range" id="setHeadLineWidth" min="1" max="6" step="1" value="2"></div>
+        <div><label>Table heading පාට</label><input type="color" id="setTableHeadColor" value="#0878c9"></div>
+        <div><label>Photo align</label><select id="setPhotoAlign"><option value="">Default</option><option value="center">මැද</option><option value="right">දකුණ</option></select></div>
+        <div><label>Photo shadow</label><select id="setPhotoShadow"><option value="">නෑ</option><option value="1">ඔව්</option></select></div>
+        <div><label>නම යට ඉර</label><select id="setNameLine"><option value="">නෑ</option><option value="1">ඔව්</option></select></div>
+        <div><label>නම shadow</label><select id="setNameShadow"><option value="">නෑ</option><option value="1">ඔව්</option></select></div>
+        <div><label>Section අතර ඉර</label><select id="setDivider"><option value="">නෑ</option><option value="1">ඔව්</option></select></div>
+        <div><label>Date label එක</label><input id="setDateLabel" placeholder="Date"></div>
+        <div><label>Signature label එක</label><input id="setSignLabel" placeholder="Signature"></div>
+        <div><label>Footer text එක</label><input id="setFooterText" placeholder="උදා: Thank you"></div>
+      </div>
+      <h4 style="margin:16px 0 6px">✏️ Heading නම් වෙනස් කරන්න</h4>
+      <div class="grid2" id="headNameGrid"></div>
+      <div class="preset-row">
+        <button class="mini" id="btnAutoFit" type="button">📄 1 පිටුවට auto-fit</button>
+        <button class="mini" id="btnSpell" type="button">🔤 Spelling check</button>
+        <button class="mini" id="btnHistorySave" type="button">🕘 History එකට save කරන්න</button>
+      </div>
+      <div id="spellOut" class="hint"></div>
+      <div id="historyList" class="hint"></div>
       <label>Cover letter</label>
       <input id="coverTo" placeholder="යවන කෙනා / ආයතනය">
       <input id="coverRole" placeholder="අයදුම් කරන රැකියාව">
@@ -1314,7 +1366,7 @@ function sampleState(){
     lineHeight:1.45, letterSpacing:0, globalSize:100, pageMargin:13, secGap:11, headSize:100, headColor:"",
     hiddenSecs:{}, secOrder:["personal","education","ol","al","experience","references","declaration","custom"],
     customSecs:[{title:"",body:""}], bullet:"disc", sidebarW:62, photoShape:"", bgColor:"", bgPattern:"none",
-    qrText:"", asideHeadColor:"", asideTextColor:"", personalAlign:"left", fmt:{}, elStyles:{}, coverTo:"", coverRole:"", coverBody:"", dateFmt:"iso", tableStyle:"", rowPad:4,
+    qrText:"", asideHeadColor:"", asideTextColor:"", personalAlign:"left", fmt:{}, elStyles:{}, headerBg:"", headerGrad:false, sidebarBg:"", pageBorderColor:"", pageBorderWidth:0, pageBorderRadius:0, headLineStyle:"", headLineWidth:2, headLineColor:"", photoShadow:false, nameLine:false, nameShadow:false, headNames:{}, tableHeadColor:"", dateLabel:"", signLabel:"", sidebarSide:"left", photoAlign:"", divider:false, footerText:"", favs:[], coverTo:"", coverRole:"", coverBody:"", dateFmt:"iso", tableStyle:"", rowPad:4,
     name:"Nimal Perera", title:"Administrative & Accounts Executive",
     objective:"Dedicated and detail-oriented professional with 4+ years of experience in office administration, customer relations, and computerized accounting systems. Strong communication skills in Sinhala and English.",
     phone:"+94 7X XXX XXXX", email:"yourname@example.com", address:"Kadawatha, Sri Lanka",
@@ -1417,7 +1469,7 @@ function mainSecs(ol, al, skipPersonal){
   const map = {personal:personalHtml, education:educationHtml, ol:()=>ol, al:()=>al,
     experience:experienceHtml, references:referencesHtml, declaration:declarationHtml, custom:customSecsHtml};
   const order = (state.secOrder && state.secOrder.length) ? state.secOrder : Object.keys(map);
-  return order.filter(k => !(skipPersonal && k==="personal")).map(k => map[k] ? map[k]() : "").join("") + qrHtml();
+  return order.filter(k => !(skipPersonal && k==="personal")).map(k => map[k] ? map[k]() : "").join("") + qrHtml() + (state.footerText ? `<div class="cv-footer">${esc(state.footerText)}</div>` : "");
 }
 function photoHtml(){
   if(state.showPhoto === false) return "";
@@ -1425,12 +1477,13 @@ function photoHtml(){
     ? `<img class="cv-photo" src="${state.photo}" alt="Photo">`
     : `<div class="cv-photo-empty">No Photo</div>`;
 }
+function HN(key,def){ return (state.headNames && state.headNames[key]) || def; }
 function L(en,si,ta){ return state.cvLang === "si" ? si : state.cvLang === "ta" && ta ? ta : en; }
-function objectiveHtml(){ return sec(L("Objective","අරමුණ","நோக்கம்"), state.objective ? `<p>${escF("objective",state.objective)}</p>` : "", "", "objective"); }
+function objectiveHtml(){ return sec(HN("objective",L("Objective","අරමුණ","நோக்கம்")), state.objective ? `<p>${escF("objective",state.objective)}</p>` : "", "", "objective"); }
 function contactHtml(){
   const rows = [["Phone",state.phone],["Address",state.address],["Email",state.email]]
     .filter(([,v]) => v).map(([k,v]) => `<div class="contact-line"><b>${k}</b>${esc(v)}</div>`).join("");
-  return sec(L("Contact","සම්බන්ධතා විස්තර","தொடர்பு"), rows, "", "contact");
+  return sec(HN("contact",L("Contact","සම්බන්ධතා විස්තර","தொடர்பு")), rows, "", "contact");
 }
 function contactInline(){
   const parts = [state.phone, state.email, state.address].filter(Boolean).map(esc);
@@ -1438,14 +1491,14 @@ function contactInline(){
 }
 function skillsHtml(){
   const items = lines(state.skills);
-  return sec(L("Skills","හැකියාවන්","திறன்கள்"), items.length ? `<ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : "", "", "skills");
+  return sec(HN("skills",L("Skills","හැකියාවන්","திறன்கள்")), items.length ? `<ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : "", "", "skills");
 }
 function languagesHtml(){
   const rows = state.languages.filter(l => l.name).map(l => {
     const lvl = Math.max(0, Math.min(5, Number(l.level) || 0));
     return `<div class="lang-row"><span>${esc(l.name)}</span><span class="dots">${"●".repeat(lvl)}${"○".repeat(5-lvl)}</span></div>`;
   }).join("");
-  return sec(L("Languages","භාෂා","மொழிகள்"), rows, "", "languages");
+  return sec(HN("languages",L("Languages","භාෂා","மொழிகள்")), rows, "", "languages");
 }
 function personalHtml(){
   if(!state.showPersonal) return "";
@@ -1455,14 +1508,14 @@ function personalHtml(){
     [L("Civil Status","විවාහක අවිවාහක බව"), state.civil], [L("Nationality","ජාතිකත්වය"), state.nationality], [L("Religion","ආගම"), state.religion],
   ].filter(([,v]) => v);
   if(rows.length < 2) return "";
-  return sec(L("Personal Details","පෞද්ගලික විස්තර","தனிப்பட்ட விவரங்கள்"),
+  return sec(HN("personal",L("Personal Details","පෞද්ගලික විස්තර","தனிப்பட்ட விவரங்கள்")),
     `<table class="personal p-${state.personalAlign||"left"}">${rows.map(([k,v])=>`<tr><td class="k">${esc(k)}<span class="colon">:</span></td><td class="v">${esc(v)}</td></tr>`).join("")}</table>`, "", "personal");
 }
 function educationHtml(){
   const items = state.education.filter(e => e.place || e.qual).map(e => `
     <div class="cv-item"><div class="head"><span>${esc(e.place)}</span><span>${esc(e.year)}</span></div>
     ${e.qual ? `<div class="sub">${esc(e.qual)}</div>` : ""}</div>`).join("");
-  return sec(L("Education","අධ්‍යාපනය","கல்வி"), items, "", "education");
+  return sec(HN("education",L("Education","අධ්‍යාපනය","கல்வி")), items, "", "education");
 }
 function resultTable(title, year, extra, indexNo, rows){
   const clean = rows.filter(r => r.subject);
@@ -1491,13 +1544,13 @@ function experienceHtml(){
       <div class="head"><span>${esc(e.role)}${e.company ? " — " + esc(e.company) : ""}</span><span>${esc(e.period)}</span></div>
       ${e.desc ? `<div class="desc">${esc(e.desc)}</div>` : ""}
     </div>`).join("");
-  return sec(L("Working Experience","රැකියා පළපුරුද්ද","பணி அனுபவம்"), items, "", "experience");
+  return sec(HN("experience",L("Working Experience","රැකියා පළපුරුද්ද","பணி அனுபவம்")), items, "", "experience");
 }
 function referencesHtml(){
   const items = state.references.filter(r => r.name).map(r => `
     <div class="cv-item"><div class="head"><span>${esc(r.name)}</span></div>
     ${r.role ? `<div class="sub">${esc(r.role)}</div>` : ""}${r.phone ? `<div>${esc(r.phone)}</div>` : ""}</div>`).join("");
-  return sec(L("Reference","නිර්දේශ","பரிந்துரை"), `<div class="ref-grid">${items}</div>`, "", "references");
+  return sec(HN("references",L("Reference","නිර්දේශ","பரிந்துரை")), `<div class="ref-grid">${items}</div>`, "", "references");
 }
 function fmtDate(d){
   if(!d) return "";
@@ -1512,15 +1565,15 @@ function fmtDate(d){
 }
 function declarationHtml(){
   if(!state.declaration && !state.declDate && !state.signature && !state.signName) return "";
-  const signName = state.signName || L("Signature","අත්සන");
+  const signName = state.signName || state.signLabel || L("Signature","අත්සන");
   const lineMm = Math.min(72, Math.max(40, signName.length * 2.6));
   const sign = `<span class="sign-box" style="width:${lineMm}mm">${state.signature
       ? `<img class="sign-img" src="${state.signature}" alt="Signature">`
       : `<span class="sign-space"></span>`}
     <span class="sign-line" style="width:${lineMm}mm">${esc(signName)}</span></span>`;
-  return sec(L("Declaration","ප්‍රකාශය","அறிக்கை"), `
+  return sec(HN("declaration",L("Declaration","ප්‍රකාශය","அறிக்கை")), `
     ${state.declaration ? `<p class="decl">${esc(state.declaration)}</p>` : ""}
-    <div class="sign-row" title="ඇදලා තැන මාරු කරන්න" style="transform:translate(${state.signX||0}px,${state.signY||0}px)"><span class="date-box"><span class="sign-space"></span><span class="date-line">${state.declDate ? esc(fmtDate(state.declDate)) : L("Date","දිනය","தேதி")}</span></span>${sign}</div>`, "decl-sec", "declaration");
+    <div class="sign-row" title="ඇදලා තැන මාරු කරන්න" style="transform:translate(${state.signX||0}px,${state.signY||0}px)"><span class="date-box"><span class="sign-space"></span><span class="date-line">${state.declDate ? esc(fmtDate(state.declDate)) : esc(state.dateLabel || L("Date","දිනය","தேதி"))}</span></span>${sign}</div>`, "decl-sec", "declaration");
 }
 function nameHtml(){
   return `<h2 class="cv-name el-name">${escF("name",state.name || "Your Name")}</h2>` +
@@ -1595,7 +1648,7 @@ function renderPreview(){
   page.innerHTML = buildCvHtml(tpl);
   $("#previewTitle").textContent = "A4 LIVE PREVIEW — " + tpl.name.toUpperCase();
   requestAnimationFrame(fitPreview);
-  refreshOverlay(); applyFont(); applyPhotoStyle(); applyLayoutStyle(); applyElStyles();
+  refreshOverlay(); applyFont(); applyPhotoStyle(); applyLayoutStyle(); applyElStyles(); applyExtras();
   clearTimeout(miniTimer);
   miniTimer = setTimeout(refreshMinis, 900);
 }
@@ -2176,9 +2229,12 @@ function renderTplGrid(){
   const cats = ["All", ...new Set(TEMPLATES.map(t => t.cat))];
   $("#tplFilters").innerHTML = cats.map(c =>
     `<button type="button" class="tpl-filter ${c === tplFilter ? "active" : ""}" data-tpl-filter="${esc(c)}">${esc(c)}</button>`).join("");
-  $("#tplGrid").innerHTML = TEMPLATES.filter(t => tplFilter === "All" || t.cat === tplFilter).map(t => `
+  const favs = state.favs || [];
+  $("#tplGrid").innerHTML = TEMPLATES.filter(t => tplFilter === "All" || t.cat === tplFilter)
+    .slice().sort((a,b)=>(favs.includes(b.id)?1:0)-(favs.includes(a.id)?1:0)).map(t => `
     <button type="button" class="tpl-btn ${t.id === state.template ? "active" : ""}" data-tpl="${t.id}" title="${esc(t.name)}">
       <span class="tpl-thumb"><span class="tpl-mini cv-page tpl-${t.id}${t.mods ? " gen " + t.mods : ""}" data-mini="${t.id}" style="--accent:${t.id === state.template ? state.color : t.color}"></span></span>
+      <span class="tpl-fav" data-fav="${t.id}" title="Favourite">${(state.favs||[]).includes(t.id) ? "★" : "☆"}</span>
       <span class="tpl-name">${esc(t.name)}</span><br><span class="tpl-cat">${esc(t.cat)}</span>
     </button>`).join("");
   requestAnimationFrame(() => { fitMinis(); observeMinis(); });
@@ -2212,7 +2268,7 @@ function applyColor(c){
   $("#customColor").value = c;
   renderSwatches(); renderPreview(); refreshMinis(); autosave();
 }
-function refreshAll(){ renderStaticFields(); renderLists(); renderPreview(); if(typeof syncSettings==="function") syncSettings(); }
+function refreshAll(){ renderStaticFields(); renderLists(); renderPreview(); if(typeof syncSettings==="function") syncSettings(); if(typeof renderHeadNames==="function") renderHeadNames(); if(typeof renderHistory==="function") renderHistory(); if(typeof syncTopicToggles==="function") syncTopicToggles(); }
 function autosave(){
   try{ localStorage.setItem("cvBuilderDraftV1", JSON.stringify(state)); }catch(e){/* photo too big etc. */}
   if(typeof pushUndo === "function") pushUndo();
@@ -2718,6 +2774,116 @@ $$("[data-topic-toggle]").forEach(cb => cb.addEventListener("change", () => {
   state.hiddenSecs[cb.dataset.topicToggle] = !cb.checked;
   renderPreview(); autosave(); if(typeof renderSecControls==="function") renderSecControls();
 }));
+
+
+/* super-system extras wiring */
+const EXTRA_MAP = [
+ ["#setHeaderBg","headerBg",String],["#setSidebarBg","sidebarBg",String],
+ ["#setPageBorderColor","pageBorderColor",String],["#setHeadLineColor","headLineColor",String],
+ ["#setTableHeadColor","tableHeadColor",String],
+ ["#setPageBorderWidth","pageBorderWidth",Number],["#setPageBorderRadius","pageBorderRadius",Number],
+ ["#setHeadLineWidth","headLineWidth",Number],
+ ["#setHeadLineStyle","headLineStyle",String],["#setSidebarSide","sidebarSide",String],
+ ["#setPhotoAlign","photoAlign",String],["#setDateLabel","dateLabel",String],
+ ["#setSignLabel","signLabel",String],["#setFooterText","footerText",String],
+];
+EXTRA_MAP.forEach(([sel,key,conv]) => { const n=$(sel); if(n) n.addEventListener("input",()=>{
+  state[key]=conv(n.value);
+  $("#pbwVal").textContent=state.pageBorderWidth||0; $("#pbrVal").textContent=state.pageBorderRadius||0; $("#hlwVal").textContent=state.headLineWidth||2;
+  renderPreview(); autosave(); }); });
+[["#setHeaderGrad","headerGrad"],["#setPhotoShadow","photoShadow"],["#setNameLine","nameLine"],
+ ["#setNameShadow","nameShadow"],["#setDivider","divider"]].forEach(([sel,key])=>{
+  const n=$(sel); if(n) n.addEventListener("input",()=>{ state[key]=n.value==="1"; renderPreview(); autosave(); }); });
+function applyExtras(){
+  $$(".cv-page").forEach(pg=>{
+    pg.classList.toggle("has-header-bg", !!state.headerBg && !state.headerGrad);
+    pg.classList.toggle("has-header-grad", !!state.headerBg && !!state.headerGrad);
+    if(state.headerBg) pg.style.setProperty("--header-bg", state.headerBg);
+    pg.classList.toggle("has-sidebar-bg", !!state.sidebarBg);
+    if(state.sidebarBg) pg.style.setProperty("--sidebar-bg", state.sidebarBg);
+    pg.classList.toggle("has-page-border", (state.pageBorderWidth||0)>0);
+    pg.style.setProperty("--page-border-w",(state.pageBorderWidth||0)+"px");
+    pg.style.setProperty("--page-border-c", state.pageBorderColor||"#0878c9");
+    pg.style.setProperty("--page-border-r",(state.pageBorderRadius||0)+"px");
+    pg.classList.toggle("has-head-line", !!state.headLineStyle);
+    pg.style.setProperty("--head-line-style", state.headLineStyle||"solid");
+    pg.style.setProperty("--head-line-w",(state.headLineWidth||2)+"px");
+    pg.style.setProperty("--head-line-c", state.headLineColor||state.color);
+    pg.classList.toggle("has-table-head", !!state.tableHeadColor);
+    if(state.tableHeadColor) pg.style.setProperty("--table-head-c", state.tableHeadColor);
+    pg.classList.toggle("photo-shadow", !!state.photoShadow);
+    pg.classList.toggle("name-line", !!state.nameLine);
+    pg.classList.toggle("name-shadow", !!state.nameShadow);
+    pg.classList.toggle("sidebar-right", state.sidebarSide==="right");
+    pg.classList.toggle("photo-align-center", state.photoAlign==="center");
+    pg.classList.toggle("photo-align-right", state.photoAlign==="right");
+    pg.classList.toggle("sec-divider", !!state.divider);
+  });
+}
+/* heading rename inputs */
+const HEAD_KEYS=[["objective","Objective"],["contact","Contact"],["skills","Skills"],["languages","Languages"],
+ ["personal","Personal Details"],["education","Education"],["experience","Working Experience"],
+ ["references","Reference"],["declaration","Declaration"]];
+function renderHeadNames(){
+  const g=$("#headNameGrid"); if(!g) return;
+  g.innerHTML=HEAD_KEYS.map(([k,label])=>`<div><label>${label}</label><input data-head-name="${k}" value="${esc((state.headNames||{})[k]||"")}" placeholder="${label}"></div>`).join("");
+  g.querySelectorAll("[data-head-name]").forEach(inp=>inp.addEventListener("input",()=>{
+    state.headNames=state.headNames||{}; state.headNames[inp.dataset.headName]=inp.value;
+    renderPreview(); autosave();
+  }));
+}
+/* auto-fit to one page */
+$("#btnAutoFit").addEventListener("click",()=>{
+  let scale=state.fontScale||100;
+  const page=$("#cvPage");
+  const target=1122; /* A4 px at 96dpi approx */
+  let guard=0;
+  while(page.scrollHeight>target && scale>70 && guard++<40){
+    scale-=2; state.fontScale=scale; renderPreview();
+  }
+  autosave();
+  toast(page.scrollHeight<=target ? "📄 1 පිටුවට ගැලපුණා ("+scale+"%)" : "තව අඩු කරන්න බෑ — විස්තර අඩු කරන්න");
+});
+/* spelling hints */
+$("#btnSpell").addEventListener("click",()=>{
+  const text=[state.name,state.title,state.objective,state.skills,state.declaration].join(" ");
+  const fixes={recieve:"receive",seperate:"separate",occured:"occurred",experiance:"experience",
+    managment:"management",enviroment:"environment",goverment:"government",knowlege:"knowledge",
+    adress:"address",telphone:"telephone",qualfication:"qualification",certifcate:"certificate"};
+  const found=Object.keys(fixes).filter(w=>new RegExp("\\b"+w+"\\b","i").test(text));
+  $("#spellOut").textContent=found.length
+    ? "⚠️ හදන්න: "+found.map(w=>w+" → "+fixes[w]).join(", ")
+    : "✅ සාමාන්‍ය spelling වැරදි හමු වුණේ නෑ";
+});
+/* history (last 5) */
+function renderHistory(){
+  let hist=[]; try{ hist=JSON.parse(localStorage.getItem("cvHistoryV1")||"[]"); }catch(e){}
+  $("#historyList").innerHTML=hist.length
+    ? "<b>History:</b> "+hist.map((h,i)=>`<button class="mini" data-hist="${i}" type="button">${esc(h.label)}</button>`).join(" ")
+    : "";
+  $$("#historyList [data-hist]").forEach(b=>b.addEventListener("click",()=>{
+    state=Object.assign(sampleState(), JSON.parse(JSON.stringify(hist[+b.dataset.hist].state)));
+    refreshAll(); autosave(); toast("🕘 History එකෙන් load කළා");
+  }));
+}
+$("#btnHistorySave").addEventListener("click",()=>{
+  let hist=[]; try{ hist=JSON.parse(localStorage.getItem("cvHistoryV1")||"[]"); }catch(e){}
+  hist.unshift({label:(stripMarkup(state.name)||"CV")+" "+new Date().toLocaleTimeString(), state:JSON.parse(JSON.stringify(state))});
+  hist=hist.slice(0,5);
+  try{ localStorage.setItem("cvHistoryV1",JSON.stringify(hist)); }catch(e){}
+  renderHistory(); toast("🕘 History එකට save කළා (අන්තිම 5)");
+});
+
+
+document.addEventListener("click", e => {
+  const star = e.target.closest("[data-fav]");
+  if(!star) return;
+  e.preventDefault(); e.stopPropagation();
+  state.favs = state.favs || [];
+  const id = star.dataset.fav;
+  state.favs = state.favs.includes(id) ? state.favs.filter(x=>x!==id) : state.favs.concat(id);
+  renderTplGrid(); autosave();
+}, true);
 
 refreshAll();
 </script>
