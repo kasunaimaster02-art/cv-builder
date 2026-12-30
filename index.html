@@ -723,18 +723,18 @@ table.personal.p-right{margin-left:auto;width:auto}
 .date-line{display:block;border-top:2px dotted currentColor;padding-top:1.5mm}
 
 /* per-element styles */
-.cv-page .el-name{font-family:var(--el-name-font,inherit);color:var(--el-name-color,inherit);text-align:var(--el-name-align,inherit);font-size:calc(var(--el-name-size,100) * 1%)}
+.cv-page .el-name{font-family:var(--el-name-font,inherit);color:var(--el-name-color,inherit);text-align:var(--el-name-align,inherit);font-weight:var(--el-name-weight,inherit);font-style:var(--el-name-style,inherit);text-decoration:var(--el-name-deco,none);zoom:var(--el-name-zoom,1)}
 .cv-page.el-name-hide .cv-name{display:none}
-.cv-page .el-title{font-family:var(--el-title-font,inherit);color:var(--el-title-color,inherit);text-align:var(--el-title-align,inherit)}
+.cv-page .el-title{font-family:var(--el-title-font,inherit);color:var(--el-title-color,inherit);text-align:var(--el-title-align,inherit);font-weight:var(--el-title-weight,inherit);font-style:var(--el-title-style,inherit);text-decoration:var(--el-title-deco,none);zoom:var(--el-title-zoom,1)}
 .cv-page.el-title-hide .cv-title{display:none}
-.cv-page .cv-aside .cv-sec h3{font-family:var(--el-asideHead-font,inherit);text-align:var(--el-asideHead-align,inherit)}
+.cv-page .cv-aside .cv-sec h3{font-family:var(--el-asideHead-font,inherit);text-align:var(--el-asideHead-align,inherit);font-weight:var(--el-asideHead-weight,inherit);font-style:var(--el-asideHead-style,inherit);text-decoration:var(--el-asideHead-deco,none);zoom:var(--el-asideHead-zoom,1)}
 .cv-page.el-asideHead-hide .cv-aside .cv-sec h3{display:none}
-.cv-page .cv-aside{font-family:var(--el-asideText-font,inherit);text-align:var(--el-asideText-align,inherit)}
-.cv-page .cv-main .cv-sec h3,.cv-page .cv-equal .cv-sec h3{font-family:var(--el-secHead-font,inherit);color:var(--el-secHead-color,inherit);text-align:var(--el-secHead-align,inherit)}
+.cv-page .cv-aside{font-family:var(--el-asideText-font,inherit);text-align:var(--el-asideText-align,inherit);font-weight:var(--el-asideText-weight,inherit);font-style:var(--el-asideText-style,inherit);text-decoration:var(--el-asideText-deco,none);zoom:var(--el-asideText-zoom,1)}
+.cv-page .cv-main .cv-sec h3,.cv-page .cv-equal .cv-sec h3{font-family:var(--el-secHead-font,inherit);color:var(--el-secHead-color,inherit);text-align:var(--el-secHead-align,inherit);font-weight:var(--el-secHead-weight,inherit);font-style:var(--el-secHead-style,inherit);text-decoration:var(--el-secHead-deco,none);zoom:var(--el-secHead-zoom,1)}
 .cv-page.el-secHead-hide .cv-main .cv-sec h3,.cv-page.el-secHead-hide .cv-equal .cv-sec h3{display:none}
-.cv-page table.personal td.k{font-family:var(--el-personalLabel-font,inherit);color:var(--el-personalLabel-color,inherit);text-align:var(--el-personalLabel-align,left)}
-.cv-page table.personal td.v{font-family:var(--el-personalValue-font,inherit);color:var(--el-personalValue-color,inherit);text-align:var(--el-personalValue-align,left)}
-.cv-page .cv-main,.cv-page .cv-equal{font-family:var(--el-body-font,inherit);color:var(--el-body-color,inherit);text-align:var(--el-body-align,inherit)}
+.cv-page table.personal td.k{font-family:var(--el-personalLabel-font,inherit);color:var(--el-personalLabel-color,inherit);text-align:var(--el-personalLabel-align,left);font-weight:var(--el-personalLabel-weight,700);font-style:var(--el-personalLabel-style,inherit);text-decoration:var(--el-personalLabel-deco,none);zoom:var(--el-personalLabel-zoom,1)}
+.cv-page table.personal td.v{font-family:var(--el-personalValue-font,inherit);color:var(--el-personalValue-color,inherit);text-align:var(--el-personalValue-align,left);font-weight:var(--el-personalValue-weight,inherit);font-style:var(--el-personalValue-style,inherit);text-decoration:var(--el-personalValue-deco,none);zoom:var(--el-personalValue-zoom,1)}
+.cv-page .cv-main,.cv-page .cv-equal{font-family:var(--el-body-font,inherit);color:var(--el-body-color,inherit);text-align:var(--el-body-align,inherit);font-weight:var(--el-body-weight,inherit);font-style:var(--el-body-style,inherit);text-decoration:var(--el-body-deco,none);zoom:var(--el-body-zoom,1)}
 
 .topic-toggles{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
 .topic-toggle{display:inline-flex;align-items:center;gap:8px;background:#e8f4fd;border:1.5px solid #0878c9;color:#075985;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer}
@@ -1051,6 +1051,11 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
         <div><label>ඒ කොටසේ font එක</label><select id="elFont"><option value="">Default</option><option>Times New Roman</option><option>Georgia</option><option>Playfair Display</option><option>Merriweather</option><option>Lora</option><option>Poppins</option><option>Roboto</option><option>Open Sans</option><option>Montserrat</option><option>Oswald</option><option>Raleway</option></select></div>
         <div><label>ඒ කොටසේ පාට</label><input type="color" id="elColor" value="#111827"></div>
         <div><label>ඒ කොටස align</label><select id="elAlign"><option value="">Default</option><option value="left">වමට</option><option value="center">මැදට (center)</option><option value="right">දකුණට</option></select></div>
+        <div><label>ඒ කොටස Bold / Italic / Underline</label><div style="display:flex;gap:10px;padding-top:8px">
+          <label class="check" style="margin:0"><input type="checkbox" id="elBold"> <b>B</b></label>
+          <label class="check" style="margin:0"><input type="checkbox" id="elItalic"> <i>I</i></label>
+          <label class="check" style="margin:0"><input type="checkbox" id="elUnderline"> <u>U</u></label></div></div>
+        <div><label>ඒ කොටසේ අකුරු ප්‍රමාණය <span id="elSizeVal">100%</span></label><input type="range" id="elSize" min="70" max="160" step="5" value="100"></div>
         <div><label>ඒ කොටස on/off</label><select id="elShow"><option value="show">පෙන්වන්න (on)</option><option value="hide">හංගන්න (off)</option></select></div>
         <div><label>Date format</label><select id="setDateFmt"><option value="iso">2026-12-30</option><option value="dmy">30/12/2026</option><option value="long">30 December 2026</option></select></div>
       </div>
@@ -2662,6 +2667,8 @@ function syncElControls(){
   if(st.color) $("#elColor").value = st.color;
   $("#elAlign").value = st.align || "";
   $("#elShow").value = st.hidden ? "hide" : "show";
+  $("#elBold").checked = !!st.b; $("#elItalic").checked = !!st.i; $("#elUnderline").checked = !!st.u;
+  $("#elSize").value = st.size || 100; $("#elSizeVal").textContent = (st.size || 100) + "%";
 }
 function applyElStyles(){
   $$(".cv-page").forEach(pg => {
@@ -2673,11 +2680,15 @@ function applyElStyles(){
       else pg.style.removeProperty(`--el-${el}-color`);
       if(st.align) pg.style.setProperty(`--el-${el}-align`, st.align);
       else pg.style.removeProperty(`--el-${el}-align`);
+      if(st.b) pg.style.setProperty(`--el-${el}-weight`, "800"); else pg.style.removeProperty(`--el-${el}-weight`);
+      if(st.i) pg.style.setProperty(`--el-${el}-style`, "italic"); else pg.style.removeProperty(`--el-${el}-style`);
+      if(st.u) pg.style.setProperty(`--el-${el}-deco`, "underline"); else pg.style.removeProperty(`--el-${el}-deco`);
+      if(st.size && st.size !== 100) pg.style.setProperty(`--el-${el}-zoom`, st.size/100); else pg.style.removeProperty(`--el-${el}-zoom`);
       pg.classList.toggle(`el-${el}-hide`, !!st.hidden);
     });
   });
 }
-["elPick","elFont","elColor","elAlign","elShow"].forEach(id => {
+["elPick","elFont","elColor","elAlign","elShow","elBold","elItalic","elUnderline","elSize"].forEach(id => {
   const node = document.getElementById(id);
   if(!node) return;
   node.addEventListener("input", () => {
@@ -2689,6 +2700,10 @@ function applyElStyles(){
     if(id === "elColor") st.color = node.value;
     if(id === "elAlign") st.align = node.value;
     if(id === "elShow") st.hidden = node.value === "hide";
+    if(id === "elBold") st.b = node.checked;
+    if(id === "elItalic") st.i = node.checked;
+    if(id === "elUnderline") st.u = node.checked;
+    if(id === "elSize"){ st.size = Number(node.value); $("#elSizeVal").textContent = node.value + "%"; }
     applyElStyles(); autosave();
   });
 });
