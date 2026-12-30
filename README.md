@@ -19,7 +19,10 @@ GitHub Pages වල නොමිලේ host කරන්න පුළුවන�
 - **Colour මාරු කිරීම**: ලෑස්ති colours + ඔබේම colour එක
 - **Photo** එක upload කිරීම (browser එක ඇතුළේ විතරයි)
 - **O/L සහ A/L result tables** — විෂයන් එකතු කරන්න / අයින් කරන්න, ලෑස්ති විෂය sets
-- **A4 PDF** (Save as PDF), **Print**, **Word (.doc) download**
+- **A4 PDF** (Save as PDF), **Print**, **Word (.docx) download**
+- Download කරපු Word (.docx) එක පස්සේ ආපහු upload කළාම, file එක ඇතුළේ
+  mark කරලා තියෙන **template එක auto select වෙලා** විස්තරයි design
+  settings ටිකයි load වෙනවා; ඊට පස්සේ Details විතරක් update කරන්න පුළුවන්
 - **සිංහල typing support**
   - Singlish mode: `kohomada` ගහලා space ගැහුවම → කොහොමද
   - සිංහල අකුරු පුවරුව (on-screen keyboard)
@@ -43,8 +46,11 @@ GitHub Pages වල නොමිලේ host කරන්න පුළුවන�
 - ඒ නිසා පුරවපු විස්තර තියෙන file එකක් repo එකට upload කරන්න එපා.
 - PDF එක ගන්නකොට print window එකේ **Paper: A4, Margins: None,
   Background graphics: ON** කරන්න. එතකොට template එකේ colours හරියට එනවා.
-- Word file එක `.doc` හැඩයෙන් download වෙනවා; Microsoft Word / LibreOffice /
-  Google Docs වලින් open කරලා edit කරන්න පුළුවන්.
+- Word file එක `.docx` හැඩයෙන් download වෙනවා; Microsoft Word / LibreOffice /
+  Google Docs වලින් open කරන්න පුළුවන්. පස්සේ CV එක update කරන්න ඕනි නම්
+  CV Maker එකෙන් download කරපු මුල් `.docx` file එකම site එකට upload කරන්න.
+  වෙන app එකකින් ආපහු save කළොත් file එක ඇතුළේ තියෙන CV Maker marking එක
+  නැති වෙන්න පුළුවන්.
 
 ## Install as an app (PWA)
 Open the live site in Chrome/Edge and tap **⬇ App එක Install කරන්න** (or browser menu → Install app / Add to Home screen). Works offline after the first visit. UI adapts to phone and desktop.

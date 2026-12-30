@@ -32,6 +32,16 @@ label{display:block;font-size:12.5px;font-weight:700;color:#334155;margin:10px 0
 label:first-child{margin-top:0}
 .hint{font-size:12px;color:var(--muted);line-height:1.55;margin:6px 0 0}
 .warn{background:#fff7e6;border:1px solid #f2d492;color:#7a5410;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.55;margin-top:10px}
+.restore-card{margin:12px 0 4px;padding:14px;border:1.5px dashed #60a5fa;border-radius:14px;background:linear-gradient(135deg,#eff6ff,#f0fdf4)}
+.restore-card.dragging{border-color:#16a34a;background:#dcfce7}
+.restore-card h2{font-size:16px;line-height:1.35;margin:0 0 5px}
+.restore-card p{font-size:12.5px;line-height:1.6;color:#475569;margin:0}
+.restore-btn{display:flex;align-items:center;justify-content:center;min-height:48px;margin:11px 0 0;padding:11px 14px;border-radius:11px;background:#1d4ed8;color:#fff;font-size:14px;font-weight:800;text-align:center;cursor:pointer;box-shadow:0 3px 10px rgba(29,78,216,.22)}
+.restore-btn:hover{background:#1e40af}
+.restore-download{width:100%;min-height:46px;margin-top:9px;padding:10px 14px;border:1.5px solid #1d4ed8;border-radius:11px;background:#fff;color:#1d4ed8;font-size:13.5px;font-weight:800}
+.restore-download:hover{background:#dbeafe}
+.restore-status{font-size:12.5px;font-weight:700;line-height:1.55;color:#166534;margin-top:9px}
+.restore-status:empty{display:none}
 
 /* ---------- app bar ---------- */
 .appbar{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,#0b2a4a,#0878c9);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 2px 14px rgba(10,40,80,.25)}
@@ -905,6 +915,14 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
 
 <main class="layout">
   <section class="panel" id="formPanel" aria-label="CV form">
+    <div class="restore-card" id="docxRestoreCard">
+      <h2>♻️ කලින් හදපු CV එක update කරන්න</h2>
+      <p>මේ CV Maker එකෙන් download කරපු <b>Word (.docx)</b> file එක මෙතැනට upload කරන්න. ඒ file එකේ තියෙන <b>template එක, පාට, design settings සහ විස්තර</b> auto load වෙනවා. ඊට පස්සේ Details වලින් විස්තර විතරක් වෙනස් කරලා ආපහු download කරන්න පුළුවන්.</p>
+      <label class="restore-btn" for="docxImportTop">⬆ Word (.docx) upload කරලා CV එක load කරන්න</label>
+      <input type="file" id="docxImportTop" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+      <button class="restore-download" id="btnWordRestore" type="button">⬇ දැන් තියෙන CV එක Word (.docx) download කරන්න</button>
+      <div class="restore-status" id="docxRestoreStatus" aria-live="polite"></div>
+    </div>
     <details open id="secTemplates">
       <summary>1 · Template එක සහ Colour එක (Templates 152ක්)</summary>
       <div class="preset-row" id="tplFilters"></div>
@@ -1168,7 +1186,7 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
       <div class="preset-row">
         <button class="mini" id="backupExport" type="button">⬇ Backup download</button>
         <label class="mini" style="cursor:pointer">⬆ Backup upload<input type="file" id="backupImport" accept=".json" hidden></label>
-        <label class="mini" style="cursor:pointer">⬆ Word (.docx) upload<input type="file" id="docxImport" accept=".docx" hidden></label>
+        <label class="mini" style="cursor:pointer">⬆ Word (.docx) upload — template එක auto select වෙනවා<input type="file" id="docxImport" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden></label>
       </div>
       <h4 style="margin:16px 0 6px">✨ තවත් design options</h4>
       <div class="grid2">
@@ -2728,17 +2746,25 @@ function docxDocumentXml(){
 <w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="900" w:right="1000" w:bottom="900" w:left="1000"/></w:sectPr>
 </w:body></w:document>`;
 }
-$("#btnWord").addEventListener("click", () => {
+function downloadWordDocx(){
+  const tpl = TEMPLATES.find(t => t.id === state.template) || TEMPLATES[0];
+  const exportedAt = new Date().toISOString();
   const stateB64 = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
   const files = [
     {name:"[Content_Types].xml", data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`},
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/><Override PartName="/customXml/itemProps1.xml" ContentType="application/vnd.openxmlformats-officedocument.customXmlProperties+xml"/></Types>`},
     {name:"_rels/.rels", data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`},
     {name:"word/document.xml", data:docxDocumentXml()},
-    {name:"customXml/item1.xml", data:`<?xml version="1.0" encoding="UTF-8"?><cvMakerState>${stateB64}</cvMakerState>`},
+    {name:"word/_rels/document.xml.rels", data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdCvMaker" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/customXml" Target="../customXml/item1.xml"/></Relationships>`},
+    {name:"customXml/item1.xml", data:`<?xml version="1.0" encoding="UTF-8"?><cvMakerState xmlns="urn:cv-maker:restore:v2" app="CV Maker" version="2" template="${xmlEsc(tpl.id)}" templateName="${xmlEsc(tpl.name)}" exportedAt="${exportedAt}">${stateB64}</cvMakerState>`},
+    {name:"customXml/itemProps1.xml", data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ds:datastoreItem ds:itemID="{7B8F2D4E-5A61-4C0F-9D2B-6E8A1F3C5B70}" xmlns:ds="http://schemas.openxmlformats.org/officeDocument/2006/customXml"><ds:schemaRefs><ds:schemaRef ds:uri="urn:cv-maker:restore:v2"/></ds:schemaRefs></ds:datastoreItem>`},
+    {name:"customXml/_rels/item1.xml.rels", data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/customXmlProps" Target="itemProps1.xml"/></Relationships>`},
     {name:"docProps/core.xml", data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${xmlEsc(state.name||"CV")}</dc:title><dc:creator>CV Maker</dc:creator></cp:coreProperties>`},
+<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${xmlEsc(state.name||"CV")}</dc:title><dc:creator>CV Maker</dc:creator><dc:subject>CV Maker restore file</dc:subject><cp:keywords>CV Maker; template=${xmlEsc(tpl.id)}; templateName=${xmlEsc(tpl.name)}</cp:keywords><cp:category>CV Maker Word restore</cp:category><dc:description>Upload this file back to CV Maker to restore the same template, design settings and details for editing.</dc:description></cp:coreProperties>`},
   ];
   const blob = zipStore(files);
   const a = document.createElement("a");
@@ -2746,7 +2772,11 @@ $("#btnWord").addEventListener("click", () => {
   a.download = (stripMarkup(state.name || "CV")).replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-") + "-CV.docx";
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  toast("⬇ Word (.docx) එක download වුණා — Word/LibreOffice/Google Docs වලින් edit කරන්න පුළුවන්");
+  toast(`⬇ Word එක download වුණා — “${tpl.name}” template එක file එක ඇතුළේ mark කරලා තියෙනවා`);
+}
+["btnWord","btnWordRestore"].forEach(id => {
+  const btn = document.getElementById(id);
+  if(btn) btn.addEventListener("click", downloadWordDocx);
 });
 async function unzipEntries(buf){
   const view = new DataView(buf); const out = {};
@@ -2773,23 +2803,134 @@ async function unzipEntries(buf){
   }
   return out;
 }
-$("#docxImport").addEventListener("change", async e => {
-  const f = e.target.files[0]; if(!f) return;
+function isPlainObject(v){ return !!v && typeof v === "object" && !Array.isArray(v); }
+function normalizeImportedState(imported){
+  const base = sampleState();
+  const merged = Object.assign({}, base, imported);
+  const textKeys = ["name","title","objective","phone","email","address","dob","gender","civil","nationality","religion","visa","nic","passport","skills","olYear","olIndex","alYear","alStream","alIndex","declaration","declDate","signName","photo","photoOriginal","signature","font","headColor","bgColor","bgPattern","bullet","photoShape","qrText","asideHeadColor","asideTextColor","personalAlign","headerBg","sidebarBg","pageBorderColor","headLineStyle","headLineColor","tableHeadColor","dateLabel","signLabel","sidebarSide","photoAlign","footerText","coverTo","coverRole","coverBody","dateFmt","tableStyle","signPos"];
+  textKeys.forEach(k => {
+    if(merged[k] === null || merged[k] === undefined) merged[k] = "";
+    else if(typeof merged[k] !== "string") merged[k] = typeof merged[k] === "number" ? String(merged[k]) : "";
+  });
+  const numberKeys = ["signX","signY","photoSize","photoBorder","lineHeight","letterSpacing","globalSize","pageMargin","secGap","headSize","sidebarW","pageBorderWidth","pageBorderRadius","headLineWidth","rowPad"];
+  numberKeys.forEach(k => { if(!Number.isFinite(Number(merged[k]))) merged[k] = base[k]; else merged[k] = Number(merged[k]); });
+  ["hiddenSecs","fmt","elStyles","headNames","headHtml"].forEach(k => {
+    if(!isPlainObject(merged[k])) merged[k] = {};
+  });
+  ["headNames","headHtml"].forEach(k => {
+    Object.keys(merged[k]).forEach(key => { if(typeof merged[k][key] !== "string") delete merged[k][key]; });
+  });
+  const listFields = {
+    languages:["name","level"], education:["place","qual","year"],
+    ol:["subject","grade"], al:["subject","grade"],
+    experience:["role","company","period","desc"],
+    references:["name","role","phone"], customSecs:["title","body"]
+  };
+  Object.entries(listFields).forEach(([key, fields]) => {
+    if(!Array.isArray(merged[key])) merged[key] = base[key];
+    merged[key] = merged[key].map(item => {
+      const src = isPlainObject(item) ? item : {};
+      const out = {};
+      fields.forEach(f => {
+        if(f === "level") out[f] = Number.isFinite(Number(src[f])) ? Number(src[f]) : 3;
+        else out[f] = src[f] === null || src[f] === undefined ? "" : String(src[f]);
+      });
+      return out;
+    });
+    if(!merged[key].length && key !== "customSecs") merged[key] = base[key];
+  });
+  const mainOrder = base.secOrder.slice();
+  const importedOrder = Array.isArray(merged.secOrder) ? merged.secOrder.filter((k,i,a) => mainOrder.includes(k) && a.indexOf(k) === i) : [];
+  merged.secOrder = importedOrder.concat(mainOrder.filter(k => !importedOrder.includes(k)));
+  merged.favs = Array.isArray(merged.favs) ? merged.favs.filter(x => typeof x === "string") : [];
+  if(typeof merged.showPhoto !== "boolean") merged.showPhoto = true;
+  if(typeof merged.showPersonal !== "boolean") merged.showPersonal = true;
+  if(!["en","si","ta"].includes(merged.cvLang)) merged.cvLang = "en";
+  if(!["normal","compact"].includes(merged.density)) merged.density = "normal";
+  const tpl = TEMPLATES.find(t => t.id === merged.template);
+  const templateFound = !!tpl;
+  if(!tpl) merged.template = TEMPLATES[0].id;
+  const selectedTpl = TEMPLATES.find(t => t.id === merged.template) || TEMPLATES[0];
+  if(!/^#[0-9a-f]{6}$/i.test(String(merged.color || ""))) merged.color = selectedTpl.color;
+  return {state:merged, template:selectedTpl, templateFound};
+}
+function setRestoreStatus(msg, ok = true){
+  const el = $("#docxRestoreStatus");
+  if(!el) return;
+  el.textContent = msg;
+  el.style.color = ok ? "#166534" : "#b91c1c";
+}
+function goToDetailsAfterRestore(){
+  document.body.classList.remove("show-preview");
+  const tab = $("#tabForm"); if(tab) tab.classList.add("active");
+  const tab2 = $("#tabPreview"); if(tab2) tab2.classList.remove("active");
+  const sec = $("#secDetails"); if(sec) sec.open = true;
+  scrollToEl(sec);
+}
+async function importDocxFile(file){
+  if(!file) return;
+  setRestoreStatus("⏳ Word file එක කියවලා template එක හොයනවා…");
   try{
-    const entries = await unzipEntries(await f.arrayBuffer());
+    const entries = await unzipEntries(await file.arrayBuffer());
     const dec = new TextDecoder();
-    const custom = entries["customXml/item1.xml"] ? dec.decode(entries["customXml/item1.xml"]) : "";
-    const m = custom.match(/<cvMakerState>([A-Za-z0-9+/=]+)<\/cvMakerState>/);
-    if(m){
-      state = Object.assign(sampleState(), JSON.parse(decodeURIComponent(escape(atob(m[1])))));
-      refreshAll(); autosave();
-      toast("⬆ Word file එකේ විස්තර ඒ විදියටම load කළා");
-    } else {
-      toast("මේ Word file එක CV Maker එකෙන් හදපු එකක් නෙවෙයි — විස්තර auto ගන්න බෑ");
+    const customNames = Object.keys(entries)
+      .filter(name => /^customXml\/item\d+\.xml$/i.test(name))
+      .sort((a,b) => (a === "customXml/item1.xml" ? -1 : b === "customXml/item1.xml" ? 1 : a.localeCompare(b)));
+    let match = null;
+    for(const name of customNames){
+      const custom = dec.decode(entries[name]);
+      match = custom.match(/<cvMakerState\b[^>]*>([A-Za-z0-9+/=\s]+)<\/cvMakerState>/);
+      if(match) break;
     }
-  }catch(err){ toast("Word file එක කියවන්න බෑ"); }
-  e.target.value = "";
+    if(!match){
+      const err = new Error("CV Maker marking not found");
+      err.code = "NO_CV_MAKER_MARKING";
+      throw err;
+    }
+    const imported = JSON.parse(decodeURIComponent(escape(atob(match[1].replace(/\s+/g,"")))));
+    if(!isPlainObject(imported)) throw new Error("Invalid CV Maker state");
+    const restored = normalizeImportedState(imported);
+    state = restored.state;
+    tplFilter = "All";
+    refreshAll();
+    if(typeof syncElControls === "function") syncElControls();
+    renderPreviewNow();
+    autosave();
+    const note = restored.templateFound ? "" : " File එකේ template එක දැන් නැති නිසා ළඟම template එකක් තෝරලා තියෙනවා.";
+    setRestoreStatus(`✅ “${restored.template.name}” template එක auto select කළා. විස්තරයි design settings ටිකයි load වුණා — දැන් Details වලින් විස්තර විතරක් වෙනස් කරන්න.${note}`);
+    toast(`✅ “${restored.template.name}” template එක auto select කරලා CV එක load කළා`);
+    goToDetailsAfterRestore();
+  }catch(err){
+    const msg = err && err.code === "NO_CV_MAKER_MARKING"
+      ? "⚠️ මේ Word file එකේ CV Maker marking එක නෑ. CV Maker එකෙන් download කරපු මුල් .docx file එකම upload කරන්න. වෙන app එකකින් ආපහු save කළොත් marking එක නැති වෙන්න පුළුවන්."
+      : "⚠️ Word file එක කියවන්න බැරි වුණා. CV Maker එකෙන් download කරපු .docx file එකක්ද කියලා බලලා ආපහු උත්සාහ කරන්න.";
+    setRestoreStatus(msg, false);
+    toast(msg);
+  }
+}
+["docxImportTop","docxImport"].forEach(id => {
+  const input = document.getElementById(id);
+  if(!input) return;
+  input.addEventListener("change", async e => {
+    const file = e.target.files && e.target.files[0];
+    await importDocxFile(file);
+    e.target.value = "";
+  });
 });
+(() => {
+  const card = $("#docxRestoreCard");
+  if(!card) return;
+  ["dragenter","dragover"].forEach(type => card.addEventListener(type, e => {
+    e.preventDefault(); card.classList.add("dragging");
+  }));
+  ["dragleave","drop"].forEach(type => card.addEventListener(type, e => {
+    e.preventDefault(); card.classList.remove("dragging");
+  }));
+  card.addEventListener("drop", e => {
+    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if(file) importDocxFile(file);
+  });
+})();
 
 
 /* per-element style controls */
