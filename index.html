@@ -736,6 +736,11 @@ table.personal.p-right{margin-left:auto;width:auto}
 .cv-page table.personal td.v{font-family:var(--el-personalValue-font,inherit);color:var(--el-personalValue-color,inherit);text-align:var(--el-personalValue-align,left)}
 .cv-page .cv-main,.cv-page .cv-equal{font-family:var(--el-body-font,inherit);color:var(--el-body-color,inherit);text-align:var(--el-body-align,inherit)}
 
+.topic-toggles{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.topic-toggle{display:inline-flex;align-items:center;gap:8px;background:#e8f4fd;border:1.5px solid #0878c9;color:#075985;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.topic-toggle input{width:20px;height:20px;accent-color:#0878c9;margin:0}
+.topic-toggle:has(input:not(:checked)){background:#f1f5f9;border-color:#94a3b8;color:#64748b}
+
 footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 16px 30px;line-height:1.7}
 
 @media screen and (max-width:980px){
@@ -833,6 +838,7 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
 
     <details open id="secDetails">
       <summary>2 · Photo එක සහ මූලික විස්තර</summary>
+      <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="objective" checked><span>Objective — CV එකේ පෙන්වන්න (on/off)</span></label></div>
       <div class="fmt-bar" id="fmtBar">
         <span class="fmt-hint">✏️ අකුරු select කරලා:</span>
         <button class="fmt-btn" type="button" data-fmt="bold" title="Bold"><b>B</b></button>
@@ -892,6 +898,7 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
 
     <details open>
       <summary>3 · Contact සහ Personal Details</summary>
+      <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="contact" checked><span>Contact — CV එකේ පෙන්වන්න (on/off)</span></label><label class="topic-toggle"><input type="checkbox" data-topic-toggle="personal" checked><span>Personal Details — CV එකේ පෙන්වන්න (on/off)</span></label></div>
       <div class="grid2">
         <div><label>දුරකථන අංකය</label><input data-field="phone" placeholder="+94 7X XXX XXXX"></div>
         <div><label>Email</label><input data-field="email" placeholder="yourname@example.com"></div>
@@ -914,6 +921,7 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
 
     <details>
       <summary>4 · Skills සහ Languages</summary>
+      <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="skills" checked><span>Skills — CV එකේ පෙන්වන්න (on/off)</span></label><label class="topic-toggle"><input type="checkbox" data-topic-toggle="languages" checked><span>Languages — CV එකේ පෙන්වන්න (on/off)</span></label></div>
       <label>Skills (එක පේළියට එකක්)</label>
       <textarea data-field="skills" placeholder="MS Office Suite&#10;QuickBooks&#10;Customer Service"></textarea>
       <label>Languages</label>
@@ -923,12 +931,14 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
 
     <details>
       <summary>5 · Education</summary>
+      <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="education" checked><span>Education — CV එකේ පෙන්වන්න (on/off)</span></label></div>
       <div id="eduList"></div>
       <button class="add-btn" data-add="education" type="button">+ අධ්‍යාපන සුදුසුකමක් එකතු කරන්න</button>
     </details>
 
     <details open>
       <summary>6 · G.C.E. Ordinary Level (O/L) Result Table</summary>
+      <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="ol" checked><span>O/L Table — CV එකේ පෙන්වන්න (on/off)</span></label></div>
       <div class="grid2">
         <div><label>වර්ෂය</label><input data-field="olYear" placeholder="2013"></div>
         <div><label>Index No</label><input data-field="olIndex" placeholder="Index අංකය"></div>
@@ -942,6 +952,7 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
 
     <details open>
       <summary>7 · G.C.E. Advanced Level (A/L) Result Table</summary>
+      <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="al" checked><span>A/L Table — CV එකේ පෙන්වන්න (on/off)</span></label></div>
       <div class="grid3">
         <div><label>වර්ෂය</label><input data-field="alYear" placeholder="2016"></div>
         <div><label>Stream එක</label><input data-field="alStream" placeholder="Commerce"></div>
@@ -959,12 +970,14 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
 
     <details>
       <summary>8 · Working Experience</summary>
+      <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="experience" checked><span>Working Experience — CV එකේ පෙන්වන්න (on/off)</span></label></div>
       <div id="expList"></div>
       <button class="add-btn" data-add="experience" type="button">+ රැකියාවක් එකතු කරන්න</button>
     </details>
 
     <details open>
       <summary>9 · References, Declaration සහ Signature</summary>
+      <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="references" checked><span>References — CV එකේ පෙන්වන්න (on/off)</span></label><label class="topic-toggle"><input type="checkbox" data-topic-toggle="declaration" checked><span>Declaration — CV එකේ පෙන්වන්න (on/off)</span></label></div>
       <div id="refList"></div>
       <button class="add-btn" data-add="references" type="button">+ Reference එකක් එකතු කරන්න</button>
       <label>Declaration එක</label>
@@ -2679,6 +2692,17 @@ function applyElStyles(){
     applyElStyles(); autosave();
   });
 });
+
+
+/* topic on/off toggles beside each section */
+function syncTopicToggles(){
+  $$("[data-topic-toggle]").forEach(cb => { cb.checked = !(state.hiddenSecs && state.hiddenSecs[cb.dataset.topicToggle]); });
+}
+$$("[data-topic-toggle]").forEach(cb => cb.addEventListener("change", () => {
+  state.hiddenSecs = state.hiddenSecs || {};
+  state.hiddenSecs[cb.dataset.topicToggle] = !cb.checked;
+  renderPreview(); autosave(); if(typeof renderSecControls==="function") renderSecControls();
+}));
 
 refreshAll();
 </script>
