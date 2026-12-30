@@ -1434,7 +1434,7 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
 <div id="previewOverlay" hidden role="dialog" aria-label="CV preview">
   <div class="ov-bar"><span id="ovTitle">A4 PREVIEW</span>
     <span class="ov-zoom"><button id="ovZoomOut" type="button" aria-label="Preview පොඩි කරන්න">−</button><button id="ovZoomIn" type="button" aria-label="Preview ලොකු කරන්න">+</button></span><button id="ovClose" type="button">✕ වහන්න</button></div>
-  <div id="ovHint">✏️ Heading එකක් හෝ ලොකු නම tap කරන්න — ඒ වචනය select වෙනවා. Long touch කළොත් සම්පූර්ණ heading එකම select වෙනවා. ඇඟිල්ල ඇදලා ඕනි තැනට select කරන්නත් පුළුවන්.</div>
+  <div id="ovHint">✏️ Heading එකක් හෝ ලොකු නම tap කරන්න — ඒ වචනය select වෙනවා. Long touch කළොත් සම්පූර්ණ heading එකම select වෙනවා. ඇඟිල්ල ඇදලා ඕනි තැනට select කරන්නත් පුළුවන්. (v14)</div>
   <div id="ovScale"><div id="ovPage" class="cv-page"></div></div>
 </div>
 <footer class="appfoot">
@@ -2080,6 +2080,15 @@ function autoFillForTemplate(tpl){
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").then(reg => {
     reg.addEventListener("updatefound", () => toast("🔄 අලුත් update එකක් තියෙනවා — page එක refresh කරන්න"));
+    reg.update().catch(() => {});
+    let reloading = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if(reloading || !navigator.serviceWorker.controller) return;
+      reloading = true;
+      if(sessionStorage.getItem("cvSwReloaded")) return;
+      sessionStorage.setItem("cvSwReloaded", "1");
+      location.reload();
+    });
   }).catch(() => {}));
 }
 let installPrompt = null;
@@ -3454,7 +3463,7 @@ $("#objectiveHeadAlign").addEventListener("change", e => {
   document.addEventListener("selectionchange", () => {
     const sel = window.getSelection();
     if(!sel || sel.isCollapsed || !sel.rangeCount){
-      if(!bar.contains(document.activeElement)) bar.hidden = true;
+      if(!touchMode && !bar.contains(document.activeElement)) bar.hidden = true;
       return;
     }
     const node = sel.anchorNode;
@@ -3474,6 +3483,7 @@ $("#objectiveHeadAlign").addEventListener("change", e => {
     if(!e.target.closest("select,input")) e.preventDefault();
   });
   $("#selFont").addEventListener("change", e => {
+    if(e.target.value && touchMode && applyTouchStyle({fontFamily:"'" + e.target.value + "','Noto Sans Sinhala',sans-serif"})){ return; }
     if(e.target.value && restoreSelection()){
       document.execCommand("fontName", false, e.target.value);
       rememberSelection();
@@ -3481,6 +3491,7 @@ $("#objectiveHeadAlign").addEventListener("change", e => {
     saveHead();
   });
   $("#selColor").addEventListener("input", e => {
+    if(touchMode && applyTouchStyle({color:e.target.value})){ return; }
     if(restoreSelection()){
       document.execCommand("foreColor", false, e.target.value);
       rememberSelection();
@@ -3489,6 +3500,12 @@ $("#objectiveHeadAlign").addEventListener("change", e => {
   });
   bar.querySelectorAll("[data-sel]").forEach(btn => btn.addEventListener("click", () => {
     const cmd = btn.dataset.sel;
+    if(touchMode && !cmd.startsWith("align-")){
+      const styles = cmd === "bold" ? {fontWeight:"700"} : cmd === "italic" ? {fontStyle:"italic"} :
+        cmd === "underline" ? {textDecoration:"underline"} : cmd === "bigger" ? {fontSize:"1.25em"} : {fontSize:"0.8em"};
+      applyTouchStyle(styles);
+      return;
+    }
     if(!restoreSelection()) return;
     if(cmd.startsWith("align-")){
       const align = cmd.slice(6);
@@ -3553,12 +3570,33 @@ $("#objectiveHeadAlign").addEventListener("change", e => {
     const r = document.createRange(); r.setStart(node, a); r.setEnd(node, b); return r;
   }
   let touchStart = null, longTimer = null, longDone = false, dragRange = null;
+  let touchMode = false;
+  window.__cvTouchMode = () => touchMode;
+  function applyTouchStyle(styles){
+    if(!savedRange || !currentHead) return false;
+    const span = document.createElement("span");
+    Object.assign(span.style, styles);
+    try{
+      savedRange.surroundContents(span);
+    }catch(e){
+      try{ span.appendChild(savedRange.extractContents()); savedRange.insertNode(span); }
+      catch(err){ return false; }
+    }
+    const r = document.createRange(); r.selectNodeContents(span);
+    showBarFor(currentHead, r);
+    saveHead();
+    return true;
+  }
+  window.__cvApplyTouchStyle = applyTouchStyle;
   document.addEventListener("contextmenu", e => {
     if(e.target.closest && e.target.closest("[data-head-edit],[data-name-edit]")) e.preventDefault();
   });
   document.addEventListener("pointerdown", e => {
     const head = e.target.closest && e.target.closest("[data-head-edit],[data-name-edit]");
     if(!head || e.pointerType === "mouse") return;
+    e.preventDefault();
+    touchMode = true;
+    if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
     touchStart = {x:e.clientX, y:e.clientY, t:Date.now(), head};
     longDone = false; dragRange = caretAt(e.clientX, e.clientY);
     clearTimeout(longTimer);
@@ -3597,6 +3635,7 @@ $("#objectiveHeadAlign").addEventListener("change", e => {
     const moved = Math.hypot(e.clientX - touchStart.x, e.clientY - touchStart.y);
     const head = touchStart.head;
     touchStart = null;
+    e.preventDefault();
     if(longDone || moved >= 9 || !quick) return;
     const r = wordRange(e.clientX, e.clientY, head);
     if(r){ e.preventDefault(); showBarFor(head, r); }
@@ -4078,7 +4117,7 @@ refreshAll();
   });
   document.querySelector("#mobileScrim")?.addEventListener("click", closeSheets);
   document.querySelector("#mClose")?.addEventListener("click", closeSheets);
-  document.querySelector("#selClose")?.addEventListener("click", () => { document.querySelector("#selToolbar").hidden = true; });
+  document.querySelector("#selClose")?.addEventListener("click", () => { document.querySelector("#selToolbar").hidden = true; window.getSelection()?.removeAllRanges(); });
   document.querySelector("#mPdf")?.addEventListener("click", () => { closeSheets(); document.querySelector("#btnPdf")?.click(); });
   document.querySelector("#mWord")?.addEventListener("click", () => { closeSheets(); document.querySelector("#btnWord")?.click(); });
   document.querySelector("#mLang")?.addEventListener("click", () => document.querySelector("#tbLang")?.click());
