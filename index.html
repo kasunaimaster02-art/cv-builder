@@ -993,7 +993,12 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
       <input data-field="name" placeholder="උදා: Nimal Perera / නිමල් පෙරේරා">
       <label>රැකියා තනතුර (Job Title)</label>
       <input data-field="title" placeholder="උදා: Administrative &amp; Accounts Executive">
-      <label>Objective heading එකේ Font එක සහ style එක</label>
+      <label>Objective heading එකේ නම, Font එක සහ style එක</label>
+      <div class="grid2">
+        <div><label>Heading එකේ නම</label><input id="objectiveHeadName" placeholder="Objective"></div>
+        <div><label>Heading එක තියෙන පැත්ත</label><select id="objectiveHeadAlign"><option value="">Default</option><option value="left">වමට</option><option value="center">මැදට</option><option value="right">දකුණට</option></select></div>
+      </div>
+      <p class="hint">උඩ කොටුවේ <b>Objective</b> වෙනුවට ඕනි නමක් ලියන්න පුළුවන්. යටින් ඒ heading එකේම Font එක, පාට, Bold/Italic/Underline සහ size එක වෙනස් කරන්න පුළුවන්.</p>
       <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="objective" checked><span>Objective — CV එකේ පෙන්වන්න (on/off)</span></label><span class="head-quick" data-head-quick="objective"><select data-hq="font" title="Heading font එක" aria-label="Heading font එක"><option value="">Font</option><option>Times New Roman</option><option>Georgia</option><option>Playfair Display</option><option>Merriweather</option><option>Lora</option><option>Poppins</option><option>Roboto</option><option>Open Sans</option><option>Montserrat</option><option>Oswald</option><option>Raleway</option></select><input type="color" data-hq="color" value="#0878c9" title="Heading පාට"><button type="button" data-hq="b"><b>B</b></button><button type="button" data-hq="i"><i>I</i></button><button type="button" data-hq="u"><u>U</u></button><button type="button" data-hq="smaller">A-</button><button type="button" data-hq="bigger">A+</button></span></div>
       <label>Objective / ඔබ ගැන කෙටියෙන්</label>
       <textarea data-field="objective" placeholder="ඔබේ පළපුරුද්ද සහ හැකියාවන් ගැන වාක්‍ය 2–3ක්…"></textarea>
@@ -2723,10 +2728,10 @@ function docxDocumentXml(){
   if(state.title) body += para(run(state.title, {b:1, size:12, color:accent}), {after:40});
   const contact = [state.phone,state.email,state.address].filter(Boolean).join(" · ");
   if(contact) body += para(run(contact, {size:10, color:"475569"}), {after:140});
-  if(state.objective) body += head("Objective") + para(run(state.objective));
-  if(personal.length > 1) body += head("Personal Details") +
+  if(state.objective) body += head(HN("objective","Objective")) + para(run(state.objective));
+  if(personal.length > 1) body += head(HN("personal","Personal Details")) +
     tbl(personal.map(([k,v])=>[{t:k+" :",b:1},{t:v}]));
-  if(state.education.some(e=>e.place||e.qual)) body += head("Education") +
+  if(state.education.some(e=>e.place||e.qual)) body += head(HN("education","Education")) +
     state.education.filter(e=>e.place||e.qual).map(e =>
       para(run(e.place,{b:1}) + (e.year?run(" ("+e.year+")"):"")) +
       (e.qual?para(run(e.qual)):"")).join("");
@@ -2734,21 +2739,21 @@ function docxDocumentXml(){
     [state.olYear, state.olIndex?"Index No: "+state.olIndex:""].filter(Boolean).join(" · "), state.ol);
   body += resultTbl("G.C.E. Advanced Level Examination",
     [state.alYear, state.alStream?state.alStream+" Stream":"", state.alIndex?"Index No: "+state.alIndex:""].filter(Boolean).join(" · "), state.al);
-  if(state.experience.some(e=>e.role||e.company)) body += head("Working Experience") +
+  if(state.experience.some(e=>e.role||e.company)) body += head(HN("experience","Working Experience")) +
     state.experience.filter(e=>e.role||e.company).map(e =>
       para(run(e.role+(e.company?" — "+e.company:""),{b:1}) + (e.period?run(" ("+e.period+")"):"")) +
       (e.desc?para(run(e.desc)):"")).join("");
-  if(lines(state.skills).length) body += head("Skills") +
+  if(lines(state.skills).length) body += head(HN("skills","Skills")) +
     lines(state.skills).map(x=>para(run("•  "+x),{after:30})).join("");
-  if(state.languages.some(l=>l.name)) body += head("Languages") +
+  if(state.languages.some(l=>l.name)) body += head(HN("languages","Languages")) +
     para(run(state.languages.filter(l=>l.name).map(l=>`${l.name} (${"●".repeat(Math.max(0,Math.min(5,Number(l.level)||0)))})`).join("  ·  ")));
   (state.customSecs||[]).filter(c=>c.title||c.body).forEach(c => {
     body += head(c.title||"Section") + (c.body||"").split(/\n+/).filter(Boolean).map(x=>para(run(x))).join("");
   });
-  if(state.references.some(r=>r.name)) body += head("Reference") +
+  if(state.references.some(r=>r.name)) body += head(HN("references","Reference")) +
     state.references.filter(r=>r.name).map(r =>
       para(run(r.name,{b:1})) + (r.role?para(run(r.role)):"") + (r.phone?para(run(r.phone)):"")).join("");
-  if(state.declaration && !(state.hiddenSecs && state.hiddenSecs.declaration)) body += head("Declaration") + para(run(state.declaration));
+  if(state.declaration && !(state.hiddenSecs && state.hiddenSecs.declaration)) body += head(HN("declaration","Declaration")) + para(run(state.declaration));
   if(state.showDateSignature !== false){
     body += para(run(".............................."), {after:20});
     body += para(run(state.declDate ? fmtDate(state.declDate) : "Date"), {after:200});
@@ -3064,6 +3069,11 @@ function renderHeadNames(){
   g.innerHTML=HEAD_KEYS.map(([k,label])=>`<div><label>${label}</label><input data-head-name="${k}" value="${esc((state.headNames||{})[k]||"")}" placeholder="${label}"></div>`).join("");
   g.querySelectorAll("[data-head-name]").forEach(inp=>inp.addEventListener("input",()=>{
     state.headNames=state.headNames||{}; state.headNames[inp.dataset.headName]=inp.value;
+    if(state.headHtml) delete state.headHtml[inp.dataset.headName];
+    if(inp.dataset.headName === "objective"){
+      const objectiveInput = $("#objectiveHeadName");
+      if(objectiveInput) objectiveInput.value = inp.value;
+    }
     renderPreview(); autosave();
   }));
 }
@@ -3123,6 +3133,10 @@ document.addEventListener("click", e => {
 
 /* quick heading style controls beside each topic */
 function syncHeadQuickControls(){
+  const objectiveName = $("#objectiveHeadName");
+  if(objectiveName && document.activeElement !== objectiveName) objectiveName.value = (state.headNames || {}).objective || "";
+  const objectiveAlign = $("#objectiveHeadAlign");
+  if(objectiveAlign) objectiveAlign.value = ((state.elStyles || {})["head-objective"] || {}).align || "";
   $$("[data-head-quick]").forEach(wrap => {
     const st = (state.elStyles || {})["head-" + wrap.dataset.headQuick] || {};
     const font = wrap.querySelector('[data-hq="font"]');
@@ -3152,6 +3166,23 @@ $$("[data-head-quick]").forEach(wrap => {
   wrap.querySelector('[data-hq="smaller"]').addEventListener("click", () => { const st=get(); st.size=Math.max(70,(st.size||100)-10); applyElStyles(); autosave(); });
 });
 
+
+/* Objective heading name + alignment, beside the Objective field */
+$("#objectiveHeadName").addEventListener("input", e => {
+  state.headNames = state.headNames || {};
+  state.headNames.objective = e.target.value;
+  if(state.headHtml) delete state.headHtml.objective;
+  const section11Input = document.querySelector('[data-head-name="objective"]');
+  if(section11Input) section11Input.value = e.target.value;
+  renderPreview(); autosave();
+});
+$("#objectiveHeadAlign").addEventListener("change", e => {
+  state.elStyles = state.elStyles || {};
+  const st = state.elStyles["head-objective"] = state.elStyles["head-objective"] || {};
+  st.align = e.target.value;
+  applyElStyles(); autosave();
+  if(typeof syncElControls === "function" && $("#elPick").value === "head-objective") syncElControls();
+});
 
 /* select heading text in preview -> format only the selection */
 (function(){
