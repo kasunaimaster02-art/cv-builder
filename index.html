@@ -719,6 +719,20 @@ table.personal.p-right{margin-left:auto;width:auto}
 .date-box{display:inline-block;text-align:center;min-width:34mm}
 .date-line{display:block;border-top:2px dotted currentColor;padding-top:1.5mm}
 
+/* per-element styles */
+.cv-page .el-name{font-family:var(--el-name-font,inherit);color:var(--el-name-color,inherit);text-align:var(--el-name-align,inherit);font-size:calc(var(--el-name-size,100) * 1%)}
+.cv-page.el-name-hide .cv-name{display:none}
+.cv-page .el-title{font-family:var(--el-title-font,inherit);color:var(--el-title-color,inherit);text-align:var(--el-title-align,inherit)}
+.cv-page.el-title-hide .cv-title{display:none}
+.cv-page .cv-aside .cv-sec h3{font-family:var(--el-asideHead-font,inherit);text-align:var(--el-asideHead-align,inherit)}
+.cv-page.el-asideHead-hide .cv-aside .cv-sec h3{display:none}
+.cv-page .cv-aside{font-family:var(--el-asideText-font,inherit);text-align:var(--el-asideText-align,inherit)}
+.cv-page .cv-main .cv-sec h3,.cv-page .cv-equal .cv-sec h3{font-family:var(--el-secHead-font,inherit);color:var(--el-secHead-color,inherit);text-align:var(--el-secHead-align,inherit)}
+.cv-page.el-secHead-hide .cv-main .cv-sec h3,.cv-page.el-secHead-hide .cv-equal .cv-sec h3{display:none}
+.cv-page table.personal td.k{font-family:var(--el-personalLabel-font,inherit);color:var(--el-personalLabel-color,inherit);text-align:var(--el-personalLabel-align,left)}
+.cv-page table.personal td.v{font-family:var(--el-personalValue-font,inherit);color:var(--el-personalValue-color,inherit);text-align:var(--el-personalValue-align,left)}
+.cv-page .cv-main,.cv-page .cv-equal{font-family:var(--el-body-font,inherit);color:var(--el-body-color,inherit);text-align:var(--el-body-align,inherit)}
+
 footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 16px 30px;line-height:1.7}
 
 @media screen and (max-width:980px){
@@ -1010,6 +1024,18 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
         <div><label>Sidebar heading පාට</label><input type="color" id="setAsideHead" value="#ffffff"></div>
         <div><label>Sidebar අකුරු පාට</label><input type="color" id="setAsideText" value="#ffffff"></div>
         <div><label>Personal Details align</label><select id="setPersonalAlign"><option value="left">වමට</option><option value="center">මැදට</option><option value="right">දකුණට</option></select></div>
+        <div><label>🎨 කොටස තෝරන්න (element)</label><select id="elPick">
+          <option value="name">නම (Name)</option><option value="title">Title එක</option>
+          <option value="asideHead">Sidebar headings (Objective/Contact/Skill)</option>
+          <option value="asideText">Sidebar අකුරු</option>
+          <option value="secHead">Section headings</option>
+          <option value="personalLabel">Personal labels (Full Name වගේ)</option>
+          <option value="personalValue">Personal විස්තර</option>
+          <option value="body">Body අකුරු</option></select></div>
+        <div><label>ඒ කොටසේ font එක</label><select id="elFont"><option value="">Default</option><option>Times New Roman</option><option>Georgia</option><option>Playfair Display</option><option>Merriweather</option><option>Lora</option><option>Poppins</option><option>Roboto</option><option>Open Sans</option><option>Montserrat</option><option>Oswald</option><option>Raleway</option></select></div>
+        <div><label>ඒ කොටසේ පාට</label><input type="color" id="elColor" value="#111827"></div>
+        <div><label>ඒ කොටස align</label><select id="elAlign"><option value="">Default</option><option value="left">වමට</option><option value="center">මැදට (center)</option><option value="right">දකුණට</option></select></div>
+        <div><label>ඒ කොටස on/off</label><select id="elShow"><option value="show">පෙන්වන්න (on)</option><option value="hide">හංගන්න (off)</option></select></div>
         <div><label>Date format</label><select id="setDateFmt"><option value="iso">2026-12-30</option><option value="dmy">30/12/2026</option><option value="long">30 December 2026</option></select></div>
       </div>
       <label>Section පෙන්වන්න/හංගන්න සහ පිළිවෙළ (⬆⬇)</label>
@@ -1267,7 +1293,7 @@ function sampleState(){
     lineHeight:1.45, letterSpacing:0, globalSize:100, pageMargin:13, secGap:11, headSize:100, headColor:"",
     hiddenSecs:{}, secOrder:["personal","education","ol","al","experience","references","declaration","custom"],
     customSecs:[{title:"",body:""}], bullet:"disc", sidebarW:62, photoShape:"", bgColor:"", bgPattern:"none",
-    qrText:"", asideHeadColor:"", asideTextColor:"", personalAlign:"left", fmt:{}, coverTo:"", coverRole:"", coverBody:"", dateFmt:"iso", tableStyle:"", rowPad:4,
+    qrText:"", asideHeadColor:"", asideTextColor:"", personalAlign:"left", fmt:{}, elStyles:{}, coverTo:"", coverRole:"", coverBody:"", dateFmt:"iso", tableStyle:"", rowPad:4,
     name:"Nimal Perera", title:"Administrative & Accounts Executive",
     objective:"Dedicated and detail-oriented professional with 4+ years of experience in office administration, customer relations, and computerized accounting systems. Strong communication skills in Sinhala and English.",
     phone:"+94 7X XXX XXXX", email:"yourname@example.com", address:"Kadawatha, Sri Lanka",
@@ -1476,8 +1502,8 @@ function declarationHtml(){
     <div class="sign-row" title="ඇදලා තැන මාරු කරන්න" style="transform:translate(${state.signX||0}px,${state.signY||0}px)"><span class="date-box"><span class="sign-space"></span><span class="date-line">${state.declDate ? esc(fmtDate(state.declDate)) : L("Date","දිනය","தேதி")}</span></span>${sign}</div>`, "decl-sec", "declaration");
 }
 function nameHtml(){
-  return `<h2 class="cv-name">${escF("name",state.name || "Your Name")}</h2>` +
-         (state.title ? `<div class="cv-title">${escF("title",state.title)}</div>` : "");
+  return `<h2 class="cv-name el-name">${escF("name",state.name || "Your Name")}</h2>` +
+         (state.title ? `<div class="cv-title el-title">${escF("title",state.title)}</div>` : "");
 }
 
 function buildCvHtml(tpl){
@@ -1548,7 +1574,7 @@ function renderPreview(){
   page.innerHTML = buildCvHtml(tpl);
   $("#previewTitle").textContent = "A4 LIVE PREVIEW — " + tpl.name.toUpperCase();
   requestAnimationFrame(fitPreview);
-  refreshOverlay(); applyFont(); applyPhotoStyle(); applyLayoutStyle();
+  refreshOverlay(); applyFont(); applyPhotoStyle(); applyLayoutStyle(); applyElStyles();
   clearTimeout(miniTimer);
   miniTimer = setTimeout(refreshMinis, 900);
 }
@@ -2608,6 +2634,47 @@ $("#docxImport").addEventListener("change", async e => {
     }
   }catch(err){ toast("Word file එක කියවන්න බෑ"); }
   e.target.value = "";
+});
+
+
+/* per-element style controls */
+const EL_KEYS = ["name","title","asideHead","asideText","secHead","personalLabel","personalValue","body"];
+function syncElControls(){
+  const el = $("#elPick").value;
+  const st = (state.elStyles || {})[el] || {};
+  $("#elFont").value = st.font || "";
+  if(st.color) $("#elColor").value = st.color;
+  $("#elAlign").value = st.align || "";
+  $("#elShow").value = st.hidden ? "hide" : "show";
+}
+function applyElStyles(){
+  $$(".cv-page").forEach(pg => {
+    EL_KEYS.forEach(el => {
+      const st = (state.elStyles || {})[el] || {};
+      if(st.font) pg.style.setProperty(`--el-${el}-font`, `'${st.font}','Noto Sans Sinhala',sans-serif`);
+      else pg.style.removeProperty(`--el-${el}-font`);
+      if(st.color) pg.style.setProperty(`--el-${el}-color`, st.color);
+      else pg.style.removeProperty(`--el-${el}-color`);
+      if(st.align) pg.style.setProperty(`--el-${el}-align`, st.align);
+      else pg.style.removeProperty(`--el-${el}-align`);
+      pg.classList.toggle(`el-${el}-hide`, !!st.hidden);
+    });
+  });
+}
+["elPick","elFont","elColor","elAlign","elShow"].forEach(id => {
+  const node = document.getElementById(id);
+  if(!node) return;
+  node.addEventListener("input", () => {
+    if(id === "elPick"){ syncElControls(); return; }
+    const el = $("#elPick").value;
+    state.elStyles = state.elStyles || {};
+    const st = state.elStyles[el] = state.elStyles[el] || {};
+    if(id === "elFont") st.font = node.value;
+    if(id === "elColor") st.color = node.value;
+    if(id === "elAlign") st.align = node.value;
+    if(id === "elShow") st.hidden = node.value === "hide";
+    applyElStyles(); autosave();
+  });
 });
 
 refreshAll();
