@@ -680,6 +680,36 @@ table.personal td.k{width:38%;font-weight:700;color:#475569}
 .fmt-size{display:inline-flex;align-items:center;gap:4px}
 .fmt-size input{width:62px;min-height:38px;border:1px solid #b9d6ee;border-radius:9px;padding:0 8px;font-size:14px;background:#fff}
 
+/* layout customization vars */
+.cv-page{line-height:var(--lh,1.45);letter-spacing:var(--ls,0px)}
+.cv-page .cv-sec{margin-top:var(--sec-gap,11px)}
+.cv-page .cv-sec h3{font-size:calc(11pt * var(--head-scale,1))}
+.cv-page.head-colour .cv-sec h3{color:var(--head-colour)}
+.cv-page .cv-top{padding-left:var(--page-margin,13mm);padding-right:var(--page-margin,13mm)}
+.cv-page .cv-main{padding-right:calc(var(--page-margin,13mm) - 4mm)}
+.cv-page .cv-aside{width:var(--sidebar-w,62mm)}
+.cv-page ul{list-style-type:var(--bullet,disc)}
+.cv-page.bullet-check ul,.cv-page.bullet-star ul{list-style:none;padding-left:4px}
+.cv-page.bullet-check li::before{content:"✓ ";font-weight:700}
+.cv-page.bullet-star li::before{content:"★ "}
+.cv-page .cv-table td,.cv-page .cv-table th{padding-top:var(--row-pad,4px);padding-bottom:var(--row-pad,4px)}
+.cv-page.tbl-striped .cv-table tr:nth-child(even) td{background:rgba(0,0,0,.05)}
+.cv-page.tbl-outline .cv-table td,.cv-page.tbl-outline .cv-table th{border:1px solid rgba(0,0,0,.35)}
+.cv-page.tbl-min .cv-table td,.cv-page.tbl-min .cv-table th{border:none;border-bottom:1px solid rgba(0,0,0,.15)}
+.cv-page.bg-dots{background-image:radial-gradient(rgba(0,0,0,.07) 1px,transparent 1.4px);background-size:14px 14px}
+.cv-page.bg-lines{background-image:repeating-linear-gradient(0deg,transparent,transparent 26px,rgba(0,0,0,.05) 27px)}
+.cv-page.ph-circle img.cv-photo{border-radius:50%}
+.cv-page.ph-square img.cv-photo{border-radius:0}
+.cv-page.ph-arch img.cv-photo{border-radius:50% 50% 6px 6px/38% 38% 6px 6px}
+.cv-page.ph-rounded img.cv-photo{border-radius:14px}
+.qr-box{text-align:center;margin-top:12px}
+.qr-box img{width:24mm;height:24mm}
+.qr-box div{font-size:8pt;color:#64748b}
+.set-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.set-grid label{margin-top:6px}
+.sec-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #eef2f7}
+.sec-row b{flex:1;font-size:14px}
+
 footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 16px 30px;line-height:1.7}
 
 @media screen and (max-width:980px){
@@ -792,6 +822,13 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
         <span class="fmt-size"><input type="number" id="fmtSize" min="6" max="72" step="1" placeholder="Size" list="fmtSizes" title="Font size (pt) — ගහලා Enter කරන්න">
         <datalist id="fmtSizes"><option value="8"><option value="9"><option value="10"><option value="11"><option value="12"><option value="14"><option value="16"><option value="18"><option value="20"><option value="24"><option value="28"><option value="32"><option value="36"></datalist>
         <button class="fmt-btn" type="button" id="fmtSizeOk" title="Size එක දාන්න">OK</button></span>
+        <button class="fmt-btn" type="button" data-align="left" title="වමට">⬅</button>
+        <button class="fmt-btn" type="button" data-align="center" title="මැදට">↔</button>
+        <button class="fmt-btn" type="button" data-align="right" title="දකුණට">➡</button>
+        <button class="fmt-btn" type="button" data-align="justify" title="දෙපැත්තටම">☰</button>
+        <button class="fmt-btn" type="button" id="fmtCaps" title="ALL CAPS">AA</button>
+        <button class="fmt-btn" type="button" id="btnUndo" title="Undo">↩</button>
+        <button class="fmt-btn" type="button" id="btnRedo" title="Redo">↪</button>
         <button class="fmt-btn fmt-reset" type="button" id="btnReset" title="විස්තර ඔක්කොම මකලා මුල් ආකෘතියට">🔄 Reset</button>
       </div>
       <div class="photo-row">
@@ -944,6 +981,58 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
       <div class="kb" id="sinhalaKb" aria-label="Sinhala keyboard"></div>
       <p class="hint">සිංහල Unicode අකුරු කෙලින්ම ගහන්නත් පුළුවන් — font එක auto load වෙනවා. PDF එකේත් සිංහල හරියට පේනවා.</p>
     </details>
+    <details id="secSettings">
+      <summary>11 · Layout, Save සහ තවත් පහසුකම්</summary>
+      <div class="set-grid">
+        <div><label>Line spacing (පේළි ඉඩ)</label><input type="range" id="setLineHeight" min="1.1" max="2" step="0.05"></div>
+        <div><label>අකුරු අතර ඉඩ</label><input type="range" id="setLetterSpacing" min="0" max="3" step="0.2"></div>
+        <div><label>මුළු CV font size %</label><input type="range" id="setGlobalSize" min="80" max="120" step="1"></div>
+        <div><label>Page margin (mm)</label><input type="range" id="setPageMargin" min="6" max="22" step="1"></div>
+        <div><label>Section අතර ඉඩ</label><input type="range" id="setSecGap" min="2" max="26" step="1"></div>
+        <div><label>Heading size %</label><input type="range" id="setHeadSize" min="75" max="150" step="1"></div>
+        <div><label>Heading පාට</label><input type="color" id="setHeadColor" value="#123a5f"></div>
+        <div><label>Background පාට</label><input type="color" id="setBgColor" value="#ffffff"></div>
+        <div><label>Background pattern</label><select id="setBgPattern"><option value="none">නැහැ</option><option value="dots">තිත්</option><option value="lines">ඉරි</option></select></div>
+        <div><label>Bullet style</label><select id="setBullet"><option value="disc">• තිත</option><option value="circle">○ රවුම</option><option value="square">■ හතරැස්</option><option value="check">✓ හරි</option><option value="star">★ තරුව</option><option value="none">නැහැ</option></select></div>
+        <div><label>Sidebar පළල (mm)</label><input type="range" id="setSidebarW" min="45" max="85" step="1"></div>
+        <div><label>Photo හැඩය</label><select id="setPhotoShape"><option value="">Template එකේ විදියට</option><option value="ph-circle">රවුම්</option><option value="ph-square">හතරැස්</option><option value="ph-arch">Arch</option><option value="ph-rounded">Rounded</option></select></div>
+        <div><label>Table style</label><select id="setTableStyle"><option value="">Template එකේ විදියට</option><option value="tbl-striped">Striped</option><option value="tbl-outline">Outline</option><option value="tbl-min">Minimal</option></select></div>
+        <div><label>Table පේළි උස</label><input type="range" id="setRowPad" min="1" max="10" step="1"></div>
+        <div><label>Date format</label><select id="setDateFmt"><option value="iso">2026-12-30</option><option value="dmy">30/12/2026</option><option value="long">30 December 2026</option></select></div>
+      </div>
+      <label>Section පෙන්වන්න/හංගන්න සහ පිළිවෙළ (⬆⬇)</label>
+      <div id="secOrderList"></div>
+      <label>Custom section එකක් (Awards, Projects වගේ)</label>
+      <input id="customTitle" placeholder="Section නම — උදා: Awards">
+      <textarea id="customBody" placeholder="විස්තර, පේළියකට එකක්"></textarea>
+      <label>QR code එක (WhatsApp link / ඕනි link එකක්)</label>
+      <input id="qrText" placeholder="උදා: https://wa.me/9477XXXXXXX">
+      <p class="hint">QR එක හදන්න internet ඕනි. හිස්ව තිබ්බොත් QR එකක් පේන්නේ නෑ.</p>
+      <label>Objective ready-made වාක්‍ය</label>
+      <select id="objectivePreset"><option value="">තෝරන්න…</option></select>
+      <label>Declaration වාක්‍ය</label>
+      <select id="declarationPreset"><option value="">තෝරන්න…</option></select>
+      <label>CV profiles (කෙනෙක්ට එකක් save කරන්න)</label>
+      <div class="preset-row">
+        <input id="profileName" placeholder="Profile නම" style="flex:1">
+        <button class="mini" id="profileSave" type="button">Save</button>
+      </div>
+      <div class="preset-row">
+        <select id="profileList" style="flex:1"></select>
+        <button class="mini" id="profileLoad" type="button">Load</button>
+        <button class="mini" id="profileDelete" type="button">Delete</button>
+      </div>
+      <label>Backup</label>
+      <div class="preset-row">
+        <button class="mini" id="backupExport" type="button">⬇ Backup download</button>
+        <label class="mini" style="cursor:pointer">⬆ Backup upload<input type="file" id="backupImport" accept=".json" hidden></label>
+      </div>
+      <label>Cover letter</label>
+      <input id="coverTo" placeholder="යවන කෙනා / ආයතනය">
+      <input id="coverRole" placeholder="අයදුම් කරන රැකියාව">
+      <textarea id="coverBody" placeholder="Cover letter එකේ මැද කොටස (හිස්ව තිබ්බොත් auto හදනවා)"></textarea>
+      <button class="mini" id="coverDownload" type="button">Cover letter download (Word)</button>
+    </details>
   </section>
 
   <section class="preview-wrap" aria-label="CV preview">
@@ -981,6 +1070,8 @@ const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
   .replace(/\[c:(#[0-9a-fA-F]{3,8})\]([\s\S]*?)\[\/c\]/g, '<span style="color:$1">$2</span>')
+  .replace(/\[a:(left|center|right|justify)\]([\s\S]*?)\[\/a\]/g, '<span style="display:block;text-align:$1">$2</span>')
+  .replace(/\[caps\]([\s\S]*?)\[\/caps\]/g, '<span style="text-transform:uppercase">$1</span>')
   .replace(/\[s:(\d{1,2})\]([\s\S]*?)\[\/s\]/g, (m,n,t) => `<span style="font-size:${Math.min(72,Math.max(6,+n))}pt">${t}</span>`)
   .replace(/\[f:([A-Za-z ]+)\]([\s\S]*?)\[\/f\]/g, (m,f,t) => `<span style="font-family:'${f}','Noto Sans Sinhala',sans-serif">${t}</span>`)
   .replace(/\*\*([\s\S]*?)\*\*/g, "<b>$1</b>")
@@ -1160,6 +1251,10 @@ const SWATCHES = ["#0099d8","#123a5f","#0f766e","#15803d","#7f1d2d","#c2410c","#
 function sampleState(){
   return {
     template:"cyan", color:"#0099d8", density:"normal", photo:"", photoOriginal:"", showPhoto:true, signature:"", cvLang:"en", signPos:"right", font:"", signX:0, signY:0, photoSize:100, photoBorder:0,
+    lineHeight:1.45, letterSpacing:0, globalSize:100, pageMargin:13, secGap:11, headSize:100, headColor:"",
+    hiddenSecs:{}, secOrder:["personal","education","ol","al","experience","references","declaration","custom"],
+    customSecs:[{title:"",body:""}], bullet:"disc", sidebarW:62, photoShape:"", bgColor:"", bgPattern:"none",
+    qrText:"", coverTo:"", coverRole:"", coverBody:"", dateFmt:"iso", tableStyle:"", rowPad:4,
     name:"Nimal Perera", title:"Administrative & Accounts Executive",
     objective:"Dedicated and detail-oriented professional with 4+ years of experience in office administration, customer relations, and computerized accounting systems. Strong communication skills in Sinhala and English.",
     phone:"+94 7X XXX XXXX", email:"yourname@example.com", address:"Kadawatha, Sri Lanka",
@@ -1245,19 +1340,37 @@ function singlishToSinhala(word){
 window.singlishToSinhala = singlishToSinhala;
 
 /* ============ CV section builders ============ */
-function sec(title, inner, cls){ return inner ? `<div class="cv-sec ${cls||""}"><h3>${esc(title)}</h3>${inner}</div>` : ""; }
+function sec(title, inner, cls, key){
+  if(key && state.hiddenSecs && state.hiddenSecs[key]) return "";
+  return inner ? `<div class="cv-sec ${cls||""}"><h3>${esc(title)}</h3>${inner}</div>` : "";
+}
+function customSecsHtml(){
+  return (state.customSecs||[]).filter(c=>c.title||c.body).map(c =>
+    sec(c.title || "Section", c.body ? c.body.split(/\n+/).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join("") : "", "", "custom")).join("");
+}
+function qrHtml(){
+  if(!state.qrText) return "";
+  const src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=4&data=" + encodeURIComponent(state.qrText);
+  return `<div class="qr-box"><img src="${src}" alt="QR"><div>Scan කරන්න</div></div>`;
+}
+function mainSecs(ol, al, skipPersonal){
+  const map = {personal:personalHtml, education:educationHtml, ol:()=>ol, al:()=>al,
+    experience:experienceHtml, references:referencesHtml, declaration:declarationHtml, custom:customSecsHtml};
+  const order = (state.secOrder && state.secOrder.length) ? state.secOrder : Object.keys(map);
+  return order.filter(k => !(skipPersonal && k==="personal")).map(k => map[k] ? map[k]() : "").join("") + qrHtml();
+}
 function photoHtml(){
   if(state.showPhoto === false) return "";
   return state.photo
     ? `<img class="cv-photo" src="${state.photo}" alt="Photo">`
     : `<div class="cv-photo-empty">No Photo</div>`;
 }
-function L(en,si){ return state.cvLang === "si" ? si : en; }
-function objectiveHtml(){ return sec(L("Objective","අරමුණ"), state.objective ? `<p>${esc(state.objective)}</p>` : ""); }
+function L(en,si,ta){ return state.cvLang === "si" ? si : state.cvLang === "ta" && ta ? ta : en; }
+function objectiveHtml(){ return sec(L("Objective","අරමුණ","நோக்கம்"), state.objective ? `<p>${esc(state.objective)}</p>` : "", "", "objective"); }
 function contactHtml(){
   const rows = [["Phone",state.phone],["Address",state.address],["Email",state.email]]
     .filter(([,v]) => v).map(([k,v]) => `<div class="contact-line"><b>${k}</b>${esc(v)}</div>`).join("");
-  return sec(L("Contact","සම්බන්ධතා විස්තර"), rows);
+  return sec(L("Contact","සම්බන්ධතා විස්තර","தொடர்பு"), rows, "", "contact");
 }
 function contactInline(){
   const parts = [state.phone, state.email, state.address].filter(Boolean).map(esc);
@@ -1265,14 +1378,14 @@ function contactInline(){
 }
 function skillsHtml(){
   const items = lines(state.skills);
-  return sec(L("Skills","හැකියාවන්"), items.length ? `<ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : "");
+  return sec(L("Skills","හැකියාවන්","திறன்கள்"), items.length ? `<ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : "", "", "skills");
 }
 function languagesHtml(){
   const rows = state.languages.filter(l => l.name).map(l => {
     const lvl = Math.max(0, Math.min(5, Number(l.level) || 0));
     return `<div class="lang-row"><span>${esc(l.name)}</span><span class="dots">${"●".repeat(lvl)}${"○".repeat(5-lvl)}</span></div>`;
   }).join("");
-  return sec(L("Languages","භාෂා"), rows);
+  return sec(L("Languages","භාෂා","மொழிகள்"), rows, "", "languages");
 }
 function personalHtml(){
   if(!state.showPersonal) return "";
@@ -1282,14 +1395,14 @@ function personalHtml(){
     [L("Civil Status","විවාහක අවිවාහක බව"), state.civil], [L("Nationality","ජාතිකත්වය"), state.nationality], [L("Religion","ආගම"), state.religion],
   ].filter(([,v]) => v);
   if(rows.length < 2) return "";
-  return sec(L("Personal Details","පෞද්ගලික විස්තර"),
-    `<table class="personal">${rows.map(([k,v])=>`<tr><td class="k">${esc(k)}</td><td>:&nbsp; ${esc(v)}</td></tr>`).join("")}</table>`);
+  return sec(L("Personal Details","පෞද්ගලික විස්තර","தனிப்பட்ட விவரங்கள்"),
+    `<table class="personal">${rows.map(([k,v])=>`<tr><td class="k">${esc(k)}</td><td>:&nbsp; ${esc(v)}</td></tr>`).join("")}</table>`, "", "personal");
 }
 function educationHtml(){
   const items = state.education.filter(e => e.place || e.qual).map(e => `
     <div class="cv-item"><div class="head"><span>${esc(e.place)}</span><span>${esc(e.year)}</span></div>
     ${e.qual ? `<div class="sub">${esc(e.qual)}</div>` : ""}</div>`).join("");
-  return sec(L("Education","අධ්‍යාපනය"), items);
+  return sec(L("Education","අධ්‍යාපනය","கல்வி"), items, "", "education");
 }
 function resultTable(title, year, extra, indexNo, rows){
   const clean = rows.filter(r => r.subject);
@@ -1310,7 +1423,7 @@ function resultTable(title, year, extra, indexNo, rows){
     body = `<table class="cv-table"><tr><th>Subject</th><th class="grade">Grade</th></tr>` +
       clean.map(r => `<tr><td>${esc(r.subject)}</td><td class="grade">${esc(r.grade)}</td></tr>`).join("") + `</table>`;
   }
-  return sec(title + (meta ? " — " + meta : ""), body);
+  return sec(title + (meta ? " — " + meta : ""), body, "", /Ordinary|සාමාන්‍ය/.test(title) ? "ol" : "al");
 }
 function experienceHtml(){
   const items = state.experience.filter(e => e.role || e.company).map(e => `
@@ -1318,13 +1431,24 @@ function experienceHtml(){
       <div class="head"><span>${esc(e.role)}${e.company ? " — " + esc(e.company) : ""}</span><span>${esc(e.period)}</span></div>
       ${e.desc ? `<div class="desc">${esc(e.desc)}</div>` : ""}
     </div>`).join("");
-  return sec(L("Working Experience","රැකියා පළපුරුද්ද"), items);
+  return sec(L("Working Experience","රැකියා පළපුරුද්ද","பணி அனுபவம்"), items, "", "experience");
 }
 function referencesHtml(){
   const items = state.references.filter(r => r.name).map(r => `
     <div class="cv-item"><div class="head"><span>${esc(r.name)}</span></div>
     ${r.role ? `<div class="sub">${esc(r.role)}</div>` : ""}${r.phone ? `<div>${esc(r.phone)}</div>` : ""}</div>`).join("");
-  return sec(L("Reference","නිර්දේශ"), `<div class="ref-grid">${items}</div>`);
+  return sec(L("Reference","නිර්දේශ","பரிந்துரை"), `<div class="ref-grid">${items}</div>`, "", "references");
+}
+function fmtDate(d){
+  if(!d) return "";
+  const m = String(d).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if(!m) return d;
+  if(state.dateFmt === "dmy") return `${m[3]}/${m[2]}/${m[1]}`;
+  if(state.dateFmt === "long"){
+    const mon=["January","February","March","April","May","June","July","August","September","October","November","December"][+m[2]-1];
+    return `${+m[3]} ${mon} ${m[1]}`;
+  }
+  return d;
 }
 function declarationHtml(){
   if(!state.declaration && !state.declDate && !state.signature && !state.signName) return "";
@@ -1334,9 +1458,9 @@ function declarationHtml(){
       ? `<img class="sign-img" src="${state.signature}" alt="Signature">`
       : `<span class="sign-space"></span>`}
     <span class="sign-line" style="width:${lineMm}mm">${esc(signName)}</span></span>`;
-  return sec(L("Declaration","ප්‍රකාශය"), `
+  return sec(L("Declaration","ප්‍රකාශය","அறிக்கை"), `
     ${state.declaration ? `<p class="decl">${esc(state.declaration)}</p>` : ""}
-    <div class="sign-row" title="ඇදලා තැන මාරු කරන්න" style="transform:translate(${state.signX||0}px,${state.signY||0}px)"><span>${state.declDate ? L("Date: ","දිනය: ") + esc(state.declDate) : ""}</span>${sign}</div>`, "decl-sec");
+    <div class="sign-row" title="ඇදලා තැන මාරු කරන්න" style="transform:translate(${state.signX||0}px,${state.signY||0}px)"><span>${state.declDate ? L("Date: ","දිනය: ","தேதி: ") + esc(fmtDate(state.declDate)) : ""}</span>${sign}</div>`, "decl-sec", "declaration");
 }
 function nameHtml(){
   return `<h2 class="cv-name">${esc(state.name || "Your Name")}</h2>` +
@@ -1352,13 +1476,13 @@ function buildCvHtml(tpl){
       ${(tpl.id === "cyan" || tpl.id === "tealgeo") ? '<div class="topband"></div>' : ""}
       <div class="cv-flex${tpl.layout === "rightbar" ? " rev" : ""}">
         <aside class="cv-aside">${photoHtml()}${objectiveHtml()}${contactHtml()}${skillsHtml()}${languagesHtml()}</aside>
-        <div class="cv-main">${nameHtml()}${personalHtml()}${educationHtml()}${ol}${al}${experienceHtml()}${referencesHtml()}${declarationHtml()}</div>
+        <div class="cv-main">${nameHtml()}${mainSecs(ol,al)}</div>
       </div>`;
   } else if(tpl.layout === "poster"){
     return `
       <div class="cv-flex">
         <aside class="cv-aside">${photoHtml()}<div class="poster-name">${nameHtml()}</div>${contactHtml()}${skillsHtml()}${languagesHtml()}</aside>
-        <div class="cv-main">${objectiveHtml()}${personalHtml()}${educationHtml()}${ol}${al}${experienceHtml()}${referencesHtml()}${declarationHtml()}</div>
+        <div class="cv-main">${objectiveHtml()}${mainSecs(ol,al)}</div>
       </div>`;
   } else if(tpl.layout === "banner"){
     return `
@@ -1366,7 +1490,7 @@ function buildCvHtml(tpl){
         <div class="banner">${state.photo && state.showPhoto !== false ? `<img src="${state.photo}" alt="">` : ""}<div class="banner-text">${nameHtml()}${contactInline()}</div></div>
         ${objectiveHtml()}
         <div class="two-col"><div>${personalHtml()}</div><div>${skillsHtml()}${languagesHtml()}</div></div>
-        ${educationHtml()}${ol}${al}${experienceHtml()}${referencesHtml()}${declarationHtml()}
+        ${mainSecs(ol,al,true)}
       </div>`;
   } else if(tpl.layout === "equal"){
     return `
@@ -1380,7 +1504,7 @@ function buildCvHtml(tpl){
         <div class="cp-head">${photoHtml()}${nameHtml()}${contactInline()}</div>
         ${objectiveHtml()}
         <div class="two-col"><div>${personalHtml()}</div><div>${skillsHtml()}${languagesHtml()}</div></div>
-        ${educationHtml()}${ol}${al}${experienceHtml()}${referencesHtml()}${declarationHtml()}
+        ${mainSecs(ol,al,true)}
       </div>`;
   } else if(tpl.layout === "monogram"){
     const parts = String(state.name || "Y N").trim().split(/\s+/);
@@ -1390,7 +1514,7 @@ function buildCvHtml(tpl){
         <div class="cv-header"><div class="monogram">${esc(initials)}</div><div>${nameHtml()}${contactInline()}</div></div>
         ${objectiveHtml()}
         <div class="two-col"><div>${personalHtml()}</div><div>${skillsHtml()}${languagesHtml()}</div></div>
-        ${educationHtml()}${ol}${al}${experienceHtml()}${referencesHtml()}${declarationHtml()}
+        ${mainSecs(ol,al,true)}
       </div>`;
   } else {
     return `
@@ -1398,7 +1522,7 @@ function buildCvHtml(tpl){
         <div class="cv-header">${photoHtml()}<div>${nameHtml()}${contactInline()}</div></div>
         ${objectiveHtml()}
         <div class="two-col"><div>${personalHtml()}</div><div>${skillsHtml()}${languagesHtml()}</div></div>
-        ${educationHtml()}${ol}${al}${experienceHtml()}${referencesHtml()}${declarationHtml()}
+        ${mainSecs(ol,al,true)}
       </div>`;
   }
 }
@@ -1411,7 +1535,7 @@ function renderPreview(){
   page.innerHTML = buildCvHtml(tpl);
   $("#previewTitle").textContent = "A4 LIVE PREVIEW — " + tpl.name.toUpperCase();
   requestAnimationFrame(fitPreview);
-  refreshOverlay(); applyFont(); applyPhotoStyle();
+  refreshOverlay(); applyFont(); applyPhotoStyle(); applyLayoutStyle();
   clearTimeout(miniTimer);
   miniTimer = setTimeout(refreshMinis, 900);
 }
@@ -1508,11 +1632,11 @@ $("#tbTemplates").addEventListener("click", () => {
 });
 $("#tbPreview").addEventListener("click", () => $("#floatPreview").click());
 $("#tbPrint").addEventListener("click", () => window.print());
-function syncLangBtn(){ $("#tbLang").textContent = state.cvLang === "si" ? "English" : "සිංහල"; }
+function syncLangBtn(){ $("#tbLang").textContent = state.cvLang === "si" ? "தமிழ்" : state.cvLang === "ta" ? "English" : "සිංහල"; }
 $("#tbLang").addEventListener("click", () => {
-  state.cvLang = state.cvLang === "si" ? "en" : "si";
+  state.cvLang = state.cvLang === "en" ? "si" : state.cvLang === "si" ? "ta" : "en";
   syncLangBtn(); renderPreview(); autosave();
-  toast(state.cvLang === "si" ? "CV එක සිංහල headings වලින් පේනවා — Print/PDF එකත් සිංහලෙන්ම එනවා" : "CV headings English වලට මාරු කළා");
+  toast(state.cvLang === "si" ? "CV එක සිංහල headings වලින් පේනවා" : state.cvLang === "ta" ? "CV headings தமிழ் වලින් පේනවා" : "CV headings English වලට මාරු කළා");
 });
 $("#signPos").addEventListener("change", e => {
   state.signPos = e.target.value; renderPreview(); autosave();
@@ -1549,7 +1673,9 @@ function autoFillForTemplate(tpl){
 
 /* ===== PWA install + offline ===== */
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
-  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").then(reg => {
+    reg.addEventListener("updatefound", () => toast("🔄 අලුත් update එකක් තියෙනවා — page එක refresh කරන්න"));
+  }).catch(() => {}));
 }
 let installPrompt = null;
 window.addEventListener("beforeinstallprompt", e => {
@@ -1680,6 +1806,217 @@ $("#btnReset").addEventListener("click", () => {
   window.scrollTo({top:0, behavior:"smooth"});
 });
 
+
+/* layout customization */
+function applyLayoutStyle(){
+  document.querySelectorAll(".cv-page").forEach(pg => {
+    pg.style.setProperty("--lh", state.lineHeight || 1.45);
+    pg.style.setProperty("--ls", (state.letterSpacing || 0) + "px");
+    pg.style.setProperty("--sec-gap", (state.secGap ?? 11) + "px");
+    pg.style.setProperty("--head-scale", (state.headSize || 100) / 100);
+    pg.style.setProperty("--page-margin", (state.pageMargin || 13) + "mm");
+    pg.style.setProperty("--sidebar-w", (state.sidebarW || 62) + "mm");
+    pg.style.setProperty("--row-pad", (state.rowPad ?? 4) + "px");
+    pg.style.setProperty("--bullet", ["disc","circle","square","none"].includes(state.bullet) ? state.bullet : "disc");
+    if(state.headColor){ pg.style.setProperty("--head-colour", state.headColor); pg.classList.add("head-colour"); }
+    else pg.classList.remove("head-colour");
+    if(state.bgColor) pg.style.backgroundColor = state.bgColor; else pg.style.backgroundColor = "";
+    pg.classList.toggle("bg-dots", state.bgPattern === "dots");
+    pg.classList.toggle("bg-lines", state.bgPattern === "lines");
+    pg.classList.toggle("bullet-check", state.bullet === "check");
+    pg.classList.toggle("bullet-star", state.bullet === "star");
+    ["tbl-striped","tbl-outline","tbl-min"].forEach(c => pg.classList.toggle(c, state.tableStyle === c));
+    ["ph-circle","ph-square","ph-arch","ph-rounded"].forEach(c => pg.classList.toggle(c, state.photoShape === c));
+    const inner = pg.firstElementChild;
+    if(inner) inner.style.zoom = (state.globalSize || 100) / 100;
+  });
+}
+
+
+/* alignment / caps / undo-redo */
+document.querySelectorAll("[data-align]").forEach(btn => {
+  btn.addEventListener("mousedown", e => e.preventDefault());
+  btn.addEventListener("click", () => wrapSelection(`[a:${btn.dataset.align}]`, "[/a]"));
+});
+$("#fmtCaps").addEventListener("mousedown", e => e.preventDefault());
+$("#fmtCaps").addEventListener("click", () => wrapSelection("[caps]", "[/caps]"));
+let undoStack = [], redoStack = [], undoTimer = null, undoLock = false;
+function pushUndo(){
+  if(undoLock) return;
+  clearTimeout(undoTimer);
+  undoTimer = setTimeout(() => {
+    const snap = JSON.stringify(state);
+    if(undoStack[undoStack.length-1] !== snap){
+      undoStack.push(snap);
+      if(undoStack.length > 40) undoStack.shift();
+      redoStack = [];
+    }
+  }, 700);
+}
+function applySnap(snap){
+  undoLock = true;
+  state = Object.assign(sampleState(), JSON.parse(snap));
+  refreshAll(); autosave();
+  setTimeout(() => undoLock = false, 50);
+}
+$("#btnUndo").addEventListener("click", () => {
+  if(undoStack.length < 2){ toast("Undo කරන්න දෙයක් නෑ"); return; }
+  redoStack.push(undoStack.pop());
+  applySnap(undoStack[undoStack.length-1]);
+  toast("↩ Undo කළා");
+});
+$("#btnRedo").addEventListener("click", () => {
+  if(!redoStack.length){ toast("Redo කරන්න දෙයක් නෑ"); return; }
+  const snap = redoStack.pop();
+  undoStack.push(snap);
+  applySnap(snap);
+  toast("↪ Redo කළා");
+});
+
+/* settings section wiring */
+const SET_BIND = [
+  ["#setLineHeight","lineHeight",Number],["#setLetterSpacing","letterSpacing",Number],
+  ["#setGlobalSize","globalSize",Number],["#setPageMargin","pageMargin",Number],
+  ["#setSecGap","secGap",Number],["#setHeadSize","headSize",Number],
+  ["#setHeadColor","headColor",String],["#setBgColor","bgColor",String],
+  ["#setBgPattern","bgPattern",String],["#setBullet","bullet",String],
+  ["#setSidebarW","sidebarW",Number],["#setPhotoShape","photoShape",String],
+  ["#setTableStyle","tableStyle",String],["#setRowPad","rowPad",Number],
+  ["#setDateFmt","dateFmt",String],
+];
+function syncSettings(){
+  SET_BIND.forEach(([sel,key]) => { const el = $(sel); if(el && state[key] !== undefined && state[key] !== "") el.value = state[key]; });
+  $("#customTitle").value = (state.customSecs[0]||{}).title || "";
+  $("#customBody").value = (state.customSecs[0]||{}).body || "";
+  $("#qrText").value = state.qrText || "";
+  $("#coverTo").value = state.coverTo || "";
+  $("#coverRole").value = state.coverRole || "";
+  $("#coverBody").value = state.coverBody || "";
+  renderSecOrder(); renderProfiles();
+}
+SET_BIND.forEach(([sel,key,cast]) => {
+  $(sel).addEventListener("input", e => { state[key] = cast(e.target.value); renderPreview(); autosave(); });
+});
+$("#customTitle").addEventListener("input", e => { state.customSecs = [{title:e.target.value, body:$("#customBody").value}]; renderPreview(); autosave(); });
+$("#customBody").addEventListener("input", e => { state.customSecs = [{title:$("#customTitle").value, body:e.target.value}]; renderPreview(); autosave(); });
+$("#qrText").addEventListener("input", e => { state.qrText = e.target.value.trim(); renderPreview(); autosave(); });
+["coverTo","coverRole","coverBody"].forEach(k =>
+  $("#"+k).addEventListener("input", e => { state[k] = e.target.value; autosave(); }));
+
+const SEC_NAMES = {objective:"Objective",contact:"Contact",skills:"Skills",languages:"Languages",
+  personal:"Personal Details",education:"Education",ol:"O/L Table",al:"A/L Table",
+  experience:"Experience",references:"References",declaration:"Declaration",custom:"Custom Section"};
+function renderSecOrder(){
+  const wrap = $("#secOrderList"); if(!wrap) return;
+  const order = state.secOrder && state.secOrder.length ? state.secOrder : Object.keys(SEC_NAMES).slice(4);
+  const aside = ["objective","contact","skills","languages"];
+  wrap.innerHTML = aside.concat(order).map(k => `
+    <div class="sec-row">
+      <label class="check" style="margin:0"><input type="checkbox" data-sec-show="${k}" ${state.hiddenSecs[k] ? "" : "checked"}></label>
+      <b>${SEC_NAMES[k]||k}</b>
+      ${aside.includes(k) ? "" : `<button class="mini" type="button" data-sec-up="${k}">⬆</button>
+      <button class="mini" type="button" data-sec-down="${k}">⬇</button>`}
+    </div>`).join("");
+  wrap.querySelectorAll("[data-sec-show]").forEach(cb => cb.addEventListener("change", () => {
+    state.hiddenSecs[cb.dataset.secShow] = !cb.checked; renderPreview(); autosave();
+  }));
+  const move = (k, d) => {
+    const o = state.secOrder.slice(), i = o.indexOf(k), j = i + d;
+    if(i < 0 || j < 0 || j >= o.length) return;
+    [o[i],o[j]] = [o[j],o[i]]; state.secOrder = o;
+    renderSecOrder(); renderPreview(); autosave();
+  };
+  wrap.querySelectorAll("[data-sec-up]").forEach(b => b.addEventListener("click", () => move(b.dataset.secUp,-1)));
+  wrap.querySelectorAll("[data-sec-down]").forEach(b => b.addEventListener("click", () => move(b.dataset.secDown,1)));
+}
+
+/* objective + declaration presets */
+const OBJECTIVES = [
+  "Dedicated and hardworking professional seeking a position where I can use my skills and experience to contribute to the growth of the organization.",
+  "Motivated school leaver looking for an entry-level opportunity to start my career and learn new skills.",
+  "Experienced driver with a valid licence and a clean record, seeking a driving position with a reputed company.",
+  "Caring and patient caregiver with experience looking after elderly people, seeking a caregiving position abroad.",
+  "Skilled hospitality professional with experience in food service, hygiene standards and guest satisfaction.",
+  "Detail-oriented accounts assistant with experience in invoicing, payments and computerized accounting systems.",
+];
+const DECLARATIONS = [
+  "I do hereby certify that the above particulars furnished by me are true and accurate to the best of my knowledge.",
+  "I hereby declare that the information provided in this CV is true and complete to the best of my knowledge and belief.",
+  "මා විසින් ඉහත සපයා ඇති තොරතුරු සත්‍ය හා නිවැරදි බව මෙයින් ප්‍රකාශ කරමි.",
+];
+OBJECTIVES.forEach((t,i) => { const o=document.createElement("option"); o.value=t; o.textContent=t.slice(0,60)+"…"; $("#objectivePreset").appendChild(o); });
+DECLARATIONS.forEach(t => { const o=document.createElement("option"); o.value=t; o.textContent=t.slice(0,60)+"…"; $("#declarationPreset").appendChild(o); });
+$("#objectivePreset").addEventListener("change", e => {
+  if(!e.target.value) return;
+  state.objective = e.target.value; refreshAll(); autosave(); e.target.value="";
+  toast("Objective එක දැම්මා");
+});
+$("#declarationPreset").addEventListener("change", e => {
+  if(!e.target.value) return;
+  state.declaration = e.target.value; refreshAll(); autosave(); e.target.value="";
+  toast("Declaration එක දැම්මා");
+});
+
+/* profiles + backup + cover letter */
+function getProfiles(){ try{ return JSON.parse(localStorage.getItem("cvProfilesV1") || "{}"); }catch(e){ return {}; } }
+function renderProfiles(){
+  const sel = $("#profileList"); if(!sel) return;
+  const names = Object.keys(getProfiles());
+  sel.innerHTML = names.length ? names.map(n=>`<option>${esc(n)}</option>`).join("") : `<option value="">(profiles නෑ)</option>`;
+}
+$("#profileSave").addEventListener("click", () => {
+  const name = $("#profileName").value.trim() || state.name || "Profile";
+  const all = getProfiles(); all[name] = state;
+  try{ localStorage.setItem("cvProfilesV1", JSON.stringify(all)); }catch(e){ toast("Save කරන්න ඉඩ මදි — photo එක ලොකු වැඩියි"); return; }
+  renderProfiles(); toast(`💾 "${name}" profile එක save කළා`);
+});
+$("#profileLoad").addEventListener("click", () => {
+  const name = $("#profileList").value, all = getProfiles();
+  if(!name || !all[name]) return;
+  state = Object.assign(sampleState(), all[name]);
+  refreshAll(); autosave(); toast(`📂 "${name}" load කළා`);
+});
+$("#profileDelete").addEventListener("click", () => {
+  const name = $("#profileList").value, all = getProfiles();
+  if(!name || !all[name]) return;
+  if(!confirm(`"${name}" profile එක මකන්නද?`)) return;
+  delete all[name]; localStorage.setItem("cvProfilesV1", JSON.stringify(all));
+  renderProfiles(); toast("Profile එක මැකුවා");
+});
+$("#backupExport").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify({state, profiles:getProfiles()}, null, 1)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "cv-maker-backup.json"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+$("#backupImport").addEventListener("change", e => {
+  const f = e.target.files[0]; if(!f) return;
+  f.text().then(txt => {
+    const data = JSON.parse(txt);
+    if(data.state) state = Object.assign(sampleState(), data.state);
+    if(data.profiles) localStorage.setItem("cvProfilesV1", JSON.stringify(data.profiles));
+    refreshAll(); autosave(); toast("⬆ Backup එක load කළා");
+  }).catch(() => toast("Backup file එක කියවන්න බෑ"));
+});
+$("#coverDownload").addEventListener("click", () => {
+  const body = state.coverBody || `I am writing to apply for the position of ${state.coverRole || "the advertised vacancy"}. ${state.objective || ""} I would welcome the opportunity to discuss how my skills and experience can contribute to your organization. Thank you for your time and consideration.`;
+  const html = `<html><head><meta charset="utf-8"><style>@page{size:A4;margin:2cm}body{font-family:Calibri,Arial,sans-serif;font-size:11.5pt;line-height:1.6;color:#1f2937}</style></head><body>
+    <p><b>${esc(state.name)}</b><br>${esc(state.address)}<br>${esc(state.phone)} · ${esc(state.email)}</p>
+    <p>${esc(fmtDate(state.declDate))}</p>
+    <p>${esc(state.coverTo || "The Manager")}</p>
+    <p>Dear Sir/Madam,</p>
+    <p><b>Application for the post of ${esc(state.coverRole || "the advertised vacancy")}</b></p>
+    <p>${esc(body)}</p>
+    <p>Yours faithfully,</p>
+    ${state.signature ? `<p><img src="${state.signature}" style="height:16mm"></p>` : "<p><br></p>"}
+    <p>${esc(state.signName || state.name)}</p></body></html>`;
+  const blob = new Blob(["\ufeff" + html], {type:"application/msword"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "cover-letter.doc"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast("Cover letter එක download වුණා");
+});
+
 /* ============ form ============ */
 const LIST_DEFS = {
   languages:  {el:"#langList", title:"භාෂාව", fields:[["name","භාෂාව","Sinhala"],["level","Level (1–5)","5"]]},
@@ -1754,9 +2091,10 @@ function applyColor(c){
   $("#customColor").value = c;
   renderSwatches(); renderPreview(); refreshMinis(); autosave();
 }
-function refreshAll(){ renderStaticFields(); renderLists(); renderPreview(); }
+function refreshAll(){ renderStaticFields(); renderLists(); renderPreview(); if(typeof syncSettings==="function") syncSettings(); }
 function autosave(){
   try{ localStorage.setItem("cvBuilderDraftV1", JSON.stringify(state)); }catch(e){/* photo too big etc. */}
+  if(typeof pushUndo === "function") pushUndo();
 }
 
 /* Singlish: convert the word just finished when space/punctuation is typed */
@@ -2081,7 +2419,7 @@ ${state.languages.some(l => l.name) ? h("Languages") + `<p>${state.languages.fil
 ${state.references.some(r => r.name) ? h("Reference") + state.references.filter(r => r.name)
   .map(r => `<p><b>${esc(r.name)}</b>${r.role ? "<br>" + esc(r.role) : ""}${r.phone ? "<br>" + esc(r.phone) : ""}</p>`).join("") : ""}
 ${state.declaration ? h("Declaration") + `<p>${esc(state.declaration)}</p>` : ""}
-<p style="margin-top:22px">${state.declDate ? L("Date: ","දිනය: ") + esc(state.declDate) : ""}</p>
+<p style="margin-top:22px">${state.declDate ? L("Date: ","දිනය: ","தேதி: ") + esc(fmtDate(state.declDate)) : ""}</p>
 ${state.signature ? `<p style="text-align:right"><img src="${state.signature}" style="height:60px"></p>` : ""}${state.signName ? `<p style="text-align:right">…………………………<br>${esc(state.signName)}</p>` : ""}
 </body></html>`;
   const blob = new Blob(["\ufeff" + html], {type:"application/msword"});
