@@ -677,6 +677,9 @@ table.personal td.k{width:38%;font-weight:700;color:#475569}
 .fmt-colour input{width:30px;height:30px;border:none;padding:0;background:none;cursor:pointer}
 .fmt-reset{margin-left:auto;font-size:13px;font-weight:700;color:#b91c1c;border-color:#f3c2c2;padding:0 12px}
 
+.fmt-size{display:inline-flex;align-items:center;gap:4px}
+.fmt-size input{width:62px;min-height:38px;border:1px solid #b9d6ee;border-radius:9px;padding:0 8px;font-size:14px;background:#fff}
+
 footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 16px 30px;line-height:1.7}
 
 @media screen and (max-width:980px){
@@ -786,6 +789,9 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
           <option>Open Sans</option><option>Montserrat</option><option>Oswald</option><option>Raleway</option>
         </select>
         <label class="fmt-colour" title="අකුරු පාට">🎨<input type="color" id="fmtColour" value="#c2410c"></label>
+        <span class="fmt-size"><input type="number" id="fmtSize" min="6" max="72" step="1" placeholder="Size" list="fmtSizes" title="Font size (pt) — ගහලා Enter කරන්න">
+        <datalist id="fmtSizes"><option value="8"><option value="9"><option value="10"><option value="11"><option value="12"><option value="14"><option value="16"><option value="18"><option value="20"><option value="24"><option value="28"><option value="32"><option value="36"></datalist>
+        <button class="fmt-btn" type="button" id="fmtSizeOk" title="Size එක දාන්න">OK</button></span>
         <button class="fmt-btn fmt-reset" type="button" id="btnReset" title="විස්තර ඔක්කොම මකලා මුල් ආකෘතියට">🔄 Reset</button>
       </div>
       <div class="photo-row">
@@ -975,6 +981,7 @@ const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
   .replace(/\[c:(#[0-9a-fA-F]{3,8})\]([\s\S]*?)\[\/c\]/g, '<span style="color:$1">$2</span>')
+  .replace(/\[s:(\d{1,2})\]([\s\S]*?)\[\/s\]/g, (m,n,t) => `<span style="font-size:${Math.min(72,Math.max(6,+n))}pt">${t}</span>`)
   .replace(/\[f:([A-Za-z ]+)\]([\s\S]*?)\[\/f\]/g, (m,f,t) => `<span style="font-family:'${f}','Noto Sans Sinhala',sans-serif">${t}</span>`)
   .replace(/\*\*([\s\S]*?)\*\*/g, "<b>$1</b>")
   .replace(/__([\s\S]*?)__/g, "<u>$1</u>")
@@ -1652,6 +1659,17 @@ $("#fmtFont").addEventListener("change", e => {
   e.target.value = "";
 });
 $("#fmtColour").addEventListener("change", e => wrapSelection(`[c:${e.target.value}]`, "[/c]"));
+
+function applyFmtSize(){
+  const v = parseInt($("#fmtSize").value, 10);
+  if(!v || v < 6 || v > 72){ toast("Size එක 6–72 අතර ගාණක් ගහන්න (උදා: 12)"); return; }
+  wrapSelection(`[s:${v}]`, "[/s]");
+}
+$("#fmtSizeOk").addEventListener("mousedown", e => e.preventDefault());
+$("#fmtSizeOk").addEventListener("click", applyFmtSize);
+$("#fmtSize").addEventListener("keydown", e => {
+  if(e.key === "Enter"){ e.preventDefault(); applyFmtSize(); }
+});
 $("#btnReset").addEventListener("click", () => {
   if(!confirm("විස්තර ඔක්කොම මකලා මුල් ආකෘතියට යන්නද? (Template එකයි පාටයි එහෙම්ම තියෙනවා)")) return;
   const keep = {template:state.template, color:state.color, font:state.font, cvLang:state.cvLang};
