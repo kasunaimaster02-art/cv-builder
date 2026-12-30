@@ -959,6 +959,17 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
   #toast{top:calc(92px + env(safe-area-inset-top));bottom:auto;pointer-events:none;max-width:calc(100vw - 32px);box-sizing:border-box;font-size:14px;line-height:1.4}
   .swatches{gap:10px}
   .swatches .swatch{width:40px;height:40px}
+
+  /* Preview selection toolbar: compact bottom sheet on phones */
+  #selToolbar{left:10px !important;right:10px !important;top:auto !important;bottom:calc(96px + env(safe-area-inset-bottom)) !important;width:auto;max-width:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;padding:12px;border-radius:22px}
+  #selToolbar[hidden]{display:none}
+  #selToolbar select{grid-column:span 2;width:100%;max-width:none;height:46px;padding:6px 8px !important;font-size:14px !important;box-sizing:border-box}
+  #selToolbar input[type=color]{width:100%;height:46px;padding:4px !important;box-sizing:border-box;background:#fff;border-radius:11px}
+  #selToolbar button{min-width:0;width:100%;height:46px;padding:0;font-size:16px;border-radius:11px}
+  #previewOverlay .ov-bar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px}
+  #ovTitle{font-size:13.5px;line-height:1.3;overflow:hidden}
+  .ov-zoom button{min-width:42px;min-height:42px}
+  #ovClose{padding:10px 14px;font-size:14px;white-space:nowrap}
   .ov-zoom{display:inline-flex;gap:6px}
   .ov-zoom button{min-width:44px;min-height:44px;border:none;border-radius:999px;background:#fff;color:#0b2a4a;font-size:19px;font-weight:900}
 }
@@ -1432,11 +1443,12 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
   <button type="button" data-sel="bold"><b>B</b></button>
   <button type="button" data-sel="italic"><i>I</i></button>
   <button type="button" data-sel="underline"><u>U</u></button>
-  <button type="button" data-sel="bigger">A+</button>
   <button type="button" data-sel="smaller">A-</button>
+  <button type="button" data-sel="bigger">A+</button>
   <button type="button" data-sel="align-left" title="වමට">⬅</button>
   <button type="button" data-sel="align-center" title="මැදට">↔</button>
   <button type="button" data-sel="align-right" title="දකුණට">➡</button>
+  <button type="button" id="selClose" title="වහන්න">✕</button>
 </div>
 <script>
 "use strict";
@@ -3971,7 +3983,7 @@ refreshAll();
       document.body.classList.remove("mobile-sheet-open");
       document.body.classList.toggle("mobile-design-open");
     } else if(name === "preview"){
-      closeSheets(); document.querySelector("#floatPreview")?.click();
+      closeSheets(); setActive("preview"); document.querySelector("#floatPreview")?.click();
     } else if(name === "download"){
       document.body.classList.remove("mobile-design-open");
       document.body.classList.toggle("mobile-sheet-open");
@@ -3979,6 +3991,7 @@ refreshAll();
   });
   document.querySelector("#mobileScrim")?.addEventListener("click", closeSheets);
   document.querySelector("#mClose")?.addEventListener("click", closeSheets);
+  document.querySelector("#selClose")?.addEventListener("click", () => { document.querySelector("#selToolbar").hidden = true; });
   document.querySelector("#mPdf")?.addEventListener("click", () => { closeSheets(); document.querySelector("#btnPdf")?.click(); });
   document.querySelector("#mWord")?.addEventListener("click", () => { closeSheets(); document.querySelector("#btnWord")?.click(); });
   document.querySelector("#mLang")?.addEventListener("click", () => document.querySelector("#tbLang")?.click());
