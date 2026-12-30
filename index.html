@@ -1077,12 +1077,14 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
     </details>
 
     <details open>
-      <summary>9 · References, Declaration සහ Signature</summary>
-      <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="references" checked><span>References — CV එකේ පෙන්වන්න (on/off)</span></label><span class="head-quick" data-head-quick="references"><input type="color" data-hq="color" value="#0878c9" title="Heading පාට"><button type="button" data-hq="b"><b>B</b></button><button type="button" data-hq="i"><i>I</i></button><button type="button" data-hq="u"><u>U</u></button><button type="button" data-hq="smaller">A-</button><button type="button" data-hq="bigger">A+</button></span><label class="topic-toggle"><input type="checkbox" data-topic-toggle="declaration" checked><span>Declaration — CV එකේ පෙන්වන්න (on/off)</span></label><span class="head-quick" data-head-quick="declaration"><input type="color" data-hq="color" value="#0878c9" title="Heading පාට"><button type="button" data-hq="b"><b>B</b></button><button type="button" data-hq="i"><i>I</i></button><button type="button" data-hq="u"><u>U</u></button><button type="button" data-hq="smaller">A-</button><button type="button" data-hq="bigger">A+</button></span></div>
+      <summary>9 · References, Declaration, දිනය සහ Signature</summary>
+      <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="references" checked><span>References — CV එකේ පෙන්වන්න (on/off)</span></label><span class="head-quick" data-head-quick="references"><input type="color" data-hq="color" value="#0878c9" title="Heading පාට"><button type="button" data-hq="b"><b>B</b></button><button type="button" data-hq="i"><i>I</i></button><button type="button" data-hq="u"><u>U</u></button><button type="button" data-hq="smaller">A-</button><button type="button" data-hq="bigger">A+</button></span><label class="topic-toggle"><input type="checkbox" data-topic-toggle="declaration" checked><span>Declaration වාක්‍යය — CV එකේ පෙන්වන්න (on/off)</span></label><span class="head-quick" data-head-quick="declaration"><input type="color" data-hq="color" value="#0878c9" title="Heading පාට"><button type="button" data-hq="b"><b>B</b></button><button type="button" data-hq="i"><i>I</i></button><button type="button" data-hq="u"><u>U</u></button><button type="button" data-hq="smaller">A-</button><button type="button" data-hq="bigger">A+</button></span></div>
       <div id="refList"></div>
       <button class="add-btn" data-add="references" type="button">+ Reference එකක් එකතු කරන්න</button>
       <label>Declaration එක</label>
       <textarea data-field="declaration"></textarea>
+      <label class="check"><input type="checkbox" id="showDateSignature" checked><span><b>දිනය සහ අත්සන දාන්න තැන</b> — CV එකේ පෙන්වන්න (on/off)</span></label>
+      <p class="hint">Declaration වාක්‍යය off කළත්, මේක on නම් දිනය සහ අත්සන දාන්න තිත් ඉරි දෙක CV එකේ පේනවා.</p>
       <div class="grid2">
         <div><label>දිනය</label><input data-field="declDate" placeholder="2026-12-28"></div>
         <div><label>අත්සනට නම</label><input data-field="signName" placeholder="ඔබේ නම"></div>
@@ -1451,7 +1453,7 @@ const SWATCHES = ["#0099d8","#123a5f","#0f766e","#15803d","#7f1d2d","#c2410c","#
 
 function sampleState(){
   return {
-    template:"cyan", color:"#0099d8", density:"normal", photo:"", photoOriginal:"", showPhoto:true, signature:"", cvLang:"en", signPos:"right", font:"", signX:0, signY:0, photoSize:100, photoBorder:0,
+    template:"cyan", color:"#0099d8", density:"normal", photo:"", photoOriginal:"", showPhoto:true, showDateSignature:true, signature:"", cvLang:"en", signPos:"right", font:"", signX:0, signY:0, photoSize:100, photoBorder:0,
     lineHeight:1.45, letterSpacing:0, globalSize:100, pageMargin:13, secGap:11, headSize:100, headColor:"",
     hiddenSecs:{}, secOrder:["personal","education","ol","al","experience","references","declaration","custom"],
     customSecs:[{title:"",body:""}], bullet:"disc", sidebarW:62, photoShape:"", bgColor:"", bgPattern:"none",
@@ -1653,16 +1655,22 @@ function fmtDate(d){
   return d;
 }
 function declarationHtml(){
-  if(!state.declaration && !state.declDate && !state.signature && !state.signName) return "";
-  const signName = state.signName || state.signLabel || L("Signature","අත්සන");
+  const showSign = state.showDateSignature !== false;
+  const declarationHidden = !!(state.hiddenSecs && state.hiddenSecs.declaration);
+  if(!showSign && (declarationHidden || !state.declaration)) return "";
+  const signName = state.signName || state.signLabel || L("Signature","අත්සන","கையொப்பம்");
   const lineMm = Math.min(72, Math.max(40, signName.length * 2.6));
   const sign = `<span class="sign-box" style="width:${lineMm}mm">${state.signature
       ? `<img class="sign-img" src="${state.signature}" alt="Signature">`
       : `<span class="sign-space"></span>`}
     <span class="sign-line" style="width:${lineMm}mm">${esc(signName)}</span></span>`;
-  return sec(HN("declaration",L("Declaration","ප්‍රකාශය","அறிக்கை")), `
-    ${state.declaration ? `<p class="decl">${esc(state.declaration)}</p>` : ""}
-    <div class="sign-row" title="ඇදලා තැන මාරු කරන්න" style="transform:translate(${state.signX||0}px,${state.signY||0}px)"><span class="date-box"><span class="sign-space"></span><span class="date-line">${state.declDate ? esc(fmtDate(state.declDate)) : esc(state.dateLabel || L("Date","දිනය","தேதி"))}</span></span>${sign}</div>`, "decl-sec", "declaration");
+  const signRow = showSign
+    ? `<div class="sign-row" title="ඇදලා තැන මාරු කරන්න" style="transform:translate(${state.signX||0}px,${state.signY||0}px)"><span class="date-box"><span class="sign-space"></span><span class="date-line">${state.declDate ? esc(fmtDate(state.declDate)) : esc(state.dateLabel || L("Date","දිනය","தேதி"))}</span></span>${sign}</div>`
+    : "";
+  if(declarationHidden) return `<div class="cv-sec decl-sec sign-only">${signRow}</div>`;
+  const title = HN("declaration",L("Declaration","ප්‍රකාශය","அறிக்கை"));
+  const heading = (state.headHtml && state.headHtml.declaration) || esc(title);
+  return `<div class="cv-sec decl-sec"><h3 class="cv-h cv-h-declaration" contenteditable="true" data-head-edit="declaration" title="අකුරු select කරලා පාට/Bold හදන්න">${heading}</h3><div class="cv-sec-body cv-body-declaration">${state.declaration ? `<p class="decl">${esc(state.declaration)}</p>` : ""}</div>${signRow}</div>`;
 }
 function nameHtml(){
   return `<h2 class="cv-name el-name">${escF("name",state.name || "Your Name")}</h2>` +
@@ -2315,7 +2323,7 @@ function renderStaticFields(){
   $("#showPersonal").checked = !!state.showPersonal;
   $("#density").value = state.density;
   $("#customColor").value = state.color;
-  renderPhotoBox(); renderSigPreview(); $("#showPhoto").checked = state.showPhoto !== false; $("#signPos").value = state.signPos || "right"; $("#fontSelect").value = state.font || ""; $("#photoSize").value = state.photoSize || 100; $("#photoBorder").value = state.photoBorder || 0; syncLangBtn(); renderTplGrid(); renderSwatches();
+  renderPhotoBox(); renderSigPreview(); $("#showPhoto").checked = state.showPhoto !== false; $("#showDateSignature").checked = state.showDateSignature !== false; $("#signPos").value = state.signPos || "right"; $("#fontSelect").value = state.font || ""; $("#photoSize").value = state.photoSize || 100; $("#photoBorder").value = state.photoBorder || 0; syncLangBtn(); renderTplGrid(); renderSwatches();
 }
 function renderPhotoBox(){
   $("#photoBox").innerHTML = state.photo ? `<img src="${state.photo}" alt="Photo">` : "No Photo";
@@ -2404,6 +2412,7 @@ document.addEventListener("input", e => {
 });
 document.addEventListener("change", e => {
   if(e.target.id === "showPersonal"){ state.showPersonal = e.target.checked; renderPreview(); autosave(); }
+  if(e.target.id === "showDateSignature"){ state.showDateSignature = e.target.checked; renderPreview(); autosave(); }
   if(e.target.id === "density"){ state.density = e.target.value; renderPreview(); autosave(); }
 });
 document.addEventListener("click", e => {
@@ -2736,11 +2745,13 @@ function docxDocumentXml(){
   if(state.references.some(r=>r.name)) body += head("Reference") +
     state.references.filter(r=>r.name).map(r =>
       para(run(r.name,{b:1})) + (r.role?para(run(r.role)):"") + (r.phone?para(run(r.phone)):"")).join("");
-  if(state.declaration) body += head("Declaration") + para(run(state.declaration));
-  body += para(run(".............................."), {after:20});
-  body += para(run(state.declDate ? fmtDate(state.declDate) : "Date"), {after:200});
-  body += para(run(".............................."), {align:"right", after:20});
-  body += para(run(state.signName || "Signature"), {align:"right"});
+  if(state.declaration && !(state.hiddenSecs && state.hiddenSecs.declaration)) body += head("Declaration") + para(run(state.declaration));
+  if(state.showDateSignature !== false){
+    body += para(run(".............................."), {after:20});
+    body += para(run(state.declDate ? fmtDate(state.declDate) : "Date"), {after:200});
+    body += para(run(".............................."), {align:"right", after:20});
+    body += para(run(state.signName || "Signature"), {align:"right"});
+  }
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}
 <w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="900" w:right="1000" w:bottom="900" w:left="1000"/></w:sectPr>
@@ -2844,6 +2855,7 @@ function normalizeImportedState(imported){
   merged.secOrder = importedOrder.concat(mainOrder.filter(k => !importedOrder.includes(k)));
   merged.favs = Array.isArray(merged.favs) ? merged.favs.filter(x => typeof x === "string") : [];
   if(typeof merged.showPhoto !== "boolean") merged.showPhoto = true;
+  if(typeof merged.showDateSignature !== "boolean") merged.showDateSignature = true;
   if(typeof merged.showPersonal !== "boolean") merged.showPersonal = true;
   if(!["en","si","ta"].includes(merged.cvLang)) merged.cvLang = "en";
   if(!["normal","compact"].includes(merged.density)) merged.density = "normal";
