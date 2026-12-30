@@ -710,6 +710,15 @@ table.personal td.k{width:38%;font-weight:700;color:#475569}
 .sec-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #eef2f7}
 .sec-row b{flex:1;font-size:14px}
 
+.cv-page.aside-head-colour .cv-aside .cv-sec h3{color:var(--aside-head)}
+.cv-page.aside-text-colour .cv-aside{color:var(--aside-text)}
+table.personal td.k{width:1%;white-space:nowrap;padding-right:2mm}
+table.personal td.v{padding-left:0}
+table.personal.p-center{margin:0 auto;width:auto}
+table.personal.p-right{margin-left:auto;width:auto}
+.date-box{display:inline-block;text-align:center;min-width:34mm}
+.date-line{display:block;border-top:2px dotted currentColor;padding-top:1.5mm}
+
 footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 16px 30px;line-height:1.7}
 
 @media screen and (max-width:980px){
@@ -998,6 +1007,9 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
         <div><label>Photo හැඩය</label><select id="setPhotoShape"><option value="">Template එකේ විදියට</option><option value="ph-circle">රවුම්</option><option value="ph-square">හතරැස්</option><option value="ph-arch">Arch</option><option value="ph-rounded">Rounded</option></select></div>
         <div><label>Table style</label><select id="setTableStyle"><option value="">Template එකේ විදියට</option><option value="tbl-striped">Striped</option><option value="tbl-outline">Outline</option><option value="tbl-min">Minimal</option></select></div>
         <div><label>Table පේළි උස</label><input type="range" id="setRowPad" min="1" max="10" step="1"></div>
+        <div><label>Sidebar heading පාට</label><input type="color" id="setAsideHead" value="#ffffff"></div>
+        <div><label>Sidebar අකුරු පාට</label><input type="color" id="setAsideText" value="#ffffff"></div>
+        <div><label>Personal Details align</label><select id="setPersonalAlign"><option value="left">වමට</option><option value="center">මැදට</option><option value="right">දකුණට</option></select></div>
         <div><label>Date format</label><select id="setDateFmt"><option value="iso">2026-12-30</option><option value="dmy">30/12/2026</option><option value="long">30 December 2026</option></select></div>
       </div>
       <label>Section පෙන්වන්න/හංගන්න සහ පිළිවෙළ (⬆⬇)</label>
@@ -1254,7 +1266,7 @@ function sampleState(){
     lineHeight:1.45, letterSpacing:0, globalSize:100, pageMargin:13, secGap:11, headSize:100, headColor:"",
     hiddenSecs:{}, secOrder:["personal","education","ol","al","experience","references","declaration","custom"],
     customSecs:[{title:"",body:""}], bullet:"disc", sidebarW:62, photoShape:"", bgColor:"", bgPattern:"none",
-    qrText:"", coverTo:"", coverRole:"", coverBody:"", dateFmt:"iso", tableStyle:"", rowPad:4,
+    qrText:"", asideHeadColor:"", asideTextColor:"", personalAlign:"left", fmt:{}, coverTo:"", coverRole:"", coverBody:"", dateFmt:"iso", tableStyle:"", rowPad:4,
     name:"Nimal Perera", title:"Administrative & Accounts Executive",
     objective:"Dedicated and detail-oriented professional with 4+ years of experience in office administration, customer relations, and computerized accounting systems. Strong communication skills in Sinhala and English.",
     phone:"+94 7X XXX XXXX", email:"yourname@example.com", address:"Kadawatha, Sri Lanka",
@@ -1366,7 +1378,7 @@ function photoHtml(){
     : `<div class="cv-photo-empty">No Photo</div>`;
 }
 function L(en,si,ta){ return state.cvLang === "si" ? si : state.cvLang === "ta" && ta ? ta : en; }
-function objectiveHtml(){ return sec(L("Objective","අරමුණ","நோக்கம்"), state.objective ? `<p>${esc(state.objective)}</p>` : "", "", "objective"); }
+function objectiveHtml(){ return sec(L("Objective","අරමුණ","நோக்கம்"), state.objective ? `<p>${escF("objective",state.objective)}</p>` : "", "", "objective"); }
 function contactHtml(){
   const rows = [["Phone",state.phone],["Address",state.address],["Email",state.email]]
     .filter(([,v]) => v).map(([k,v]) => `<div class="contact-line"><b>${k}</b>${esc(v)}</div>`).join("");
@@ -1396,7 +1408,7 @@ function personalHtml(){
   ].filter(([,v]) => v);
   if(rows.length < 2) return "";
   return sec(L("Personal Details","පෞද්ගලික විස්තර","தனிப்பட்ட விவரங்கள்"),
-    `<table class="personal">${rows.map(([k,v])=>`<tr><td class="k">${esc(k)}</td><td>:&nbsp; ${esc(v)}</td></tr>`).join("")}</table>`, "", "personal");
+    `<table class="personal p-${state.personalAlign||"left"}">${rows.map(([k,v])=>`<tr><td class="k">${esc(k)} :</td><td class="v">${esc(v)}</td></tr>`).join("")}</table>`, "", "personal");
 }
 function educationHtml(){
   const items = state.education.filter(e => e.place || e.qual).map(e => `
@@ -1460,11 +1472,11 @@ function declarationHtml(){
     <span class="sign-line" style="width:${lineMm}mm">${esc(signName)}</span></span>`;
   return sec(L("Declaration","ප්‍රකාශය","அறிக்கை"), `
     ${state.declaration ? `<p class="decl">${esc(state.declaration)}</p>` : ""}
-    <div class="sign-row" title="ඇදලා තැන මාරු කරන්න" style="transform:translate(${state.signX||0}px,${state.signY||0}px)"><span>${state.declDate ? L("Date: ","දිනය: ","தேதி: ") + esc(fmtDate(state.declDate)) : ""}</span>${sign}</div>`, "decl-sec", "declaration");
+    <div class="sign-row" title="ඇදලා තැන මාරු කරන්න" style="transform:translate(${state.signX||0}px,${state.signY||0}px)"><span class="date-box"><span class="sign-space"></span><span class="date-line">${state.declDate ? esc(fmtDate(state.declDate)) : L("Date","දිනය","தேதி")}</span></span>${sign}</div>`, "decl-sec", "declaration");
 }
 function nameHtml(){
-  return `<h2 class="cv-name">${esc(state.name || "Your Name")}</h2>` +
-         (state.title ? `<div class="cv-title">${esc(state.title)}</div>` : "");
+  return `<h2 class="cv-name">${escF("name",state.name || "Your Name")}</h2>` +
+         (state.title ? `<div class="cv-title">${escF("title",state.title)}</div>` : "");
 }
 
 function buildCvHtml(tpl){
@@ -1762,10 +1774,66 @@ let fmtField = null;
 document.addEventListener("focusin", e => {
   if(e.target.matches && e.target.matches("input[type=text],input:not([type]),textarea")) fmtField = e.target;
 });
+
+/* hidden formatting ranges: markup never shows in form fields */
+function stripMarkup(t){
+  return String(t ?? "")
+    .replace(/\*\*([\s\S]*?)\*\*/g,"$1").replace(/__([\s\S]*?)__/g,"$1")
+    .replace(/\*([^\*]+?)\*/g,"$1")
+    .replace(/\[(?:c:#[0-9a-fA-F]+|f:[A-Za-z ]+|s:\d+|a:[a-z]+|caps)\]([\s\S]*?)\[\/(?:c|f|s|a|caps)\]/g,"$1");
+}
+function styleFromOpen(open){
+  if(open === "**") return {b:1};
+  if(open === "*") return {i:1};
+  if(open === "__") return {u:1};
+  if(open === "[caps]") return {caps:1};
+  let m = open.match(/^\[c:(#[0-9a-fA-F]+)\]$/); if(m) return {color:m[1]};
+  m = open.match(/^\[f:([A-Za-z ]+)\]$/); if(m) return {font:m[1]};
+  m = open.match(/^\[s:(\d+)\]$/); if(m) return {size:+m[1]};
+  m = open.match(/^\[a:([a-z]+)\]$/); if(m) return {align:m[1]};
+  return null;
+}
+function escF(key, text){
+  const ranges = (state.fmt && state.fmt[key]) || [];
+  const plain = stripMarkup(text);
+  if(!ranges.length) return esc(text);
+  const points = new Set([0, plain.length]);
+  ranges.forEach(r => { points.add(Math.max(0,Math.min(plain.length,r.a))); points.add(Math.max(0,Math.min(plain.length,r.b))); });
+  const pts = [...points].sort((x,y)=>x-y);
+  let out = "";
+  for(let i=0;i<pts.length-1;i++){
+    const a=pts[i], b=pts[i+1]; if(a===b) continue;
+    const seg = plain.slice(a,b);
+    const st = {};
+    ranges.filter(r=>r.a<=a && r.b>=b).forEach(r=>Object.assign(st,r.st));
+    let html = esc(seg), css = [];
+    if(st.color) css.push("color:"+st.color);
+    if(st.font) css.push(`font-family:'${st.font}','Noto Sans Sinhala',sans-serif`);
+    if(st.size) css.push("font-size:"+Math.min(72,Math.max(6,st.size))+"pt");
+    if(st.caps) css.push("text-transform:uppercase");
+    if(st.align) css.push("display:block;text-align:"+st.align);
+    if(css.length) html = `<span style="${css.join(";")}">${html}</span>`;
+    if(st.b) html = `<b>${html}</b>`;
+    if(st.i) html = `<i>${html}</i>`;
+    if(st.u) html = `<u>${html}</u>`;
+    out += html;
+  }
+  return out;
+}
 function wrapSelection(open, close){
   const f = fmtField;
   if(!f || !document.contains(f)){ toast("මුලින් අකුරු තියෙන field එකක් select කරන්න"); return; }
   const a = f.selectionStart ?? f.value.length, b = f.selectionEnd ?? f.value.length;
+  const key = f.dataset && f.dataset.field;
+  const st = styleFromOpen(open);
+  if(key && st && b > a){
+    state.fmt = state.fmt || {};
+    state.fmt[key] = (state.fmt[key] || []).concat([{a, b, st}]);
+    f.focus(); f.setSelectionRange(a, b);
+    renderPreview(); autosave();
+    toast("✏️ Formatting එක දැම්මා");
+    return;
+  }
   const sel = f.value.slice(a,b) || "අකුරු";
   f.value = f.value.slice(0,a) + open + sel + close + f.value.slice(b);
   f.focus(); f.setSelectionRange(a+open.length, a+open.length+sel.length);
@@ -1821,6 +1889,10 @@ function applyLayoutStyle(){
     if(state.headColor){ pg.style.setProperty("--head-colour", state.headColor); pg.classList.add("head-colour"); }
     else pg.classList.remove("head-colour");
     if(state.bgColor) pg.style.backgroundColor = state.bgColor; else pg.style.backgroundColor = "";
+    if(state.asideHeadColor){ pg.style.setProperty("--aside-head", state.asideHeadColor); pg.classList.add("aside-head-colour"); }
+    else pg.classList.remove("aside-head-colour");
+    if(state.asideTextColor){ pg.style.setProperty("--aside-text", state.asideTextColor); pg.classList.add("aside-text-colour"); }
+    else pg.classList.remove("aside-text-colour");
     pg.classList.toggle("bg-dots", state.bgPattern === "dots");
     pg.classList.toggle("bg-lines", state.bgPattern === "lines");
     pg.classList.toggle("bullet-check", state.bullet === "check");
@@ -1882,7 +1954,8 @@ const SET_BIND = [
   ["#setBgPattern","bgPattern",String],["#setBullet","bullet",String],
   ["#setSidebarW","sidebarW",Number],["#setPhotoShape","photoShape",String],
   ["#setTableStyle","tableStyle",String],["#setRowPad","rowPad",Number],
-  ["#setDateFmt","dateFmt",String],
+  ["#setDateFmt","dateFmt",String],["#setAsideHead","asideHeadColor",String],
+  ["#setAsideText","asideTextColor",String],["#setPersonalAlign","personalAlign",String],
 ];
 function syncSettings(){
   SET_BIND.forEach(([sel,key]) => { const el = $(sel); if(el && state[key] !== undefined && state[key] !== "") el.value = state[key]; });
@@ -2041,7 +2114,7 @@ function renderLists(){
   }
 }
 function renderStaticFields(){
-  $$("[data-field]").forEach(el => { el.value = state[el.dataset.field] ?? ""; });
+  $$("[data-field]").forEach(el => { el.value = stripMarkup(state[el.dataset.field] ?? ""); });
   $("#showPersonal").checked = !!state.showPersonal;
   $("#density").value = state.density;
   $("#customColor").value = state.color;
