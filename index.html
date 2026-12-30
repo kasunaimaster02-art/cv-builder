@@ -1434,7 +1434,7 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
 <div id="previewOverlay" hidden role="dialog" aria-label="CV preview">
   <div class="ov-bar"><span id="ovTitle">A4 PREVIEW</span>
     <span class="ov-zoom"><button id="ovZoomOut" type="button" aria-label="Preview පොඩි කරන්න">−</button><button id="ovZoomIn" type="button" aria-label="Preview ලොකු කරන්න">+</button></span><button id="ovClose" type="button">✕ වහන්න</button></div>
-  <div id="ovHint">✏️ Heading එකක් හෝ ලොකු නම tap කරන්න — ඒ වචනය select වෙනවා. Long touch කළොත් සම්පූර්ණ heading එකම select වෙනවා. ඇඟිල්ල ඇදලා ඕනි තැනට select කරන්නත් පුළුවන්. (v14)</div>
+  <div id="ovHint">✏️ Heading එකක් හෝ ලොකු නම tap කරන්න — ඒ වචනය select වෙනවා. Long touch කළොත් සම්පූර්ණ heading එකම select වෙනවා. ඇඟිල්ල ඇදලා ඕනි තැනට select කරන්නත් පුළුවන්. (v15)</div>
   <div id="ovScale"><div id="ovPage" class="cv-page"></div></div>
 </div>
 <footer class="appfoot">
@@ -1939,7 +1939,15 @@ function renderPreviewNow(){
   page.innerHTML = buildCvHtml(tpl);
   $("#previewTitle").textContent = "A4 LIVE PREVIEW — " + tpl.name.toUpperCase();
   requestAnimationFrame(fitPreview);
-  refreshOverlay(); applyFont(); applyPhotoStyle(); applyLayoutStyle(); applyElStyles(); applyExtras();
+  refreshOverlay();
+  if(window.matchMedia("(max-width:980px)").matches || window.matchMedia("(pointer:coarse)").matches){
+    document.querySelectorAll("[data-head-edit],[data-name-edit]").forEach(el => {
+      el.removeAttribute("contenteditable");
+      el.setAttribute("inputmode", "none");
+      el.setAttribute("tabindex", "-1");
+    });
+  }
+  applyFont(); applyPhotoStyle(); applyLayoutStyle(); applyElStyles(); applyExtras();
   clearTimeout(miniTimer);
   miniTimer = setTimeout(refreshMinis, 900);
 }
@@ -1993,6 +2001,13 @@ function refreshOverlay(){
   const box = $("#ovScale");
   box.style.width = avail + "px";
   box.style.height = (page.offsetHeight * scale) + "px";
+  if(window.matchMedia("(max-width:980px)").matches || window.matchMedia("(pointer:coarse)").matches){
+    page.querySelectorAll("[data-head-edit],[data-name-edit]").forEach(el => {
+      el.removeAttribute("contenteditable");
+      el.setAttribute("inputmode", "none");
+      el.setAttribute("tabindex", "-1");
+    });
+  }
 }
 $("#floatPreview").addEventListener("click", () => {
   $("#previewOverlay").hidden = false;
@@ -3588,6 +3603,15 @@ $("#objectiveHeadAlign").addEventListener("change", e => {
     return true;
   }
   window.__cvApplyTouchStyle = applyTouchStyle;
+  document.addEventListener("touchstart", e => {
+    if(e.target.closest && e.target.closest("[data-head-edit],[data-name-edit]")) e.preventDefault();
+  }, {capture:true, passive:false});
+  document.addEventListener("click", e => {
+    if(touchMode && e.target.closest && e.target.closest("[data-head-edit],[data-name-edit]")){
+      e.preventDefault(); e.stopPropagation();
+      if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    }
+  }, true);
   document.addEventListener("contextmenu", e => {
     if(e.target.closest && e.target.closest("[data-head-edit],[data-name-edit]")) e.preventDefault();
   });
