@@ -598,6 +598,7 @@ table.personal td.k{width:38%;font-weight:700;color:#475569}
   color:#fff;font-weight:900;padding:6px 4px 12px;z-index:2}
 #ovClose{background:#fff;color:#0b2a4a;border:none;border-radius:999px;padding:11px 18px;font-weight:900;cursor:pointer}
 #ovScale{margin:0 auto;position:relative}
+#ovHint{display:none}
 #ovPage{transform-origin:top left;box-shadow:0 10px 36px rgba(0,0,0,.5)}
 @media print{#floatPreview,#previewOverlay{display:none !important}}
 
@@ -966,6 +967,9 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
   #selToolbar select{grid-column:span 2;width:100%;max-width:none;height:46px;padding:6px 8px !important;font-size:14px !important;box-sizing:border-box}
   #selToolbar input[type=color]{width:100%;height:46px;padding:4px !important;box-sizing:border-box;background:#fff;border-radius:11px}
   #selToolbar button{min-width:0;width:100%;height:46px;padding:0;font-size:16px;border-radius:11px}
+
+  [data-head-edit],[data-name-edit]{-webkit-user-select:text;user-select:text;touch-action:none;-webkit-touch-callout:none;cursor:pointer}
+  #ovHint{display:block;color:#dbeafe;font-size:13px;line-height:1.45;text-align:center;padding:9px 8px 2px}
   #previewOverlay .ov-bar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px}
   #ovTitle{font-size:13.5px;line-height:1.3;overflow:hidden}
   .ov-zoom button{min-width:42px;min-height:42px}
@@ -1430,6 +1434,7 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
 <div id="previewOverlay" hidden role="dialog" aria-label="CV preview">
   <div class="ov-bar"><span id="ovTitle">A4 PREVIEW</span>
     <span class="ov-zoom"><button id="ovZoomOut" type="button" aria-label="Preview පොඩි කරන්න">−</button><button id="ovZoomIn" type="button" aria-label="Preview ලොකු කරන්න">+</button></span><button id="ovClose" type="button">✕ වහන්න</button></div>
+  <div id="ovHint">✏️ Heading එකක් හෝ ලොකු නම tap කරන්න — ඒ වචනය select වෙනවා. Long touch කළොත් සම්පූර්ණ heading එකම select වෙනවා. ඇඟිල්ල ඇදලා ඕනි තැනට select කරන්නත් පුළුවන්.</div>
   <div id="ovScale"><div id="ovPage" class="cv-page"></div></div>
 </div>
 <footer class="appfoot">
@@ -3517,6 +3522,88 @@ $("#objectiveHeadAlign").addEventListener("change", e => {
     rememberSelection();
     saveHead();
   }));
+
+  /* Phone: tap a word, long-touch whole heading, or drag to select */
+  function showBarFor(head, range){
+    currentHead = head;
+    savedRange = range.cloneRange();
+    const sel = window.getSelection();
+    sel.removeAllRanges(); sel.addRange(range.cloneRange());
+    bar.hidden = false;
+  }
+  function caretAt(x, y){
+    if(document.caretRangeFromPoint) return document.caretRangeFromPoint(x, y);
+    const pos = document.caretPositionFromPoint && document.caretPositionFromPoint(x, y);
+    if(!pos) return null;
+    const r = document.createRange(); r.setStart(pos.offsetNode, pos.offset); r.collapse(true); return r;
+  }
+  function wordRange(x, y, head){
+    const caret = caretAt(x, y);
+    if(!caret || !head.contains(caret.startContainer)) return null;
+    const node = caret.startContainer;
+    if(node.nodeType !== 3) return null;
+    const text = node.textContent;
+    let i = Math.min(caret.startOffset, text.length);
+    const wordChar = ch => /[\p{L}\p{M}\p{N}]/u.test(ch || "");
+    if(i >= text.length || !wordChar(text[i])) i--;
+    if(i < 0 || !wordChar(text[i])) return null;
+    let a = i, b = i + 1;
+    while(a > 0 && wordChar(text[a - 1])) a--;
+    while(b < text.length && wordChar(text[b])) b++;
+    const r = document.createRange(); r.setStart(node, a); r.setEnd(node, b); return r;
+  }
+  let touchStart = null, longTimer = null, longDone = false, dragRange = null;
+  document.addEventListener("contextmenu", e => {
+    if(e.target.closest && e.target.closest("[data-head-edit],[data-name-edit]")) e.preventDefault();
+  });
+  document.addEventListener("pointerdown", e => {
+    const head = e.target.closest && e.target.closest("[data-head-edit],[data-name-edit]");
+    if(!head || e.pointerType === "mouse") return;
+    touchStart = {x:e.clientX, y:e.clientY, t:Date.now(), head};
+    longDone = false; dragRange = caretAt(e.clientX, e.clientY);
+    clearTimeout(longTimer);
+    longTimer = setTimeout(() => {
+      if(!touchStart) return;
+      longDone = true;
+      const r = document.createRange(); r.selectNodeContents(head);
+      showBarFor(head, r);
+      if(navigator.vibrate) navigator.vibrate(25);
+    }, 480);
+  }, true);
+  document.addEventListener("pointermove", e => {
+    if(!touchStart || e.pointerType === "mouse") return;
+    const dx = e.clientX - touchStart.x, dy = e.clientY - touchStart.y;
+    if(Math.hypot(dx, dy) < 9) return;
+    clearTimeout(longTimer);
+    const end = caretAt(e.clientX, e.clientY);
+    if(!dragRange || !end || !touchStart.head.contains(end.startContainer)) return;
+    e.preventDefault();
+    const r = document.createRange();
+    try{
+      if(dragRange.compareBoundaryPoints(Range.START_TO_START, end) <= 0){
+        r.setStart(dragRange.startContainer, dragRange.startOffset);
+        r.setEnd(end.startContainer, end.startOffset);
+      }else{
+        r.setStart(end.startContainer, end.startOffset);
+        r.setEnd(dragRange.startContainer, dragRange.startOffset);
+      }
+      if(!r.collapsed) showBarFor(touchStart.head, r);
+    }catch(err){}
+  }, {capture:true, passive:false});
+  document.addEventListener("pointerup", e => {
+    if(!touchStart || e.pointerType === "mouse") return;
+    clearTimeout(longTimer);
+    const quick = Date.now() - touchStart.t < 480;
+    const moved = Math.hypot(e.clientX - touchStart.x, e.clientY - touchStart.y);
+    const head = touchStart.head;
+    touchStart = null;
+    if(longDone || moved >= 9 || !quick) return;
+    const r = wordRange(e.clientX, e.clientY, head);
+    if(r){ e.preventDefault(); showBarFor(head, r); }
+  }, true);
+  bar.addEventListener("pointerdown", e => {
+    if(e.target.closest("button")) e.preventDefault();
+  });
   document.addEventListener("input", e => {
     if(e.target.matches && e.target.matches("[data-head-edit],[data-name-edit]")){ currentHead = e.target; saveHead(); }
   });
