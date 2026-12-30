@@ -821,6 +821,9 @@ table.personal.p-right{margin-left:auto;width:auto}
 .cv-h[contenteditable]:focus{outline:2px dashed #0878c9;outline-offset:2px}
 @media print{#selToolbar{display:none!important}.cv-h[contenteditable]{outline:none!important}}
 
+.cv-page{contain:layout style}
+.tpl-mini{content-visibility:auto}
+
 footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 16px 30px;line-height:1.7}
 
 @media screen and (max-width:980px){
@@ -1708,7 +1711,13 @@ function buildCvHtml(tpl){
   }
 }
 let miniTimer = null;
+let _rpQueued=false;
 function renderPreview(){
+  if(_rpQueued) return;
+  _rpQueued=true;
+  requestAnimationFrame(()=>{ _rpQueued=false; renderPreviewNow(); });
+}
+function renderPreviewNow(){
   const tpl = TEMPLATES.find(t => t.id === state.template) || TEMPLATES[0];
   const page = $("#cvPage");
   page.className = "cv-page tpl-" + tpl.id + (tpl.mods ? " gen " + tpl.mods : "") + " sign-pos-" + (state.signPos||"right") + (state.density === "compact" ? " compact" : "");
@@ -2908,7 +2917,7 @@ $("#btnAutoFit").addEventListener("click",()=>{
   const target=1122; /* A4 px at 96dpi approx */
   let guard=0;
   while(page.scrollHeight>target && scale>70 && guard++<40){
-    scale-=2; state.fontScale=scale; renderPreview();
+    scale-=2; state.fontScale=scale; renderPreviewNow();
   }
   autosave();
   toast(page.scrollHeight<=target ? "📄 1 පිටුවට ගැලපුණා ("+scale+"%)" : "තව අඩු කරන්න බෑ — විස්තර අඩු කරන්න");
