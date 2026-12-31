@@ -977,6 +977,14 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
   .ov-zoom{display:inline-flex;gap:6px}
   .ov-zoom button{min-width:44px;min-height:44px;border:none;border-radius:999px;background:#fff;color:#0b2a4a;font-size:19px;font-weight:900}
 }
+
+#logoOverlay{position:fixed;inset:0;z-index:300;background:radial-gradient(circle at 50% 38%,#3b1470 0,#160a33 62%,#09041c 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:28px;box-sizing:border-box;text-align:center}
+#logoOverlay[hidden]{display:none}
+#logoOverlay img{width:min(82vw,62vh,560px);height:auto;border-radius:18%;box-shadow:0 30px 90px rgba(0,0,0,.55)}
+#logoOverlay .logo-credit{color:#fff;font-size:clamp(22px,5vw,38px);font-weight:900;line-height:1.35;text-shadow:0 3px 18px rgba(0,0,0,.45)}
+#logoOverlay .logo-credit span{display:block;color:#fbbf24;font-size:clamp(26px,6vw,46px);margin-top:4px}
+#logoClose{position:absolute;top:calc(16px + env(safe-area-inset-top));right:16px;width:52px;height:52px;border:none;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:24px;cursor:pointer}
+@media print{#logoOverlay{display:none !important}}
 @media screen and (min-width:981px){.ov-zoom{display:none}}
 @media print{#mobileNav,#mobileSheet,#mobileScrim{display:none !important}}
 </style>
@@ -984,7 +992,7 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
 <body>
 <header class="appbar">
   <div>
-    <h1 style="display:flex;align-items:center;gap:10px"><img class="app-logo" src="icon-192.png?v=3" alt="CV Maker logo" width="40" height="40" style="width:40px;height:40px;border-radius:11px;flex:none">CV / Resume Maker</h1>
+    <h1 style="display:flex;align-items:center;gap:10px"><button type="button" id="logoBtn" aria-label="Logo එක ලොකුවට බලන්න" title="Logo එක ලොකුවට බලන්න" style="border:none;background:none;padding:0;cursor:pointer;flex:none;line-height:0"><img class="app-logo" src="icon-192.png?v=3" alt="CV Maker logo" width="40" height="40" style="width:40px;height:40px;border-radius:11px;flex:none"></button>CV / Resume Maker</h1>
     <div class="mobile-save">✓ Auto save වෙනවා · Templates 152</div><div class="sub">සිංහල CV සාදන්න · Live A4 Preview · ඔබේ විස්තර browser එකේ විතරයි — server එකකට යන්නේ නැහැ</div>
   </div>
   <nav class="actions">
@@ -1442,6 +1450,12 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
   ඔබ පුරවන විස්තර යන්නේ ඔබේ browser එකේ local storage එකට විතරයි.
 </footer>
 
+
+<div id="logoOverlay" hidden role="dialog" aria-label="CV Maker logo">
+  <button type="button" id="logoClose" aria-label="වහන්න">✕</button>
+  <img src="icon-512.png?v=3" alt="CV Maker logo">
+  <div class="logo-credit">මේක හැදුවේ<span>Kasun Madhushanka</span></div>
+</div>
 <div id="selToolbar" hidden>
   <select id="selFont" title="Font එක"><option value="">Font</option><option>Times New Roman</option><option>Georgia</option><option>Playfair Display</option><option>Merriweather</option><option>Lora</option><option>Poppins</option><option>Roboto</option><option>Open Sans</option><option>Montserrat</option><option>Oswald</option><option>Raleway</option></select>
   <input type="color" id="selColor" value="#ff0000" title="පාට">
@@ -4184,6 +4198,17 @@ refreshAll();
   applyMobileAccordion();
 })();
 
+
+/* Logo: tap/click -> full-screen logo with creator credit */
+(function(){
+  const overlay = document.querySelector("#logoOverlay");
+  const open = () => { overlay.hidden = false; document.body.style.overflow = "hidden"; };
+  const close = () => { overlay.hidden = true; document.body.style.overflow = ""; };
+  document.querySelector("#logoBtn")?.addEventListener("click", open);
+  document.querySelector("#logoClose")?.addEventListener("click", close);
+  overlay?.addEventListener("click", e => { if(e.target === overlay) close(); });
+  document.addEventListener("keydown", e => { if(e.key === "Escape" && !overlay.hidden) close(); });
+})();
 </script>
 
 </body>
