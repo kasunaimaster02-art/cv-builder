@@ -4228,18 +4228,38 @@ refreshAll();
 })();
 
 
-/* Kasun's New Year greeting: every entry on 1 January 2027 only */
+/* Kasun's New Year greeting: every entry on 1 January 2027 only.
+   Also checks when an installed app is resumed (no page reload) and at midnight. */
 (function(){
   var overlay = document.querySelector("#greetingOverlay");
   if(!overlay) return;
-  var now = new Date();
   var preview = new URLSearchParams(location.search).get("greeting") === "preview";
-  var isGreetingDay = now.getFullYear() === 2027 && now.getMonth() === 0 && now.getDate() === 1;
-  function close(){ overlay.hidden = true; document.body.style.overflow = ""; }
+  var dismissed = false;
+  var wasGreetingDay = false;
+  function isGreetingDay(){
+    var now = new Date();
+    return now.getFullYear() === 2027 && now.getMonth() === 0 && now.getDate() === 1;
+  }
+  function show(){ overlay.hidden = false; document.body.style.overflow = "hidden"; }
+  function close(){ overlay.hidden = true; document.body.style.overflow = ""; dismissed = true; }
+  function check(entry){
+    var today = isGreetingDay();
+    if(preview){ if(entry && !dismissed) show(); return; }
+    if(today && (entry || !wasGreetingDay) && !dismissed) show();
+    if(!today && !overlay.hidden) close();
+    wasGreetingDay = today;
+  }
   document.querySelector("#greetingClose").addEventListener("click", close);
   overlay.addEventListener("click", function(e){ if(e.target === overlay) close(); });
   document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !overlay.hidden) close(); });
-  if(isGreetingDay || preview){ overlay.hidden = false; document.body.style.overflow = "hidden"; }
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState === "hidden"){ dismissed = false; }
+    else { check(true); }
+  });
+  window.addEventListener("pageshow", function(){ check(true); });
+  window.addEventListener("focus", function(){ check(false); });
+  setInterval(function(){ check(false); }, 30000);
+  check(true);
 })();
 </script>
 
