@@ -985,6 +985,15 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
 #logoOverlay .logo-credit span{display:block;color:#fbbf24;font-size:clamp(26px,6vw,46px);margin-top:4px}
 #logoClose{position:absolute;top:calc(16px + env(safe-area-inset-top));right:16px;width:52px;height:52px;border:none;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:24px;cursor:pointer}
 @media print{#logoOverlay{display:none !important}}
+
+
+#greetingOverlay{position:fixed;inset:0;z-index:400;background:rgba(5,8,25,.88);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
+#greetingOverlay[hidden]{display:none}
+#greetingOverlay .g-wrap{position:relative;animation:gPop .45s ease both}
+#greetingOverlay img{display:block;width:auto;height:auto;width:min(94vw,61dvh,540px);max-height:92dvh;border-radius:22px;box-shadow:0 30px 90px rgba(0,0,0,.65)}
+#greetingClose{position:absolute;top:12px;right:12px;width:46px;height:46px;border:none;border-radius:50%;background:rgba(10,10,30,.62);color:#fff;font-size:21px;cursor:pointer;z-index:2;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+@keyframes gPop{from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@media print{#greetingOverlay{display:none !important}}
 @media screen and (min-width:981px){.ov-zoom{display:none}}
 @media print{#mobileNav,#mobileSheet,#mobileScrim{display:none !important}}
 </style>
@@ -1451,6 +1460,14 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
 </footer>
 
 
+
+
+<div id="greetingOverlay" hidden role="dialog" aria-label="Happy New Year 2027 greeting">
+  <div class="g-wrap">
+    <button type="button" id="greetingClose" aria-label="වහන්න">✕</button>
+    <img src="greeting-2027.jpg" alt="Happy New Year 2027 — This greeting is shared by Kasun Madhushanka">
+  </div>
+</div>
 <div id="logoOverlay" hidden role="dialog" aria-label="CV Maker logo">
   <button type="button" id="logoClose" aria-label="වහන්න">✕</button>
   <img src="icon-512.png?v=3" alt="CV Maker logo">
@@ -4208,6 +4225,21 @@ refreshAll();
   document.querySelector("#logoClose")?.addEventListener("click", close);
   overlay?.addEventListener("click", e => { if(e.target === overlay) close(); });
   document.addEventListener("keydown", e => { if(e.key === "Escape" && !overlay.hidden) close(); });
+})();
+
+
+/* Kasun's New Year greeting: every entry on 1 January 2027 only */
+(function(){
+  var overlay = document.querySelector("#greetingOverlay");
+  if(!overlay) return;
+  var now = new Date();
+  var preview = new URLSearchParams(location.search).get("greeting") === "preview";
+  var isGreetingDay = now.getFullYear() === 2027 && now.getMonth() === 0 && now.getDate() === 1;
+  function close(){ overlay.hidden = true; document.body.style.overflow = ""; }
+  document.querySelector("#greetingClose").addEventListener("click", close);
+  overlay.addEventListener("click", function(e){ if(e.target === overlay) close(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !overlay.hidden) close(); });
+  if(isGreetingDay || preview){ overlay.hidden = false; document.body.style.overflow = "hidden"; }
 })();
 </script>
 
