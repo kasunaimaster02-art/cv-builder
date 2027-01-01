@@ -103,7 +103,7 @@ input[type=color]{width:52px;height:38px;padding:3px;cursor:pointer}
 .kb button.wide{min-width:96px;font-size:13px;font-weight:700}
 
 /* ---------- preview ---------- */
-.preview-wrap{position:sticky;top:76px}
+.preview-wrap{position:sticky;top:76px;min-width:0}
 .preview-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin-bottom:12px}
 .preview-bar b{font-size:14px}
 .preview-bar .muted{color:var(--muted);font-size:12.5px}
@@ -138,6 +138,7 @@ table.personal td.k{width:38%;font-weight:700;color:#475569}
 .lang-row{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
 .decl{white-space:pre-line;color:#374151}
 .ref-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}
+.other-quals{margin:2px 0 0 18px;padding:0}.other-quals li{margin:2px 0}
 .sign-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:13px;font-size:8.9pt}
 .sign-box{text-align:center;min-width:42mm}
 .sign-img{display:block;height:16mm;max-width:46mm;object-fit:contain;margin:0 auto 1mm}
@@ -627,13 +628,13 @@ table.personal td.k{width:38%;font-weight:700;color:#475569}
 /* ===== device-customized UI ===== */
 /* Desktop: wider form, 3-column gallery, roomier preview */
 @media screen and (min-width:1200px){
-  .layout{grid-template-columns:580px 1fr;gap:20px}
+  .layout{grid-template-columns:580px minmax(0,1fr);gap:20px}
   .tpl-grid{grid-template-columns:repeat(3,1fr)}
   .panel{padding:8px 20px 20px}
   .toolbar button{flex:0 1 auto;padding:11px 18px}
 }
 @media screen and (min-width:981px) and (max-width:1199px){
-  .layout{grid-template-columns:480px 1fr}
+  .layout{grid-template-columns:480px minmax(0,1fr)}
   .tpl-grid{grid-template-columns:repeat(2,1fr)}
 }
 /* Phone: big touch targets, no input zoom, safe areas, bottom spacing */
@@ -1251,6 +1252,16 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:12.5px;padding:8px
       <button class="add-btn" data-add="al" type="button">+ විෂයක් එකතු කරන්න</button>
     </details>
 
+    <details open>
+      <summary>7B · Other Qualifications</summary>
+      <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="otherquals" checked><span>Other Qualifications — CV එකේ පෙන්වන්න (on/off)</span></label></div>
+      <label>Other Qualifications — එක පේළියකට එක සුදුසුකමක් type කරන්න</label>
+      <textarea data-field="otherQuals" rows="5" placeholder="Diploma in Computer Studies – 2022&#10;NVQ Level 4 Certificate&#10;English Language Course – British Council"></textarea>
+      <label>පිළිවෙළ පෙන්වන විදිය</label>
+      <select data-field="otherQualStyle"><option value="number">අංක දාලා (1. 2. 3.)</option><option value="bullet">Bullet දාලා (•)</option><option value="none">අංක / bullet නැතුව</option></select>
+      <p class="hint">A/L සහ O/L results වලට යටින් CV එකේ පේනවා. එක පේළියකට එක සුදුසුකමක් ලියන්න.</p>
+    </details>
+
     <details>
       <summary>8 · Working Experience</summary>
       <div class="topic-toggles"><label class="topic-toggle"><input type="checkbox" data-topic-toggle="experience" checked><span>Working Experience — CV එකේ පෙන්වන්න (on/off)</span></label><span class="head-quick" data-head-quick="experience"><select data-hq="font" title="Heading font එක" aria-label="Heading font එක"><option value="">Font</option><option>Times New Roman</option><option>Georgia</option><option>Playfair Display</option><option>Merriweather</option><option>Lora</option><option>Poppins</option><option>Roboto</option><option>Open Sans</option><option>Montserrat</option><option>Oswald</option><option>Raleway</option></select><input type="color" data-hq="color" value="#0878c9" title="Heading පාට"><button type="button" data-hq="b"><b>B</b></button><button type="button" data-hq="i"><i>I</i></button><button type="button" data-hq="u"><u>U</u></button><button type="button" data-hq="smaller">A-</button><button type="button" data-hq="bigger">A+</button></span></div>
@@ -1691,7 +1702,7 @@ function sampleState(){
     ],
     olYear:"2013", olIndex:"",
     ol:[["Buddhism","A"],["Sinhala","A"],["Mathematics","A"],["History","A"],["Science","B"],["English","B"],["Commerce","A"],["ICT","A"],["Tamil","C"]].map(([subject,grade])=>({subject,grade})),
-    alYear:"2016", alStream:"Commerce", alIndex:"",
+    alYear:"2016", alStream:"Commerce", alIndex:"", otherQuals:"Diploma in Computerized Accounting – 2021\nCertificate in English Language\nNVQ Level 4 – Office Administration", otherQualStyle:"number",
     al:[["Accounting","B"],["Business Studies","B"],["Economics","C"]].map(([subject,grade])=>({subject,grade})),
     experience:[
       {role:"Accounts & Office Coordinator", company:"Example Distributors (Pvt) Ltd", period:"2022 – Present", desc:"Managed daily invoicing, supplier payments, petty cash, and client correspondence."},
@@ -1710,7 +1721,7 @@ function blankState(){
   Object.assign(s,{photo:"",photoOriginal:"",name:"",title:"",objective:"",phone:"",email:"",address:"",dob:"",gender:"",civil:"",
     nationality:"",religion:"",visa:"",nic:"",passport:"",skills:"",languages:[{name:"Sinhala",level:5}],
     education:[{place:"",qual:"",year:""}],olYear:"",olIndex:"",ol:[{subject:"",grade:""}],
-    alYear:"",alStream:"",alIndex:"",al:[{subject:"",grade:""}],
+    alYear:"",alStream:"",alIndex:"",al:[{subject:"",grade:""}],otherQuals:"",otherQualStyle:"number",
     experience:[{role:"",company:"",period:"",desc:""}],references:[{name:"",role:"",phone:""}],
     signName:"",signature:""});
   return s;
@@ -1777,9 +1788,10 @@ function qrHtml(){
 }
 function mainSecs(ol, al, skipPersonal){
   const map = {personal:personalHtml, education:educationHtml, ol:()=>ol, al:()=>al,
-    experience:experienceHtml, references:referencesHtml, declaration:declarationHtml, custom:customSecsHtml};
+    experience:experienceHtml, references:referencesHtml, declaration:declarationHtml, custom:customSecsHtml, otherquals:otherQualsHtml};
   let order = (state.secOrder && state.secOrder.length) ? state.secOrder.slice() : Object.keys(map);
   if(!order.includes("declaration")) order.push("declaration");
+  if(!order.includes("otherquals")) order.splice(Math.max(0,order.indexOf("al")+1),0,"otherquals");
   return order.filter(k => !(skipPersonal && k==="personal")).map(k => map[k] ? map[k]() : "").join("") + qrHtml() + (state.footerText ? `<div class="cv-footer">${esc(state.footerText)}</div>` : "");
 }
 function photoHtml(){
@@ -1827,6 +1839,15 @@ function educationHtml(){
     <div class="cv-item"><div class="head"><span>${esc(e.place)}</span><span>${esc(e.year)}</span></div>
     ${e.qual ? `<div class="sub">${esc(e.qual)}</div>` : ""}</div>`).join("");
   return sec(HN("education",L("Education","අධ්‍යාපනය","கல்வி")), items, "", "education");
+}
+function otherQualsHtml(){
+  const items = lines(state.otherQuals||"");
+  if(!items.length) return "";
+  const style = state.otherQualStyle || "number";
+  const list = style === "none"
+    ? items.map(x=>`<div>${esc(x)}</div>`).join("")
+    : `<${style==="number"?"ol":"ul"} class="other-quals">${items.map(x=>`<li>${esc(x)}</li>`).join("")}</${style==="number"?"ol":"ul"}>`;
+  return sec(HN("otherquals",L("Other Qualifications","වෙනත් සුදුසුකම්","பிற தகுதிகள்")), list, "", "otherquals");
 }
 function resultTable(title, year, extra, indexNo, rows){
   const clean = rows.filter(r => r.subject);
@@ -1926,7 +1947,7 @@ function buildCvHtml(tpl){
     return `
       <div class="cv-flex">
         <div class="eq-left">${photoHtml()}${nameHtml()}${contactHtml()}${personalHtml()}${educationHtml()}${ol}</div>
-        <div class="eq-right">${objectiveHtml()}${skillsHtml()}${languagesHtml()}${al}${experienceHtml()}${referencesHtml()}${declarationHtml()}</div>
+        <div class="eq-right">${objectiveHtml()}${skillsHtml()}${languagesHtml()}${al}${otherQualsHtml()}${experienceHtml()}${referencesHtml()}${declarationHtml()}</div>
       </div>`;
   } else if(tpl.layout === "centerphoto"){
     return `
@@ -2989,6 +3010,9 @@ function docxDocumentXml(){
     [state.olYear, state.olIndex?"Index No: "+state.olIndex:""].filter(Boolean).join(" · "), state.ol);
   body += resultTbl("G.C.E. Advanced Level Examination",
     [state.alYear, state.alStream?state.alStream+" Stream":"", state.alIndex?"Index No: "+state.alIndex:""].filter(Boolean).join(" · "), state.al);
+  if(lines(state.otherQuals||"").length && !(state.hiddenSecs && state.hiddenSecs.otherquals))
+    body += head(HN("otherquals","Other Qualifications")) +
+      lines(state.otherQuals).map((x,i)=>para(run((state.otherQualStyle==="bullet"?"•  ":state.otherQualStyle==="none"?"":(i+1)+".  ")+x),{after:30})).join("");
   if(state.experience.some(e=>e.role||e.company)) body += head(HN("experience","Working Experience")) +
     state.experience.filter(e=>e.role||e.company).map(e =>
       para(run(e.role+(e.company?" — "+e.company:""),{b:1}) + (e.period?run(" ("+e.period+")"):"")) +
