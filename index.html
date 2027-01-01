@@ -1778,7 +1778,8 @@ function qrHtml(){
 function mainSecs(ol, al, skipPersonal){
   const map = {personal:personalHtml, education:educationHtml, ol:()=>ol, al:()=>al,
     experience:experienceHtml, references:referencesHtml, declaration:declarationHtml, custom:customSecsHtml};
-  const order = (state.secOrder && state.secOrder.length) ? state.secOrder : Object.keys(map);
+  let order = (state.secOrder && state.secOrder.length) ? state.secOrder.slice() : Object.keys(map);
+  if(!order.includes("declaration")) order.push("declaration");
   return order.filter(k => !(skipPersonal && k==="personal")).map(k => map[k] ? map[k]() : "").join("") + qrHtml() + (state.footerText ? `<div class="cv-footer">${esc(state.footerText)}</div>` : "");
 }
 function photoHtml(){
@@ -1884,7 +1885,7 @@ function declarationHtml(){
       : `<span class="sign-space"></span>`}
     <span class="sign-line" style="width:${lineMm}mm">${esc(signName)}</span></span>`;
   const signRow = showSign
-    ? `<div class="sign-row" title="ඇදලා තැන මාරු කරන්න" style="transform:translate(${state.signX||0}px,${state.signY||0}px)"><span class="date-box"><span class="sign-space"></span><span class="date-line">${state.declDate ? esc(fmtDate(state.declDate)) : esc(state.dateLabel || L("Date","දිනය","தேதி"))}</span></span>${sign}</div>`
+    ? `<div class="sign-row" title="ඇදලා තැන මාරු කරන්න" style="transform:translate(${Math.max(-260,Math.min(260,state.signX||0))}px,${Math.max(-160,Math.min(160,state.signY||0))}px)"><span class="date-box"><span class="sign-space"></span><span class="date-line">${state.declDate ? esc(fmtDate(state.declDate)) : esc(state.dateLabel || L("Date","දිනය","தேதி"))}</span></span>${sign}</div>`
     : "";
   if(declarationHidden) return `<div class="cv-sec decl-sec sign-only">${signRow}</div>`;
   const title = HN("declaration",L("Declaration","ප්‍රකාශය","அறிக்கை"));
